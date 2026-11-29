@@ -253,7 +253,7 @@ html body[data-tone] .dock .bar .on:after{background:#7ed321}
 .l8 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #b9bec9;padding:8px 0 10px}
 .l8 .tt{color:var(--a);font-weight:600;margin:0}
 .l8 .man{font-size:17px;color:#888;line-height:1.35;padding:14px 0;border-bottom:1px solid #b9bec9}
-.l8 .s-exp .sb{columns:2;column-gap:28px}.l8 .it{break-inside:avoid}
+.l8 .xcols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.l8 .it{break-inside:avoid}
 .l8 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.l8 h4{letter-spacing:2px}
 .oi{display:flex;align-items:center;gap:6px;background:#ffffff80;border:1px solid #7864502e;border-radius:14px;padding:6px 8px;margin-top:10px}
 .oi b{flex:1;font-weight:500}.oi.drag{background:#fff;box-shadow:0 6px 18px #0002}
@@ -752,6 +752,30 @@ body.pdf-measure .pdf-hide{display:none!important}
 .br.moved{animation:oiPulse .8s ease}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2430;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:999;opacity:0;pointer-events:none;transition:opacity .25s ease;white-space:nowrap}
 #toast.show{opacity:1}
+/* links inside the CV keep the CV's look */
+.paper a{color:inherit;text-decoration:none}
+/* Orchid Muse: readable sizes, tighter tracking, darker text (the original Canva sizes were too small for real use) */
+.lx.l15{font-size:11px;font-weight:400;letter-spacing:.015em;line-height:1.6;color:#2f2e35}
+.l15 h1{font-size:34px;letter-spacing:.1em}
+.l15 .tt{font-size:14.5px;letter-spacing:.07em;color:#2f2e35}
+.l15 .ct{font-size:10.5px;letter-spacing:.04em;line-height:1.7;color:#45434b}
+.l15 h4{font-size:15.5px;letter-spacing:.04em;font-weight:500}
+.l15 .s-sum .sm{font-size:11px;letter-spacing:.02em;line-height:1.8;text-align:left;color:#2f2e35}
+.l15 .s-exp .it .r1>b{font-size:14.5px;letter-spacing:.02em;font-weight:500;justify-self:start;color:#1d1c22}
+.l15 .s-exp .it .r2{font-size:10px;letter-spacing:.02em;color:#52505a}
+.l15 .dt{font-size:10px;color:#52505a}
+.l15 ul li.ed{font-size:10.5px;letter-spacing:.01em;line-height:1.65;text-align:left;color:#2f2e35}
+.l15 .ed15 .sc{font-size:14.5px;color:#1d1c22}
+.l15 .ed15 .dg{font-size:11px;color:#2f2e35}
+.l15 .ed15 .yr{font-size:10px;color:#52505a}
+.l15 .ed15 ul li{font-size:9.5px;letter-spacing:.01em;line-height:1.65;text-align:left;color:#45434b}
+.l15 .s-langs .lg15{font-size:10.5px;color:#2f2e35}
+.l15 .s-langs .lg15 .lv{color:#45434b}
+.l15 .sk15 li{font-size:10.5px;letter-spacing:.01em;line-height:1.65;color:#2f2e35}
+.l15 .rf .rn{font-size:10.5px;color:#1d1c22}
+.l15 .rf .ri,.l15 .rf .rc,.l15 .rf .ra,.l15 .rf .rm2{font-size:10px;letter-spacing:.01em;color:#45434b}
+.l15 .lk .ll{font-size:9px;letter-spacing:.08em;color:#45434b}
+.l15 .lk .lu{font-size:8px;color:#6b6972}
 </style></head><body class="edit">
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
 
@@ -847,7 +871,7 @@ const set=(p,v)=>{const k=p.split('.'),l=k.pop();const o=k.reduce((a,b)=>a[b],S)
 const E=(p,ph,c='')=>H(p)?'':`<span class="ed ${c}" data-p="${p}" data-ph="${ph}" >${esc(get(p))}</span>`;
 const A=(p,l)=>`<button class="add" data-add="${p}">+ ${l}</button>`;
 const X=p=>`<button class="x" data-del="${p}">×</button>`;
-const bullets=(i,ph)=>`<ul>${(S.exp[i].bullets||[]).map((_,j)=>`<li class="ed" data-p="exp.${i}.bullets.${j}" data-ph="${ph}" >${esc(String(S.exp[i].bullets[j]||'').replace(/^\s*[-–•*·▪●]+\s+/,''))}</li>`).join('')}</ul>${A(`exp.${i}.bullets`,'bullet')}`;
+const bullets=(i,ph)=>`<ul>${(S.exp[i].bullets||[]).map((_,j)=>`<li class="ed" data-p="exp.${i}.bullets.${j}" data-ph="${ph}" >${esc(String(S.exp[i].bullets[j]||'').replace(/\s*\r?\n+\s*/g,' ').replace(/^\s*[-–•*·▪●]+\s+/,''))}</li>`).join('')}</ul>${A(`exp.${i}.bullets`,'bullet')}`;
 const photo=i=>{const im=S.projects[i].img;return `<div class="ph ${im?'has':''}" data-img="${i}" style="${im?`background-image:url(${im})`:''}"><span class="lbl">+ Upload photo</span></div>`};
 
 function L9(){return `<div class="l9"><div class="hd"><div><h1>${E('name','Your name')}</h1><div class="sub">${E('title','Your title')}</div></div>
@@ -868,10 +892,16 @@ function L10(){return `<div class="l10"><div class="grid"><div class="box"><div 
 ${H('langs')?'':`<div class="box" style="margin-top:10px"><div class="h" data-k="langs"><span class="n" style="display:inline">— </span>${TL('langs')}</div><div class="pg">${S.langs.map((l,i)=>`<div class="sm"><div style="font-weight:700">${E(`langs.${i}.name`,'e.g. English')}${X('langs.'+i)}</div><div class="muted">${lvl(l.level)}</div></div>`).join('')}</div>${A('langs','Add language')}</div>`}
 <div class="box" style="margin-top:10px"><div class="h" data-k="projects"><span class="n" style="display:inline">06 — </span>${TL('projects')}</div><div class="pg">${S.projects.map((p,i)=>`<div class="sm"><div style="font-weight:700">${E(`projects.${i}.name`,'Client or venture')}${X('projects.'+i)}</div><div class="muted">${E(`projects.${i}.desc`,'Scope and outcome')}</div><div style="color:var(--a)">${E(`projects.${i}.link`,'link')}</div></div>`).join('')}</div>${A('projects','Add project')}</div>${H('links')?'':`<div class="box" style="margin-top:10px"><div class="h" data-k="links"><span class="n" style="display:inline">07 — </span>${TL('links')}</div><div class="pg">${S.links.map((l,i)=>`<div class="sm"><div style="font-weight:700">${E(`links.${i}.label`,'Portfolio')}${X('links.'+i)}</div><div style="color:var(--a)">${E(`links.${i}.url`,'yoursite.com/portfolio')}</div></div>`).join('')}</div>${A('links','Add link')}</div>`}</div>`}
 
+const hrefOf=(u,k)=>{u=String(u||'').trim();if(!u)return'';if(k==='email')return/^mailto:/i.test(u)?u:'mailto:'+u;if(k==='phone')return'tel:'+u.replace(/[^\d+]/g,'');return/^(https?:\/\/|mailto:|tel:)/i.test(u)?u:'https://'+u};
+function linkify(){const P=$('#paper');if(!P||edit)return;
+ P.querySelectorAll('.ed[data-p]').forEach(el=>{if(el.closest('a'))return;const d=el.dataset.p,t=el.textContent.trim();if(!t)return;let h='';
+  if(d==='email')h=hrefOf(t,'email');else if(d==='phone')h=hrefOf(t,'phone');else if(d==='site'||/^links\.\d+\.url$/.test(d)||/^projects\.\d+\.link$/.test(d))h=hrefOf(t);
+  else{const m=d.match(/^links\.(\d+)\.label$/);if(m&&S.links[m[1]])h=hrefOf(S.links[m[1]].url)}
+  if(!h)return;const a=document.createElement('a');a.href=h;if(!/^(mailto|tel):/.test(h)){a.target='_blank';a.rel='noopener'}el.parentNode.insertBefore(a,el);a.appendChild(el)})}
 function render(){if(lay===14)lay=15;S.hide=S.hide||{};S.titles=S.titles||{};S.links=S.links||[{},{}];S.langs=S.langs||[{},{}];S.refs=S.refs||[];if(!VIS.includes(lay))lay=VIS[0];
  const [a,t]=THEMES[theme];applyFont();applyBg();applyPc();document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--t',t);
  document.body.classList.toggle('edit',edit);
- $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1')}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();
+ $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1')}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();linkify();
  $('#code').textContent=LAYS[lay][0];$('#lname').textContent=LAYS[lay][1];
  fit();
 }
@@ -1189,7 +1219,10 @@ const B={
  edu:P=>S.edu.map((e,i)=>`<div class="it"><div class="r1"><b>${E(`edu.${i}.degree`,P.d)}</b><span class="dt">${E(`edu.${i}.year`,'YYYY')}</span></div><div class="r2">${E(`edu.${i}.school`,'University')}</div></div>`).join('')+A('edu','Add education'),
  skills:P=>S.skills.map((_,i)=>E('skills.'+i,P.s,'chip')).join('')+A('skills','Skill'),
  projects:P=>S.projects.map((p,i)=>`<div class="it"><div class="r1"><b>${E(`projects.${i}.name`,P.pn)}</b><span class="dt">${E(`projects.${i}.link`,'link')}</span></div><div class="r2">${E(`projects.${i}.desc`,P.pd)}</div></div>`).join('')+A('projects','Add project')};
-const sec=(k,P)=>H(k)?'':`<section class="sx s-${k}"><h4>${TL(k)}</h4><div class="sb">${(lay===15&&B[k+'15']?B[k+'15']:B[k])(P)}</div></section>`;
+const sec=(k,P)=>H(k)?'':`<section class="sx s-${k}"><h4>${TL(k)}</h4><div class="sb">${(B[k+'@'+lay]||(lay===15&&B[k+'15'])||B[k])(P)}</div></section>`;
+B['exp@7']=P=>{const item=(e,i)=>`<div class="it"><div class="r1"><b>${E(`exp.${i}.role`,P.r)}</b><span class="dt">${E(`exp.${i}.from`,'YYYY')} – ${E(`exp.${i}.to`,'Now')}</span></div><div class="r2">${E(`exp.${i}.company`,P.c)}<span class="dt">${E(`exp.${i}.city`,'City')}</span></div>${bullets(i,P.b)}</div>`;
+ const w=S.exp.map(e=>120+(e.bullets||[]).reduce((a,b)=>a+String(b||'').length,0)),tot=w.reduce((a,b)=>a+b,0);let k=0,acc=0,best=1e9,at=0;for(let i=0;i<=w.length;i++){const d=Math.abs(acc-(tot-acc));if(d<best){best=d;at=i}acc+=w[i]||0}
+ return `<div class="xcols"><div>${S.exp.slice(0,at).map((e,i)=>item(e,i)).join('')}</div><div>${S.exp.slice(at).map((e,j)=>item(e,j+at)).join('')}</div></div>`+A('exp','Add role')};
 const secs=(d,P)=>ord(d).map(k=>sec(k,P)).join('');
 const su=(ph,t)=>H('summary')?'':`<section class="sx s-sum"><h4>${TLx('sum',t||'Profile')}</h4><div class="sb sm">${E('summary',ph)}</div></section>`;
 const nm=()=>`<h1>${E('name','Your name')}</h1>`,tl=()=>`<div class="tt">${E('title','Your title')}</div>`;
