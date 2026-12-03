@@ -779,6 +779,10 @@ body.pdf-measure .pdf-hide{display:none!important}
 .l15 .lk .ll{font-size:9px;letter-spacing:.08em;color:#45434b}
 .l15 .lk .lu{font-size:8px;color:#6b6972}
 .opn{margin-left:auto;margin-right:8px;height:34px;padding:0 12px;border-radius:10px;border:1px solid #e6e8ef;background:#fff;color:#5b6275;font-size:13px;cursor:pointer}
+/* photo size */
+.paper .pf:not(.big){zoom:var(--pfs,1)}
+.l8 .pf.abs+h1{padding-right:calc(14px + 78px*var(--pfs,1))}
+.pfs{width:100%;margin:6px 0 2px;accent-color:#6b86f5}
 </style></head><body class="edit">
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
 
@@ -904,7 +908,7 @@ function linkify(){const P=$('#paper');if(!P||edit)return;
 function render(){if(lay===14)lay=15;S.hide=S.hide||{};S.titles=S.titles||{};S.links=S.links||[{},{}];S.langs=S.langs||[{},{}];S.refs=S.refs||[];if(!VIS.includes(lay))lay=VIS[0];
  const [a,t]=THEMES[theme];applyFont();applyBg();applyPc();document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--t',t);
  document.body.classList.toggle('edit',edit);
- $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1')}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();linkify();
+ $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1');p.style.setProperty('--pfs',S.pfs||1)}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();linkify();
  $('#code').textContent=LAYS[lay][0];$('#lname').textContent=LAYS[lay][1];
  fit();
 }
@@ -1173,6 +1177,8 @@ mEd.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='skIn'){e.p
 const flash=(n,t)=>{n.classList.remove('moved');void n.offsetWidth;n.classList.add('moved');const m=document.createElement('span');m.className='mk';m.textContent=t;n.appendChild(m);setTimeout(()=>m.remove(),1100)};
 const toast=t=>{let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),1400)};
 window._hlBuf='';
+mEd.addEventListener('click',e=>{const b=e.target.closest('[data-ea="pfsb"]');if(!b)return;e.stopImmediatePropagation();S.pfs=(+b.dataset.v)/100;save();render();renderForm()});
+mEd.addEventListener('input',e=>{const r=e.target.closest('[data-ea="pfs"]');if(!r)return;S.pfs=(+r.value)/100;const l=document.querySelector('#edb .pfsv');if(l)l.textContent=r.value+'%';document.querySelectorAll('#pfseg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+r.value));save();rp()});
 mEd.addEventListener('click',e=>{const b=e.target.closest('[data-ea="olk"]');if(!b)return;e.stopImmediatePropagation();const u=hrefOf((S.links[+b.dataset.k]||{}).url);if(!u){toast('Add a web address first');return}window.open(u,'_blank','noopener')});
 mEd.addEventListener('click',e=>{const b=e.target.closest('[data-ea="hmv"]');if(!b||b.disabled)return;e.stopImmediatePropagation();const [i,j,d]=b.dataset.k.split(':').map(Number),a=S.exp[i].bullets,k=j+d;if(k<0||k>=a.length)return;
  const rows=()=>[...document.querySelectorAll('#edb .ic')][i].querySelectorAll('.br'),r0=rows(),t0=[r0[j].getBoundingClientRect().top,r0[k].getBoundingClientRect().top],eb=$('#edb'),sc=eb.scrollTop;
@@ -1256,7 +1262,7 @@ function renderPc(){$('#pcs').innerHTML=PCS.map(([n,c])=>`<i data-pc="${c}" titl
 $('#pcs').onclick=e=>{const c=e.target.dataset.pc;if(c){pc=c;save();applyPc();renderPc()}};
 $('#pcc').oninput=e=>{pc=e.target.value;save();applyPc();renderPc()};
 const pf=c=>S.photo?`<div class="pf ${c||''}" style="background-image:url(${S.photo})"></div>`:'';
-const photoField=()=>`<div class="fg"><div class="fl"><label>Profile photo</label>${S.photo?`<button class="rm" data-ea="pf-rm">Remove</button>`:''}</div><div class="pfrow"><div class="pf big" style="${S.photo?`background-image:url(${S.photo})`:''}"></div><button class="addf" data-ea="pf-up">${S.photo?'Replace photo':'+ Upload photo'}</button></div></div>`;
+const photoField=()=>`<div class="fg"><div class="fl"><label>Profile photo</label>${S.photo?`<button class="rm" data-ea="pf-rm">Remove</button>`:''}</div><div class="pfrow"><div class="pf big" style="${S.photo?`background-image:url(${S.photo})`:''}"></div><button class="addf" data-ea="pf-up">${S.photo?'Replace photo':'+ Upload photo'}</button></div>${S.photo?`<div class="fl" style="margin-top:14px"><label>Photo size</label><span class="pfsv">${Math.round((S.pfs||1)*100)}%</span></div><div class="seg" id="pfseg">${[[75,'Small'],[100,'Medium'],[130,'Large'],[160,'XL']].map(([v,n])=>`<button type="button" class="${Math.round((S.pfs||1)*100)===v?'on':''}" data-ea="pfsb" data-v="${v}">${n}</button>`).join('')}</div><input type="range" class="pfs" data-ea="pfs" min="50" max="200" step="5" value="${Math.round((S.pfs||1)*100)}" aria-label="Custom photo size">`:''}</div>`;
 $('#paper').addEventListener('click',e=>{if(e.target.closest('.pf'))openEd('p')});
 function observeFonts(){const bs=document.querySelectorAll('#fl .fo');if(!window.IntersectionObserver){bs.forEach(b=>loadFont(+b.dataset.fo));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){loadFont(+x.target.dataset.fo);io.unobserve(x.target)}}),{rootMargin:'250px'});bs.forEach(b=>io.observe(b))}
