@@ -671,6 +671,7 @@ body.pdf-measure .pdf-hide{display:none!important}
 .paper a{color:inherit;text-decoration:none;position:relative}
 .paper a::after{content:'';position:absolute;left:-14px;right:-14px;top:-6px;bottom:-6px}
 @media print{.paper a::after{display:none}}
+.paper a.al{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.paper a.al::after{display:none}
 /* Orchid Muse: readable sizes, tighter tracking, darker text (the original Canva sizes were too small for real use) */
 .opn{margin-left:auto;margin-right:8px;height:34px;padding:0 12px;border-radius:10px;border:1px solid #e6e8ef;background:#fff;color:#5b6275;font-size:13px;cursor:pointer}
 /* photo size */
@@ -867,11 +868,18 @@ ${H('langs')?'':`<div class="box" style="margin-top:10px"><div class="h" data-k=
 <div class="box" style="margin-top:10px"><div class="h" data-k="projects"><span class="n" style="display:inline">06 — </span>${TL('projects')}</div><div class="pg">${S.projects.map((p,i)=>`<div class="sm"><div style="font-weight:700">${E(`projects.${i}.name`,'Client or venture')}${X('projects.'+i)}</div><div class="muted">${E(`projects.${i}.desc`,'Scope and outcome')}</div><div style="color:var(--a)">${E(`projects.${i}.link`,'link')}</div></div>`).join('')}</div>${A('projects','Add project')}</div>${H('links')?'':`<div class="box" style="margin-top:10px"><div class="h" data-k="links"><span class="n" style="display:inline">07 — </span>${TL('links')}</div><div class="pg">${S.links.map((l,i)=>`<div class="sm"><div style="font-weight:700">${E(`links.${i}.label`,'Portfolio')}${X('links.'+i)}</div><div style="color:var(--a)">${E(`links.${i}.url`,'yoursite.com/portfolio')}</div></div>`).join('')}</div>${A('links','Add link')}</div>`}</div>`}
 
 const hrefOf=(u,k)=>{u=String(u||'').trim();if(!u)return'';if(k==='email')return/^mailto:/i.test(u)?u:'mailto:'+u;if(k==='phone')return'tel:'+u.replace(/[^\d+]/g,'');return/^(https?:\/\/|mailto:|tel:)/i.test(u)?u:'https://'+u};
+const URLX=/(?:https?:\/\/|www\.)[^\s<>"']+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b(?:[a-z0-9-]+\.)+(?:com|dev|io|me|co|net|org|app|design|page|site|xyz|th|in|ai|so|ly|gg|tv|art|studio|info|biz|edu|gov|uk|us|eu)(?:\/[^\s<>"']*)?/gi;
+/* any web address or email typed inside other text (summary, highlights, notes...) becomes a link too */
+function autoLink(el,d){if(/^titles\./.test(d)||el.childElementCount)return;const t=el.textContent;if(!t||t.length>4000)return;const f=document.createDocumentFragment();let i=0,m,n=0;URLX.lastIndex=0;
+ while((m=URLX.exec(t))){const u=m[0].replace(/[.,;:!?)\]]+$/,'');const bare=!/^(https?:\/\/|www\.)/i.test(u)&&!u.includes('@');if(!u||(bare&&/[A-Z]/.test(u)))continue;
+  if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));
+  const a=document.createElement('a');a.className='al';a.textContent=u;a.href=u.includes('@')&&!u.includes('/')?hrefOf(u,'email'):hrefOf(u);if(!/^mailto:/i.test(a.href)){a.target='_blank';a.rel='noopener'}f.appendChild(a);n++;i=m.index+u.length;URLX.lastIndex=i}
+ if(!n)return;if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));el.textContent='';el.appendChild(f)}
 function linkify(){const P=$('#paper');if(!P||edit)return;
  P.querySelectorAll('.ed[data-p]').forEach(el=>{if(el.closest('a'))return;const d=el.dataset.p,t=el.textContent.trim();if(!t)return;let h='';
-  if(d==='email')h=hrefOf(t,'email');else if(d==='phone')h=hrefOf(t,'phone');else if(d==='site'||/^links\.\d+\.url$/.test(d)||/^projects\.\d+\.link$/.test(d))h=hrefOf(t);
+  if(d==='email'||/^refs\.\d+\.email$/.test(d))h=hrefOf(t,'email');else if(d==='phone')h=hrefOf(t,'phone');else if(d==='site'||/^links\.\d+\.url$/.test(d)||/^projects\.\d+\.link$/.test(d))h=hrefOf(t);
   else{const m=d.match(/^links\.(\d+)\.label$/);if(m&&S.links[m[1]])h=hrefOf(S.links[m[1]].url)}
-  if(!h)return;const a=document.createElement('a');a.href=h;if(!/^(mailto|tel):/.test(h)){a.target='_blank';a.rel='noopener'}el.parentNode.insertBefore(a,el);a.appendChild(el)})}
+  if(!h){autoLink(el,d);return}const a=document.createElement('a');a.href=h;if(!/^(mailto|tel):/.test(h)){a.target='_blank';a.rel='noopener'}el.parentNode.insertBefore(a,el);a.appendChild(el)})}
 function render(){if(lay===14)lay=15;S.hide=S.hide||{};S.titles=S.titles||{};S.links=S.links||[{},{}];S.langs=S.langs||[{},{}];S.refs=S.refs||[];if(!VIS.includes(lay))lay=VIS[0];
  const [a,t]=THEMES[theme];applyFont();applyBg();applyPc();document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--t',t);
  document.body.classList.toggle('edit',edit);
@@ -1322,13 +1330,13 @@ async function exportExact(){
    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nd;
    while(nd=tw.nextNode()){const pe=nd.parentElement;if(!pe)continue;const cs=getComputedStyle(pe);if(cs.display==='none'||cs.visibility==='hidden')continue;const re=/\S+/g;let m;const t=nd.textContent;
     while(m=re.exec(t)){const r=document.createRange();r.setStart(nd,m.index);r.setEnd(nd,m.index+m[0].length);for(const q of r.getClientRects()){if(q.width<1||q.height<1)continue;words.push([m[0],q.left-pr.left,q.top-pr.top,q.width,q.height])}}}
-   el.querySelectorAll('a[href]').forEach(a=>{for(const q of a.getClientRects()){if(q.width<1||q.height<1)continue;links.push([a.href,q.left-pr.left,q.top-pr.top,q.width,q.height])}});
+   el.querySelectorAll('a[href]').forEach(a=>{for(const q of a.getClientRects()){if(q.width<1||q.height<1)continue;const x=q.left-pr.left,y=q.top-pr.top;if(y+q.height<0||y>1122||x+q.width<0||x>794)continue;links.push([a.href,x,y,q.width,q.height])}});
    let url=null;
    for(const ratio of [3,2.2,1.6]){try{url=await htmlToImage.toJpeg(el,{pixelRatio:ratio,quality:.95,width:794,height:1122,backgroundColor:bg});if(url&&url.length>3000)break;url=null}catch(e){url=null}}
    if(!url)throw new Error('capture failed');
    const img=await pdf.embedJpg(url),page=pdf.addPage([W,H]);page.drawImage(img,{x:0,y:0,width:W,height:H});
    for(const [t,x,y,w,h] of words){try{page.drawText(t,{x:x*K,y:H-(y+h*.82)*K,size:Math.max(3,h*K*.8),font:hv,opacity:0})}catch(e){}}
-   const refs=links.map(([u,x,y,w,h])=>pdf.context.register(pdf.context.obj({Type:'Annot',Subtype:'Link',Rect:[x*K-1,H-(y+h)*K-1,(x+w)*K+1,H-y*K+1],Border:[0,0,0],A:{Type:'Action',S:'URI',URI:PDFString.of(u)}})));
+   const refs=links.map(([u,x,y,w,h])=>pdf.context.register(pdf.context.obj({Type:'Annot',Subtype:'Link',F:4,Rect:[x*K-3,H-(y+h)*K-4,(x+w)*K+3,H-y*K+4],Border:[0,0,0],A:{Type:'Action',S:'URI',URI:PDFString.of(u)}})));
    if(refs.length)page.node.set(PDFName.of('Annots'),pdf.context.obj(refs));
   }
   pdf.setTitle(fn);pdf.setAuthor(S.name||'');pdf.setSubject('Curriculum vitae');pdf.setCreator('CVBuilder');pdf.setProducer('CVBuilder');
