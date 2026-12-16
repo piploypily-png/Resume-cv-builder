@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="description" content="CVBuilder: build, style and export a clean CV in minutes."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f48fb1'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mini Canva</title>
+<title>CVBuilder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <style>
@@ -668,7 +669,7 @@ body.pdf-measure .pdf-hide{display:none!important}
 #toast.show{opacity:1}
 /* links inside the CV keep the CV's look */
 .paper a{color:inherit;text-decoration:none;position:relative}
-.paper a::after{content:'';position:absolute;left:-14px;right:-14px;top:-22px;bottom:-22px}
+.paper a::after{content:'';position:absolute;left:-14px;right:-14px;top:-6px;bottom:-6px}
 @media print{.paper a::after{display:none}}
 /* Orchid Muse: readable sizes, tighter tracking, darker text (the original Canva sizes were too small for real use) */
 .opn{margin-left:auto;margin-right:8px;height:34px;padding:0 12px;border-radius:10px;border:1px solid #e6e8ef;background:#fff;color:#5b6275;font-size:13px;cursor:pointer}
@@ -687,37 +688,60 @@ body.pdf-measure .pdf-hide{display:none!important}
 .pfcus input{width:100%;border:1px solid #e6e8ef;border-radius:12px;padding:11px;font:inherit;font-size:16px;background:#f6f7fb;color:var(--ink)}
 /* L12 Orchid Muse: standard sections, Canva-inspired look */
 .paper[data-l="15"]{padding:84px 66px 72px}
-.l15 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:0 0 26px;text-align:left;border:0;padding:0}
+.l15 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;text-align:left;border:0;border-bottom:1px solid #e6e8ef;background:none;border-radius:0;padding:0 0 18px;margin:0 0 6px}
 .l15 .hl{min-width:0;flex:1}
-.l15 h1{font-size:34px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--a);margin:6px 0 14px}
-.l15 .t{font-size:14.5px;letter-spacing:.07em;margin:0 0 18px;color:var(--ink)}
-.l15 .ct{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:10.5px;letter-spacing:.04em;line-height:1.7;color:#45434b}
+.l15 h1{font-family:inherit;font-weight:800;font-size:30px;letter-spacing:-.6px;color:var(--ink);text-transform:none}
+.l15 .tt{font-family:inherit;font-style:normal;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-top:6px}
+.l15 .ct{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 14px;margin-top:10px}
 .l15 .ct i{display:none}
-.l15 .pf,.l15 .pf.rect{width:117px;height:150px;border-radius:0;margin:0;flex:none}
-.l15 .sx{display:block;border:0;padding:0;margin:0 0 28px}
+.l15 .pf,.l15 .pf.rect{width:96px;height:120px;border-radius:12px;margin:0;flex:none}
+.l15 .sx{display:block;border:0;padding:0;margin:0 0 20px}
 .l15 .sb{columns:auto;display:block}
-.l15 h4{font-size:15.5px;letter-spacing:.04em;font-weight:500;text-transform:none;color:var(--a);margin:0 0 12px}
-.l15 .s-sum{margin-bottom:26px}
-.l15 .s-sum .sm{font-size:11px;line-height:1.8;letter-spacing:.02em;color:#2f2e35}
-.l15 .bd{display:flex;align-items:stretch;background:repeating-linear-gradient(to bottom,#d9d4d0 0 4px,transparent 4px 8px) 38.7% 0/1px 100% no-repeat}
-.l15 .sd{flex:0 0 38.7%;box-sizing:border-box;padding-right:22px}
-.l15 .mn{flex:1;min-width:0;padding-left:26px}
-.l15 .it{margin:0 0 22px}
-.l15 .it .r1>b{font-size:14.5px;font-weight:500}
-.l15 .r2,.l15 .dt{font-size:10px;color:#52505a}
-.l15 ul li.ed{font-size:10.5px;line-height:1.65;color:#2f2e35}
-.l15 .chip{font-size:10.5px}
+.l15 h4{font-family:inherit;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin:0 0 10px}
+.l15 .s-sum{margin:16px 0 18px}
+.l15 .bd{display:flex;align-items:stretch;background:repeating-linear-gradient(to bottom,#d9dde8 0 4px,transparent 4px 8px) 34% 0/1px 100% no-repeat}
+.l15 .sd{flex:0 0 34%;box-sizing:border-box;padding-right:20px}
+.l15 .mn{flex:1;min-width:0;padding-left:22px}
+.l15 .it{margin:0 0 18px}
 /* references (all layouts) */
 .rf{margin:0 0 16px}
 .rf .rn{font-weight:600}
 .rf .ri{font-style:italic;color:#6b7184}
 .rf .rc,.rf .ra,.rf .rm2{color:#6b7184;font-size:.92em;line-height:1.6}
+#pdfbusy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#1f2430;color:#fff;padding:14px 22px;border-radius:16px;font:600 15px system-ui,sans-serif;z-index:99999;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* ===== app shell: top bar + account ===== */
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 14px;background:#fff;border-bottom:1px solid #eef0f5;position:sticky;top:0;z-index:4}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.2px;color:var(--ink);background:none;border:0;padding:0;font-family:inherit}
+.brand .lg{width:28px;height:28px;border-radius:9px;background:#f48fb1;display:grid;place-items:center;flex:none}
+.brand b{font-weight:700}.brand b span{color:inherit}
+.abr{display:flex;align-items:center;gap:8px}
+.abtn{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;border:1px solid #e3e6ee;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.abtn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.abtn .av{width:26px;height:26px;border-radius:50%;background:var(--t);color:var(--a);display:grid;place-items:center;font-size:12px;font-weight:800;margin-left:-8px}
+.abtn.me{padding:0 12px 0 8px}.abtn .an{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){.abtn.lib span{display:none}.abtn.lib{padding:0;width:38px;justify-content:center}}
+body.focus .appbar,body.pdf-design .appbar{display:none!important}
+@media print{.appbar{display:none!important}}
+.hello{display:flex;align-items:flex-end;gap:10px;margin:2px 0 14px}
+.hello svg{flex:none}
+.bubble{position:relative;background:#f4f5ff;border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.5;color:#2b2f45;margin-bottom:18px}
+.bubble:after{content:'';position:absolute;left:-7px;bottom:14px;width:14px;height:14px;background:#f4f5ff;transform:rotate(45deg);border-radius:3px}
+.perks{display:grid;gap:8px;margin:0 0 14px}
+.perk{display:flex;gap:11px;align-items:center;font-size:13.5px;color:#3a3f55;line-height:1.4}
+.perk i{width:32px;height:32px;border-radius:11px;background:var(--t);color:var(--a);display:grid;place-items:center;font-style:normal;font-size:15px;flex:none}
+.authf{display:grid;gap:8px;margin-bottom:6px}
+.authf input{width:100%;border:1px solid #dfe2ec;border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;background:#fff}
+.authf input:focus{outline:2px solid var(--t);border-color:var(--a)}
+.authn{font-size:11.5px;color:#8a90a2;text-align:center;margin:8px 0 0;line-height:1.5}
+.aerr{color:#d6336c;font-size:12.5px;min-height:16px;margin:0}
 </style></head><body class="edit">
+
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
 
 <button id="bMore" class="zoomchip more" aria-label="More">⋯</button>
 <button id="bFocus" class="zoomchip more" aria-label="Show only the CV"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <div class="modal" id="mMore"><div class="sheet"><h3>More</h3>
+<button class="mrow" id="bAcct"><i>☺</i><span id="acLbl">Sign in</span><small>›</small></button>
 <button class="mrow" id="mLibOpen"><i>▤</i>Library<small>›</small></button>
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
 <button class="mrow" id="bZ"><i>⌕</i>Zoom<small id="zl">100%</small></button>
@@ -726,7 +750,7 @@ body.pdf-measure .pdf-hide{display:none!important}
  <div class="nav"><button id="prev">‹</button><span class="code" id="code"></span><b id="lname"></b><button id="next">›</button></div>
  <div class="bar2">
   <button id="bEdit" class="ib c1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>Edit</button>
-  <button id="bAi" class="ib c2"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>AI</button>
+  <button id="bAi" class="ib c2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 20h14"/></svg></span>Import</button>
   <button id="bLay" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></svg></span>Layout</button>
   <button id="bTheme" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="12" r="1.1"/><circle cx="9.5" cy="7.6" r="1.1"/><circle cx="14.5" cy="7.6" r="1.1"/></svg></span>Theme</button>
   <button id="bZ2" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span id="zl2">100%</span></button>
@@ -744,7 +768,8 @@ body.pdf-measure .pdf-hide{display:none!important}
 <div class="modal" id="mTh"><div class="sheet"><h3>Theme</h3><div class="tabs"><button data-tab="tCv" class="on">CV theme</button><button data-tab="tApp">App background</button></div><div id="tCv"><div class="tl">Accent color</div><div class="sw" id="sw"></div><div class="tl">Paper color · <span id="pcn"></span></div><div class="sw" id="pcs"></div><label class="cust">Custom color <input type="color" id="pcc" value="#ffffff"></label><div class="tl">CV font</div><div id="fl"></div></div><div id="tApp" hidden><div class="tl">Color · <span id="bgn"></span></div><div class="sw" id="bgs"></div><label class="cust">Custom color <input type="color" id="bgc" value="#cfc6b9"></label></div><button class="btn g" data-close>Close</button></div></div>
 <div class="modal" id="mEd"><div class="sheet edsheet"><div class="edh"><h3>Edit content</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="etabs" id="etabs"></div><div class="edb" id="edb"></div></div></div>
 <div class="modal" id="mEx"><div class="sheet"><h3>Export PDF</h3>
-<button class="btn" id="exD">Designed PDF<br><small style="font-weight:400;opacity:.85">Looks exactly like your CV, with colors</small></button>
+<button class="btn" id="exD">Exact PDF<br><small style="font-weight:400;opacity:.85">A sharp copy of what you see in the editor. Text stays searchable and links stay clickable</small></button>
+<button class="btn g" id="exV">Text PDF (vector)<br><small style="font-weight:400;opacity:.7">Built from live text. Smaller file, but fonts can look slightly different</small></button>
 <button class="btn g" id="exA">ATS-friendly PDF<br><small style="font-weight:400;opacity:.7">Plain text-style version, not the design. For job portals only</small></button>
 <button class="btn g" data-close>Cancel</button></div></div>
 <div class="modal" id="mLib"><div class="sheet"><div class="edh"><h3>Library</h3><button class="xb" data-close aria-label="Close">×</button></div>
@@ -753,6 +778,19 @@ body.pdf-measure .pdf-hide{display:none!important}
 <div class="lib-h"><button class="btn g" id="libNew" style="flex:1;margin:0;padding:12px;font-size:14px">+ New blank CV</button><button class="btn g" id="libFolderAdd" style="flex:1;margin:0;padding:12px;font-size:14px">+ New folder</button></div>
 <div class="lib-h" id="libFRow" hidden><input id="libFName" placeholder="Folder name" maxlength="40"><button class="btn" id="libFOk">Add</button></div>
 <div id="libList"></div></div></div>
+<div class="modal" id="mAuth"><div class="sheet"><div class="edh"><h3 id="authT">Save your CVs</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="hello"><svg width="104" height="112" viewBox="0 0 104 112" aria-hidden="true"><ellipse cx="52" cy="106" rx="30" ry="4.5" fill="#eceef5"/><rect x="20" y="10" width="64" height="88" rx="14" fill="#fff" stroke="#cfd4e4" stroke-width="2.5"/><path d="M62 10v16a4 4 0 004 4h18" fill="#ecebff" stroke="#cfd4e4" stroke-width="2.5" stroke-linejoin="round"/><circle cx="41" cy="52" r="4.2" fill="#2b2f45"/><circle cx="63" cy="52" r="4.2" fill="#2b2f45"/><circle cx="42.4" cy="50.6" r="1.3" fill="#fff"/><circle cx="64.4" cy="50.6" r="1.3" fill="#fff"/><ellipse cx="33" cy="63" rx="6" ry="3.8" fill="#ffc2d6"/><ellipse cx="71" cy="63" rx="6" ry="3.8" fill="#ffc2d6"/><path d="M45 63q7 8 14 0" fill="none" stroke="#2b2f45" stroke-width="2.6" stroke-linecap="round"/><path d="M26 72q-12-6-14-18" fill="none" stroke="#cfd4e4" stroke-width="3.5" stroke-linecap="round"/><path d="M78 72q12-6 14-18" fill="none" stroke="#cfd4e4" stroke-width="3.5" stroke-linecap="round"/><path d="M52 80l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#f48fb1"/><path d="M34 26h20M34 34h12" stroke="#d8dcea" stroke-width="3" stroke-linecap="round"/></svg>
+<div class="bubble" id="authB">Hi, I'm Page! Sign in and I'll keep all your CVs together in your Library.</div></div>
+<div class="perks"><div class="perk"><i>▤</i><span>Save a CV for every job you apply to</span></div><div class="perk"><i>✎</i><span>Come back any time and keep editing</span></div><div class="perk"><i>⇄</i><span>Switch templates in one tap, no retyping</span></div></div>
+<div class="authf"><input id="auN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="80"><p class="aerr" id="auErr"></p></div>
+<button class="btn" id="auGo" style="width:100%">Continue</button>
+<p class="authn">No password needed for now. Your account and saved CVs stay on this device and this browser.</p></div></div>
+<div class="modal" id="mAcct"><div class="sheet"><div class="edh"><h3>Your account</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="mrow" style="margin-top:4px"><i id="acAv">?</i><span><b id="acN"></b><br><small id="acE" style="margin:0"></small></span></div>
+<button class="mrow" id="acLib"><i>▤</i>My CVs<small>›</small></button>
+<button class="mrow" id="acOut"><i>↪</i>Sign out<small>Saved CVs stay here</small></button>
+<button class="btn g" data-close style="margin-top:14px">Close</button></div></div>
+
 <div id="ats"></div>
 <input type="file" id="file" accept="image/*" hidden>
 
@@ -1256,8 +1294,53 @@ async function exportDesigned(){
  const st=document.createElement('style');st.textContent='@page{size:A4;margin:0}';document.head.appendChild(st);document.title=fn;
  addEventListener('afterprint',()=>{document.title=old;document.body.classList.remove('pdf-design','pdf-measure');root.remove();st.remove();edit=wasEdit;render();_pgm()},{once:true});
  setTimeout(()=>print(),250)}
-$('#bPdf').onclick=exportDesigned;
-$('#exD').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportDesigned,250)};
+const PDF_LIBS=['https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'];
+const loadJS=u=>new Promise((res,rej)=>{if(document.querySelector('script[data-lib="'+u+'"]'))return res();const t=document.createElement('script');t.src=u;t.dataset.lib=u;t.onload=res;t.onerror=()=>rej(new Error('Could not load '+u));document.head.appendChild(t)});
+/* uses the very same rules the print route uses, but on screen */
+const _prMedia=[];
+function printOnScreen(on){if(on){for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(r.media&&/print/.test(r.media.mediaText)){_prMedia.push([r,r.media.mediaText]);r.media.mediaText='all'}}}}else{while(_prMedia.length){const [r,t]=_prMedia.pop();try{r.media.mediaText=t}catch(e){}}}}
+/* Exact PDF: every page is captured from the editor's own rendering (so it looks identical), then text and links are added on top so it stays searchable and clickable */
+async function exportExact(){
+ if(typeof claude!=='undefined')return exportDesigned();
+ const fn=(S.name||'CV').replace(/\s+/g,'_')+'_CV',wasEdit=edit,old=document.title;
+ const ov=document.createElement('div');ov.id='pdfbusy';ov.textContent='Creating PDF…';document.documentElement.appendChild(ov);
+ let root=null,fail=null;
+ try{
+  await Promise.all(PDF_LIBS.map(loadJS));
+  try{await document.fonts.ready}catch(e){}
+  edit=false;render();prepPrint();document.body.classList.add('pdf-measure');_pgm();
+  root=buildPdfPages();document.body.appendChild(root);document.body.classList.add('pdf-design');printOnScreen(true);window.scrollTo(0,0);
+  await new Promise(r=>setTimeout(r,500));
+  const pages=[...root.querySelectorAll('.pdfpage')];if(!pages.length)throw new Error('no pages');
+  const bg=getComputedStyle(pages[0]).backgroundColor||'#fff';
+  const {PDFDocument,StandardFonts,PDFName,PDFString}=PDFLib;
+  const pdf=await PDFDocument.create(),hv=await pdf.embedFont(StandardFonts.Helvetica);
+  const W=595.28,H=841.89,K=W/794;
+  for(let n=0;n<pages.length;n++){
+   ov.textContent='Creating PDF… page '+(n+1)+' of '+pages.length;await new Promise(r=>setTimeout(r,30));
+   const el=pages[n],pr=el.getBoundingClientRect(),words=[],links=[];
+   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nd;
+   while(nd=tw.nextNode()){const pe=nd.parentElement;if(!pe)continue;const cs=getComputedStyle(pe);if(cs.display==='none'||cs.visibility==='hidden')continue;const re=/\S+/g;let m;const t=nd.textContent;
+    while(m=re.exec(t)){const r=document.createRange();r.setStart(nd,m.index);r.setEnd(nd,m.index+m[0].length);for(const q of r.getClientRects()){if(q.width<1||q.height<1)continue;words.push([m[0],q.left-pr.left,q.top-pr.top,q.width,q.height])}}}
+   el.querySelectorAll('a[href]').forEach(a=>{for(const q of a.getClientRects()){if(q.width<1||q.height<1)continue;links.push([a.href,q.left-pr.left,q.top-pr.top,q.width,q.height])}});
+   let url=null;
+   for(const ratio of [3,2.2,1.6]){try{url=await htmlToImage.toJpeg(el,{pixelRatio:ratio,quality:.95,width:794,height:1122,backgroundColor:bg});if(url&&url.length>3000)break;url=null}catch(e){url=null}}
+   if(!url)throw new Error('capture failed');
+   const img=await pdf.embedJpg(url),page=pdf.addPage([W,H]);page.drawImage(img,{x:0,y:0,width:W,height:H});
+   for(const [t,x,y,w,h] of words){try{page.drawText(t,{x:x*K,y:H-(y+h*.82)*K,size:Math.max(3,h*K*.8),font:hv,opacity:0})}catch(e){}}
+   const refs=links.map(([u,x,y,w,h])=>pdf.context.register(pdf.context.obj({Type:'Annot',Subtype:'Link',Rect:[x*K-1,H-(y+h)*K-1,(x+w)*K+1,H-y*K+1],Border:[0,0,0],A:{Type:'Action',S:'URI',URI:PDFString.of(u)}})));
+   if(refs.length)page.node.set(PDFName.of('Annots'),pdf.context.obj(refs));
+  }
+  pdf.setTitle(fn);pdf.setAuthor(S.name||'');pdf.setSubject('Curriculum vitae');pdf.setCreator('CVBuilder');pdf.setProducer('CVBuilder');
+  window._exactBytes=await pdf.save();
+ }catch(err){fail=err;console.error(err)}
+ printOnScreen(false);document.body.classList.remove('pdf-design','pdf-measure');if(root)root.remove();ov.remove();document.title=old;edit=wasEdit;render();_pgm();
+ if(fail||!window._exactBytes){toast('Could not build the exact PDF, using the standard export');return exportDesigned()}
+ const blob=new Blob([window._exactBytes],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn+'.pdf';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();window._exactBytes=null},5000);toast('PDF saved')}
+$('#bPdf').onclick=exportExact;
+$('#exD').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportExact,250)};
+$('#exV').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportDesigned,250)};
 $('#exA').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportPDF,250)};
 const ini=()=>(S.name||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'CV';
 const X10=()=>{const P={r:'e.g. Senior Designer',c:'Company',b:'Led a redesign; cite the result',d:'e.g. B.A. Design',s:'e.g. Research',pn:'Project name',pd:'Role and outcome'};
@@ -1275,7 +1358,7 @@ const X14=()=>{const P={r:'e.g. Content Writer',c:'Company, type of work, locati
 const X16=()=>{const P={r:'e.g. Senior Consultant',c:'Firm and practice area',b:'Advised a client on a decision; state the value delivered',d:'e.g. PhD, Economics',s:'e.g. Financial modeling',pn:'Publication or research title',pd:'Co-authors, year and key finding'};
  return `<div class="lx l16"><div class="hd">${pf()}${nm()}${tl()}<div class="ct">${ct('<i>|</i>')}</div></div>${su('Problem-solving profile: industries, functions and the client questions you answer best')}${secs(['edu','exp','projects','skills','langs','links','refs'],P)}</div>`};
 const X15=()=>{const P={r:'e.g. Content Writer',c:'Company, location',b:'Describe what you did and the result',d:'e.g. B.A. English',s:'e.g. Copywriting',pn:'Project name',pd:'Short description'};
- return `<div class="lx l15"><div class="hd"><div class="hl">${nm()}${tl()}<div class="ct">${ct()}</div></div>${S.photo?`<div class="hr">${pf('rect')}</div>`:''}</div>${su('Summary of what you do and what you offer')}<div class="bd"><div class="sd">${secs(['edu','langs','skills','refs'],P)}</div><div class="mn">${secs(['exp','projects','links','refs'],P)}</div></div></div>`};
+ return `<div class="lx l15"><div class="hd"><div class="hl">${nm()}${tl()}<div class="ct">${ct()}</div></div>${S.photo?`<div class="hr">${pf('rect')}</div>`:''}</div>${su('Summary of what you do and what you offer')}<div class="bd"><div class="sd">${secs(['edu','langs','skills','refs'],P)}</div><div class="mn">${secs(['exp','projects','links'],P)}</div></div></div>`};
 
 const THUMBS={
 14:()=>bl(8,8,34,4,LA)+bl(8,15,42,2,LD)+bl(8,20,26,1.5,LD)+bk(72,6,20,22,LT)+bl(8,34,84,1,LA)+bl(8,38,84,3,'#c9cdd9')+bl(36,48,.6,46,'#e2d3de')+rows(8,24,[52,62,72])+rows(42,50,[52,62,72,82]),
@@ -1345,6 +1428,29 @@ $('#mLib').addEventListener('click',e=>{if(e.target===$('#mLib'))$('#mLib').clas
 $('#mLibOpen').onclick=()=>{$('#mMore').classList.remove('show');libHead();libRender();setTimeout(()=>$('#mLib').classList.add('show'),200)};
 
 $('#bZ2').onclick=()=>{$('#bZ').click();$('#zl2').textContent=$('#zl').textContent};
+
+/* ===== account (stored on this device; swap AUTH for a real service later) ===== */
+const AUTH={k:'cvbuilder-user-v1',get(){try{return JSON.parse(localStorage.getItem(this.k)||'null')}catch(e){return null}},set(u){try{localStorage.setItem(this.k,JSON.stringify(u));return true}catch(e){return false}},clear(){try{localStorage.removeItem(this.k)}catch(e){}}};
+let _authAfter=null;
+const _ini=n=>((n||'').trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||'').join('')||'?').toUpperCase();
+function authUI(){const u=AUTH.get();$('#acLbl').textContent=u?u.name:'Sign in'}
+function openAuth(why,after){_authAfter=after||null;$('#authT').textContent=why?'Sign in to save':'Sign in';$('#authB').textContent=why?'Almost there! Pop in your name and email and I will file this CV in your Library.':"Hi, I'm Page! Sign in and I'll keep all your CVs together in your Library.";$('#auErr').textContent='';$('#mAuth').classList.add('show');setTimeout(()=>$('#auN').focus(),260)}
+function openAcct(){const u=AUTH.get();if(!u)return openAuth();$('#acAv').textContent=_ini(u.name);$('#acN').textContent=u.name;$('#acE').textContent=u.email;$('#mAcct').classList.add('show')}
+$('#bAcct').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(()=>AUTH.get()?openAcct():openAuth(),200)};
+$('#acLib').onclick=()=>{$('#mAcct').classList.remove('show');setTimeout(()=>$('#mLibOpen').click(),200)};
+$('#acOut').onclick=()=>{AUTH.clear();authUI();$('#mAcct').classList.remove('show');toast('Signed out')};
+$('#auGo').onclick=()=>{const n=$('#auN').value.trim(),e=$('#auE').value.trim();
+ if(!n){$('#auErr').textContent='Please add your name.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){$('#auErr').textContent='That email does not look right.';return}
+ if(!AUTH.set({name:n,email:e,at:Date.now()})){$('#auErr').textContent='This browser blocked saving. Turn off private mode and try again.';return}
+ authUI();$('#mAuth').classList.remove('show');toast('Welcome, '+n.split(' ')[0]+'!');const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)};
+['#auN','#auE'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')$('#auGo').click()});
+$('#mLib').addEventListener('click',e=>{if(!AUTH.get()&&e.target.closest('#libSave')){e.stopImmediatePropagation();e.preventDefault();openAuth(true,()=>$('#libSave').click())}},true);
+authUI();
+/* tapping near a link (the CV is scaled down on phones) opens the closest link */
+$('#paper').addEventListener('click',e=>{if(edit||e.defaultPrevented||e.target.closest('a[href]'))return;
+ let best=null,bd=22;document.querySelectorAll('#paper a[href]').forEach(a=>{for(const r of a.getClientRects()){if(r.width<1)continue;const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=a}}});
+ if(best){e.preventDefault();best.click()}});
 render();
 
 /* ===== real pagination: nothing is cut, editor pages = PDF pages ===== */
@@ -1354,12 +1460,16 @@ function pgMeasure(P,sc){const pr=P.getBoundingClientRect(),out=[];const w=docum
  while(n=w.nextNode()){if(!n.textContent.trim())continue;const el=n.parentElement;if(!el||el.closest('.pgbrk'))continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;
   const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects()){if(q.height<2||q.width<1)continue;out.push({el,top:(q.top-pr.top)/sc,bot:(q.bottom-pr.top)/sc})}}
  return out}
+function pgTarget(el,P){let t=el.closest('li,.edrow,.rf,.lg15,.lk');
  if(!t){const it=el.closest('.it,.it9');if(it&&P.contains(it))t=it}
+ if(!t)t=el.closest('.sx,section,.box,.sec,.hd15,.hd,.su')||el;
  return t}
 function pgGlue(t,P){const ok=n=>n&&n!==P&&P.contains(n);
+ if(t.matches('li')){const ul=t.parentElement;if(ul&&ul.firstElementChild===t){const ent=ul.parentElement;if(ok(ent)&&ent.matches('.it,.it9,.ed15'))t=ent;else if(ul.matches('.sk15'))t=ul}}
  for(let k=0;k<4;k++){const p1=t.parentElement;if(!ok(p1)||p1.matches('.sx,section,.box'))break;if(p1.firstElementChild!==t)break;
   const prev=p1.previousElementSibling;
   if(prev&&prev.matches('h4,.sec,.h')){const sec=p1.parentElement;t=(ok(sec)&&sec.matches('.sx,section,.box'))?sec:p1;break}
+  if(p1.matches('.sb,.it,.it9,.ed15,ul'))t=p1;else break}
  const ps=t.previousElementSibling;if(ps&&ps.matches('.sec'))t=ps;
  return t}
 function paginate(){const P=$('#paper');if(!P)return;pgClear();
@@ -1378,5 +1488,6 @@ let _pr2;const _po=new MutationObserver(()=>{cancelAnimationFrame(_pr2);_pr2=req
 _po.observe($('#paper'),{childList:true,subtree:true,characterData:true});
 setTimeout(_pgm,400);setTimeout(_pgm,1200);
 let _fp=false,_zi=0;const _zs=[1,1.5,2,.75];const setFocus=on=>{const b=document.body;if(on&&!b.classList.contains('focus')){_fp=edit;edit=false;b.classList.add('focus')}else if(!on&&b.classList.contains('focus')){b.classList.remove('focus');edit=_fp}render();setTimeout(fit,60)};$('#bFocus').onclick=()=>{setFocus(false);fit()};$('#bHide').onclick=()=>setFocus(true);
+document.addEventListener('click',e=>{if(edit&&e.target.closest('.l15 a.ll'))e.preventDefault()},true);
 setTimeout(fit,300);setTimeout(()=>document.body.classList.add('ready'),700);
 </script></body></html>
