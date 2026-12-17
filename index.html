@@ -541,7 +541,7 @@ button,.chip,.chip2,.ib,.oi,.fo,.mrow,.cvr .tx{touch-action:manipulation}
 .bar2{border-radius:28px;padding:6px 5px;box-shadow:0 10px 28px rgba(31,36,48,.08)}
 .bar2 .ib .ico{display:grid;place-items:center;width:36px;height:26px;border-radius:10px;transition:background .25s ease,color .25s ease,transform .15s ease}
 .bar2 .ib:active .ico{background:var(--t);color:var(--a)}
-body.edit #bEdit .ico{background:var(--t);color:var(--a)}
+
 #bPdf,#bPdf .ico{color:var(--a)}
 #bPdf .ico{background:var(--t)}
 /* summary styles */
@@ -735,31 +735,68 @@ body.focus .appbar,body.pdf-design .appbar{display:none!important}
 .authf input:focus{outline:2px solid var(--t);border-color:var(--a)}
 .authn{font-size:11.5px;color:#8a90a2;text-align:center;margin:8px 0 0;line-height:1.5}
 .aerr{color:#d6336c;font-size:12.5px;min-height:16px;margin:0}
+/* tap-to-type hint */
+.taphint{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:5;background:#1f2430;color:#fff;border-radius:18px;padding:8px 8px 8px 14px;font-size:13px;line-height:1.35;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;max-width:calc(100vw - 130px);box-shadow:0 8px 24px rgba(31,36,48,.18)}
+.taphint.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.taphint button{border:0;background:#ffffff26;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;flex:none;font-size:15px;line-height:1}
+body.focus .taphint{display:none}
+@keyframes edPulse{0%,100%{background:transparent}50%{background:var(--t)}}
+body.hintpulse #paper .ed{animation:edPulse 1.6s ease 2}
+@media print{.taphint{display:none!important}}
+/* Pro subscription */
+.trialpill{width:auto!important;align-self:center;border:1px solid #f6c9d8;background:#fff5f8;color:#c2185b;border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(31,36,48,.06)}
+.trialpill.end{background:#c2185b;color:#fff;border-color:#c2185b}
+.pro-price{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px}.pro-price b{font-size:34px;letter-spacing:-1px;color:var(--ink)}.pro-price span{color:#8a90a2;font-size:14px}
+#mPro .btn#proGo{background:#c2185b;color:#fff;width:100%}
+#mPro.lock [data-close]{display:none}
+/* empty photo slot: tap to add a photo right where it goes */
+.paper .pf.pfadd{display:grid;place-items:center;background:var(--t);border:1.5px dashed color-mix(in srgb,var(--a) 55%,#fff);color:var(--a);cursor:pointer;text-align:center}
+.paper .pf.pfadd span{font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.2;padding:0 4px}
+.paper .pf.pfadd:hover{background:color-mix(in srgb,var(--t) 70%,var(--a) 10%)}
+@media print{.paper .pf.pfadd{display:none!important}}
+/* × on section headings: remove a section right on the CV */
+.paper .secx{display:inline-grid;place-items:center;position:relative;width:26px;height:26px;margin-left:8px;padding:0;border:0;border-radius:50%;background:#fde8ee;color:#d6457f;font:600 17px/1 system-ui,sans-serif;letter-spacing:0;text-transform:none;vertical-align:middle;cursor:pointer;opacity:.8;flex:none}
+.paper .secx::after{content:'';position:absolute;inset:-14px}
+.paper .secx:hover{opacity:1;background:#fbd3e0}
+@media print{.paper .secx{display:none!important}}
+#utoast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:7;background:#1f2430;color:#fff;border-radius:18px;padding:7px 7px 7px 16px;font-size:13.5px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 8px 24px rgba(31,36,48,.2);white-space:nowrap}
+#utoast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#utoast button{border:0;background:#fff;color:#1f2430;border-radius:12px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+@media print{.trialpill{display:none!important}}
 </style></head><body class="edit">
 
+<div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
 
 <button id="bMore" class="zoomchip more" aria-label="More">⋯</button>
 <button id="bFocus" class="zoomchip more" aria-label="Show only the CV"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <div class="modal" id="mMore"><div class="sheet"><h3>More</h3>
 <button class="mrow" id="bAcct"><i>☺</i><span id="acLbl">Sign in</span><small>›</small></button>
+<button class="mrow" id="mProOpen"><i>★</i>CVBuilder Pro<small id="proLbl"></small></button>
+<button class="mrow" id="mEdOpen"><i>☰</i>Sections, order &amp; photo<small>›</small></button>
 <button class="mrow" id="mLibOpen"><i>▤</i>Library<small>›</small></button>
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
 <button class="mrow" id="bZ"><i>⌕</i>Zoom<small id="zl">100%</small></button>
 <button class="btn g" data-close style="margin-top:14px">Close</button></div></div>
+<div class="modal" id="mPro"><div class="sheet"><div class="edh"><h3>CVBuilder Pro</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="muted" id="proSub" style="font-size:14px;line-height:1.5"></div>
+<div class="pro-price"><b>129 ฿</b><span>per week · cancel anytime</span></div>
+<div class="perks"><div class="perk"><i>✎</i><span>Type straight onto your CV, in every layout</span></div><div class="perk"><i>▦</i><span>All 13 layouts, fonts, colours and themes</span></div><div class="perk"><i>↓</i><span>Exact, text and ATS-friendly PDF downloads</span></div><div class="perk"><i>▤</i><span>Library: save a CV for every job you apply to</span></div></div>
+<button class="btn" id="proGo">Subscribe · 129 ฿ / week</button>
+<p class="authn">Secure payment by Omise. Renews every week until you cancel.</p>
+<button class="btn g" data-close>Maybe later</button></div></div>
 <div class="dock">
+ <button id="trialPill" class="trialpill" hidden></button>
  <div class="nav"><button id="prev">‹</button><span class="code" id="code"></span><b id="lname"></b><button id="next">›</button></div>
  <div class="bar2">
-  <button id="bEdit" class="ib c1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>Edit</button>
-  <button id="bAi" class="ib c2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 20h14"/></svg></span>Import</button>
-  <button id="bLay" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></svg></span>Layout</button>
+  <button id="bLay" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></svg></span>Layouts</button>
   <button id="bTheme" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="12" r="1.1"/><circle cx="9.5" cy="7.6" r="1.1"/><circle cx="14.5" cy="7.6" r="1.1"/></svg></span>Theme</button>
   <button id="bZ2" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span id="zl2">100%</span></button>
   <button id="bHide" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Hide</button>
   <button id="bPdf" class="ib c6"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>PDF</button>
  </div>
 </div>
-<div class="modal" id="mLay"><div class="sheet"><h3>Layout</h3><div class="lgrid" id="lgrid"></div><button class="btn g" data-close>Close</button></div></div>
+<div class="modal" id="mLay"><div class="sheet"><h3>Layouts</h3><div class="lgrid" id="lgrid"></div><button class="btn g" data-close>Close</button></div></div>
 
 <div class="modal" id="mAi"><div class="sheet"><h3>Fill from text</h3>
 <div class="muted sm">Paste your old CV or notes. Use headings like Experience, Education and Skills for the best result.</div>
@@ -798,10 +835,12 @@ body.focus .appbar,body.pdf-design .appbar{display:none!important}
 <script>
 const $=s=>document.querySelector(s);
 const mkExp=()=>({role:'',company:'',from:'',to:'',city:'',bullets:['','','']});
-const D0=()=>({name:'Juthamas Suksod',title:'Creative & Content Specialist',summary:'',email:'',phone:'',city:'',site:'',
+const NPH='Firstname Surname';
+const D0=()=>({name:'',title:'Creative & Content Specialist',summary:'',email:'',phone:'',city:'',site:'',
  skills:['','','','','',''],exp:[mkExp(),mkExp()],edu:[{}],projects:[{},{}],links:[{},{}],langs:[{},{}],refs:[],hide:{}});
 let S=D0(),lay=0,edit=true,zoom=1,theme=0,fi=0,bg='#ffffff',pc='#ffffff',imgIdx=null;
 try{const s=JSON.parse(localStorage.getItem('resume-v1')||'null');if(s){S=s.S||S;lay=s.lay||0;fi=s.fi||0;if(s.v===2){theme=s.theme||0;bg=s.bg||bg;pc=s.pc||pc}}}catch(e){}
+if(S&&S.name==='Juthamas Suksod')S.name='';
 let _t;const flush=()=>{try{localStorage.setItem('resume-v1',JSON.stringify({v:2,S,lay,theme,fi,bg,pc}))}catch(e){}};
 const save=()=>{clearTimeout(_t);_t=setTimeout(flush,500)};addEventListener('pagehide',flush);
 const THEMES=[['#6b86f5','#eaf0ff'],['#f29a79','#fff1ea'],['#52b99a','#e6f6ef'],['#9a8bf5','#f0ecff'],['#ef82a8','#ffedf3'],['#4a5266','#eef0f5'],['#e39ad0','#fbeaf6'],['#e8a58f','#fdeee8'],['#8fbf9f','#eaf5ee'],['#9aa6e8','#eef0fd'],['#d98fa6','#fbebf0'],['#f4a3b8','#fdecf0'],['#f9a8d4','#fdeaf5'],['#e8638a','#fde6ee'],['#ec4899','#fde7f3'],['#d946a8','#fbe7f4'],['#c2185b','#fbe4ee'],['#f08a8a','#fdecec'],['#c98aa8','#f6ebf1']];
@@ -849,7 +888,7 @@ const X=p=>`<button class="x" data-del="${p}">×</button>`;
 const bullets=(i,ph)=>`<ul>${(S.exp[i].bullets||[]).map((_,j)=>`<li class="ed" data-p="exp.${i}.bullets.${j}" data-ph="${ph}" >${esc(String(S.exp[i].bullets[j]||'').replace(/\s*\r?\n+\s*/g,' ').replace(/^\s*[-–•*·▪●]+\s+/,''))}</li>`).join('')}</ul>${A(`exp.${i}.bullets`,'bullet')}`;
 const photo=i=>{const im=S.projects[i].img;return `<div class="ph ${im?'has':''}" data-img="${i}" style="${im?`background-image:url(${im})`:''}"><span class="lbl">+ Upload photo</span></div>`};
 
-function L9(){return `<div class="l9"><div class="hd"><div><h1>${E('name','Your name')}</h1><div class="sub">${E('title','Your title')}</div></div>
+function L9(){return `<div class="l9"><div class="hd"><div><h1>${E('name',NPH)}</h1><div class="sub">${E('title','Your title')}</div></div>
 <div class="rt">${pf()}<span class="pill">${E('site','yoursite.dev')}</span>${E('email','you@email.com')}<span>${E('phone','+1 (555) 000-0000')}${(edit||S.city)&&!H('phone')&&!H('city')?' · ':''}${E('city','City')}</span></div></div>
 <div class="muted" style="margin-top:20px;font-size:11px">${E('summary','What you build where design meets code: tools, stack and craft.')}</div>
 <div class="sec" data-k="projects">${TL('projects')}</div><div class="pg">${S.projects.map((p,i)=>`<div class="card">${photo(i)}<div style="margin-top:12px;font-weight:700" class="muted">${E(`projects.${i}.name`,'Project name')}${X('projects.'+i)}</div><div style="margin:6px 0"><span class="pill" style="background:var(--t);color:var(--a)">${E(`projects.${i}.link`,'yoursite.dev/project')}</span></div><div class="muted sm">${E(`projects.${i}.desc`,'What it does, your role and the stack')}</div></div>`).join('')}</div>${A('projects','Add project')}
@@ -858,7 +897,7 @@ ${H('langs')?'':`<div class="sec" data-k="langs">${TL('langs')}</div>${S.langs.m
 <div class="sec" data-k="exp">${TL('exp')}</div>${S.exp.map((e,i)=>`<div class="it9" style="margin-top:12px"><div class="role"><span>${E(`exp.${i}.role`,'e.g. Frontend Engineer')} <span class="c">${edit||e.company?'@ ':''}${E(`exp.${i}.company`,'Company')}</span>${X('exp.'+i)}</span><span class="c">${E(`exp.${i}.from`,'YYYY')}${edit||e.from?' – ':''}${E(`exp.${i}.to`,'Now')}</span></div>${bullets(i,'Built a component, tool or experience; cite adoption or performance')}</div>`).join('')}${A('exp','Add role')}
 <div class="sec" data-k="edu">${TL('edu')}</div>${S.edu.map((e,i)=>`<div class="edrow"><span>${E(`edu.${i}.degree`,'e.g. BS Computer Science')}${X('edu.'+i)}</span><span class="muted">${E(`edu.${i}.school`,'University')}</span><span class="muted">${E(`edu.${i}.year`,'YYYY')}</span></div>`).join('')}${A('edu','Add education')}${H('links')?'':`<div class="sec" data-k="links">${TL('links')}</div>${S.links.map((l,i)=>`<div class="edrow"><span>${E(`links.${i}.label`,'Portfolio')}${X('links.'+i)}</span><span style="color:var(--a)">${E(`links.${i}.url`,'yoursite.com/portfolio')}</span></div>`).join('')}${A('links','Add link')}`}</div>`}
 
-function L10(){return `<div class="l10"><div class="grid"><div class="box"><div class="n">00 — Index</div><h1>${E('name','Your name')}</h1><div class="ttl">${E('title','Your title')}</div></div>
+function L10(){return `<div class="l10"><div class="grid"><div class="box"><div class="n">00 — Index</div><h1>${E('name',NPH)}</h1><div class="ttl">${E('title','Your title')}</div></div>
 <div class="box c"><div class="n">01 — Contact</div>${pf()}${E('email','you@studio.com')}${E('phone','+1 (555) 000-0000')}${E('city','City, Country')}${E('site','yourstudio.com')}</div></div>
 <div class="box" style="margin-top:10px"><div class="n">02 — Profile</div><div style="font-size:14px;color:#555">${E('summary','Your studio story: what you founded, who you serve and what you are known for.')}</div></div>
 <div class="grid" style="margin-top:10px"><div class="box"><div class="h" data-k="exp"><span class="n" style="display:inline">03 — </span>${TL('exp')}</div>${S.exp.map((e,i)=>`<div class="it10" style="border-top:1px solid #eee;padding-top:10px;margin-bottom:12px"><span class="when">${E(`exp.${i}.from`,'YYYY')} →${E(`exp.${i}.to`,'Now')}</span><span class="when">${E(`exp.${i}.city`,'City')}</span>${X('exp.'+i)}<div style="font-weight:700;margin-top:10px">${E(`exp.${i}.role`,'e.g. Founder')}</div><div class="co">${E(`exp.${i}.company`,'Studio or venture')}</div>${bullets(i,'Grew a team, client list or revenue; give the number')}</div>`).join('')}${A('exp','Add role')}</div>
@@ -883,7 +922,7 @@ function linkify(){const P=$('#paper');if(!P||edit)return;
 function render(){if(lay===14)lay=15;S.hide=S.hide||{};S.titles=S.titles||{};S.links=S.links||[{},{}];S.langs=S.langs||[{},{}];S.refs=S.refs||[];if(!VIS.includes(lay))lay=VIS[0];
  const [a,t]=THEMES[theme];applyFont();applyBg();applyPc();document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--t',t);
  document.body.classList.toggle('edit',edit);
- $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1');p.style.setProperty('--pfs',S.pfs||1);p.classList.toggle('pfc',!!S.pfm);p.style.setProperty('--pfw',S.pfm?Math.round(S.pfm.w*37.795)+'px':'0px');p.style.setProperty('--pfh',S.pfm?Math.round(S.pfm.h*37.795)+'px':'0px');['def','rect','round','circle'].forEach(k=>p.classList.toggle('pfsh-'+k,(S.pfsh||'def')===k))}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();linkify();
+ $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1');p.style.setProperty('--pfs',S.pfs||1);p.classList.toggle('pfc',!!S.pfm);p.style.setProperty('--pfw',S.pfm?Math.round(S.pfm.w*37.795)+'px':'0px');p.style.setProperty('--pfh',S.pfm?Math.round(S.pfm.h*37.795)+'px':'0px');['def','rect','round','circle'].forEach(k=>p.classList.toggle('pfsh-'+k,(S.pfsh||'def')===k))}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();linkify();addSecX();
  $('#code').textContent=LAYS[lay][0];$('#lname').textContent=LAYS[lay][1];
  fit();
 }
@@ -906,7 +945,12 @@ $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileR
 $('#next').onclick=()=>{lay=VIS[(VIS.indexOf(lay)+1)%VIS.length];save();render()};
 $('#prev').onclick=()=>{lay=VIS[(VIS.indexOf(lay)+VIS.length-1)%VIS.length];save();render()};
 $('#bLay').onclick=()=>{renderLayouts();$('#mLay').classList.add('show')};
-$('#bEdit').onclick=()=>openEd();
+$('#mEdOpen').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(()=>openEd(),200)};
+(()=>{const k='cv-taphint-v1',h=$('#tapHint');let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+ const done=()=>{h.classList.remove('show');try{localStorage.setItem(k,'1')}catch(e){}};
+ h.querySelector('button').onclick=done;
+ $('#paper').addEventListener('input',()=>{if(h.classList.contains('show'))setTimeout(done,800)});
+ if(!seen)setTimeout(()=>{if(edit&&!document.body.classList.contains('focus')){h.classList.add('show');document.body.classList.add('hintpulse');setTimeout(()=>document.body.classList.remove('hintpulse'),3400)}},900)})();
 $('#bZ').onclick=()=>{const z=[1,1.5,2,.75];zoom=z[(z.indexOf(zoom)+1)%4];$('#zl').textContent=Math.round(zoom*100)+'%';fit()};
 $('#bTheme').onclick=()=>{renderFonts();renderBg();renderPc();$('#mTh').classList.add('show')};
 $('#bgs').onclick=e=>{const c=e.target.dataset.bg;if(c){bg=c;save();applyBg();renderBg()}};
@@ -915,7 +959,7 @@ $('#mTh .tabs').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;document.q
 $('#fl').onclick=e=>{const b=e.target.closest('[data-fo]');if(b){fi=+b.dataset.fo;save();render();renderFonts()}};
 $('#sw').innerHTML=THEMES.map((t,i)=>`<i data-th="${i}" style="background:${t[0]}"></i>`).join('');
 $('#sw').onclick=e=>{const i=e.target.dataset.th;if(i!=null){theme=+i;save();render()}};
-$('#bAi').onclick=()=>$('#mAi').classList.add('show');
+
 
 /* ===== Fill from text (no AI, runs in the browser) ===== */
 function parseCV(raw){
@@ -1115,7 +1159,14 @@ async function exportPDF(){
  addEventListener('afterprint',()=>{document.title=old;$('#ats').innerHTML='';document.body.classList.remove('pdf-ats')},{once:true});
  setTimeout(()=>print(),150)}
 const H=k=>!!(S.hide&&S.hide[k]);
-const etabs=[['p','Profile'],['x','Experience'],['e','Education'],['s','Skills'],['g','Languages'],['r','References'],['j','Projects'],['l','Links'],['o','Order']];let etab='p';
+const SECN={summary:'Summary',exp:'Experience',edu:'Education',skills:'Skills',langs:'Languages',projects:'Projects',links:'Links',refs:'References'};
+function addSecX(){if(!edit)return;const P=$('#paper');
+ const put=(h,k)=>{if(!h||!k||h.querySelector(':scope>.secx'))return;const b=document.createElement('button');b.type='button';b.className='secx';b.dataset.hide=k;b.setAttribute('aria-label','Remove '+(SECN[k]||k)+' from your CV');b.title='Remove from CV';b.textContent='×';h.appendChild(b)};
+ P.querySelectorAll('section.sx').forEach(s=>{const m=[...s.classList].map(c=>c.match(/^s-(\w+)$/)).find(Boolean);if(!m)return;const k=m[1]==='sum'?'summary':m[1];if(SECN[k])put(s.querySelector(':scope>h4'),k)});
+ P.querySelectorAll('.sec[data-k],.h[data-k]').forEach(h=>{if(SECN[h.dataset.k])put(h,h.dataset.k)})}
+function undoToast(t,fn){let e=$('#utoast');if(!e){e=document.createElement('div');e.id='utoast';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML='';const s=document.createElement('span');s.textContent=t;const u=document.createElement('button');u.type='button';u.textContent='Undo';u.onclick=()=>{e.classList.remove('show');fn()};e.append(s,u);e.classList.add('show');clearTimeout(undoToast._t);undoToast._t=setTimeout(()=>e.classList.remove('show'),5000)}
+$('#paper').addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.hide;S.hide=S.hide||{};S.hide[k]=true;save();render();undoToast((SECN[k]||'Section')+' removed',()=>{S.hide[k]=false;save();render()})});
+const etabs=[['p','Profile'],['x','Experience'],['e','Education'],['s','Skills'],['g','Languages'],['r','References'],['j','Projects'],['l','Links'],['o','Sections']];let etab='p';
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function field(path,label,o={}){
  if(o.opt&&H(path))return `<button class="addf" data-ea="show" data-k="${path}">+ Add ${label}</button>`;
@@ -1128,7 +1179,7 @@ const bulUI=()=>{const st=S.bst||(S.bul===false?'dash':'dot'),cl=S.bcl||'pink',t
 const tog=(k,l)=>`<label class="tog"><span>Show ${l} on CV</span><input type="checkbox" data-ea="tog" data-k="${k}" ${H(k)?'':'checked'}></label>`;
 const delb=(k,t='Delete')=>`<button class="rm" data-ea="del" data-k="${k}">${t}</button>`;
 function formHTML(){if(etab==='o')return orderHTML();if(etab==='g')return langsHTML();if(etab==='r')return refsHTML();if(etab==='l')return linksHTML();
- if(etab==='p')return photoField()+pdfTog()+field('name','Full name')+field('title','Headline')+field('email','Email',{opt:1,ph:'you@email.com'})+field('phone','Phone',{opt:1,ph:'+66 80 000 0000'})+field('city','Location',{opt:1,ph:'City, Country'})+field('site','Website or profile',{opt:1,ph:'yoursite.dev'})+field('summary','Summary',{opt:1,area:1,ph:'A short professional summary'})+sumUI();
+ if(etab==='p')return photoField()+pdfTog()+field('name','Full name',{ph:NPH})+field('title','Headline')+field('email','Email',{opt:1,ph:'you@email.com'})+field('phone','Phone',{opt:1,ph:'+66 80 000 0000'})+field('city','Location',{opt:1,ph:'City, Country'})+field('site','Website or profile',{opt:1,ph:'yoursite.dev'})+field('summary','Summary',{opt:1,area:1,ph:'A short professional summary'})+sumUI();
  if(etab==='x')return tog('exp','Experience')+bulUI()+S.exp.map((e,i)=>`<div class="ic"><div class="ich"><b>Experience ${i+1}</b><span class="mvb"><button type="button" data-ea="xmv" data-k="${i}:-1" aria-label="Move up" ${i===0?'disabled':''}>▲</button><button type="button" data-ea="xmv" data-k="${i}:1" aria-label="Move down" ${i===S.exp.length-1?'disabled':''}>▼</button></span>${delb('exp.'+i)}</div>${field(`exp.${i}.role`,'Job title')}${field(`exp.${i}.company`,'Company')}<div class="two">${field(`exp.${i}.from`,'From',{ph:'YYYY'})}${field(`exp.${i}.to`,'To',{ph:'Now'})}</div>${field(`exp.${i}.city`,'Location')}<div class="fg"><div class="fl"><label>Highlights</label></div>${(e.bullets||[]).map((b,j)=>`<div class="br"><textarea data-f="exp.${i}.bullets.${j}" rows="3">${esc(b)}</textarea><div class="hb"><button type="button" data-ea="hmv" data-k="${i}:${j}:-1" aria-label="Move up" ${j===0?'disabled':''}>▲</button><button type="button" data-ea="hmv" data-k="${i}:${j}:1" aria-label="Move down" ${j===e.bullets.length-1?'disabled':''}>▼</button><button type="button" data-ea="hcp" data-k="${i}:${j}" aria-label="Copy highlight" title="Copy">${ICO_CP}</button><button type="button" data-ea="hps" data-k="${i}:${j}" aria-label="Paste" title="Paste">${ICO_PS}</button>${delb(`exp.${i}.bullets.${j}`,'×')}</div></div>`).join('')}<button class="addf" style="margin-top:4px" data-ea="add" data-k="exp.${i}.bullets">+ Add highlight</button></div></div>`).join('')+`<button class="addf" data-ea="add" data-k="exp">+ Add experience</button>`;
  if(etab==='e')return tog('edu','Education')+S.edu.map((e,i)=>`<div class="ic"><div class="ich"><b>Education ${i+1}</b>${delb('edu.'+i)}</div>${field(`edu.${i}.degree`,'Degree')}${field(`edu.${i}.school`,'School')}<div class="two">${field(`edu.${i}.year`,'Year',{ph:'YYYY'})}${field(`edu.${i}.note`,'Notes')}</div></div>`).join('')+`<button class="addf" data-ea="add" data-k="edu">+ Add education</button>`;
  if(etab==='s')return tog('skills','Skills')+`<div style="margin-top:16px">${S.skills.map((s,i)=>s?`<span class="sk">${esc(s)}<button data-ea="del" data-k="skills.${i}">×</button></span>`:'').join('')}</div><div class="addrow"><input id="skIn" placeholder="Add skills, separated by commas"><button class="btn" data-ea="skadd">Add</button></div>`;
@@ -1215,7 +1266,7 @@ B['exp@7']=P=>{const item=(e,i)=>`<div class="it"><div class="r1"><b>${E(`exp.${
  return `<div class="xcols"><div>${S.exp.slice(0,at).map((e,i)=>item(e,i)).join('')}</div><div>${S.exp.slice(at).map((e,j)=>item(e,j+at)).join('')}</div></div>`+A('exp','Add role')};
 const secs=(d,P)=>ord(d).map(k=>sec(k,P)).join('');
 const su=(ph,t)=>H('summary')?'':`<section class="sx s-sum"><h4>${TLx('sum',t||'Profile')}</h4><div class="sb sm">${E('summary',ph)}</div></section>`;
-const nm=()=>`<h1>${E('name','Your name')}</h1>`,tl=()=>`<div class="tt">${E('title','Your title')}</div>`;
+const nm=()=>`<h1>${E('name',NPH)}</h1>`,tl=()=>`<div class="tt">${E('title','Your title')}</div>`;
 const X3=()=>{const P={r:'e.g. Senior Consultant',c:'Firm and practice area',b:'Advised a client on a decision; state the value delivered',d:'e.g. PhD, Economics',s:'e.g. Financial modeling',pn:'Publication or research title',pd:'Co-authors, year and key finding'};
  return `<div class="lx l3"><div class="hd">${pf()}${nm()}${tl()}<div class="ct">${ct('<i>|</i>')}</div></div>${su('Problem-solving profile: industries, functions and the client questions you answer best')}${secs(['edu','exp','projects','skills','langs','links','refs'],P)}</div>`};
 const X4=()=>{const P={r:'e.g. Senior Project Manager',c:'Company or site',b:'Cut cost, lead time or defects by a measurable amount',d:'e.g. BS Industrial Engineering',s:'e.g. Lean Six Sigma',pn:'Program or rollout',pd:'Budget, timeline and outcome'};
@@ -1225,12 +1276,12 @@ const X5=()=>{const P={r:'e.g. Product Manager, Growth',c:'Company and product a
 const X6=()=>{const P={r:'e.g. Lead Product Designer',c:'Studio or company',b:'Redesigned a flow or system; show the effect on users or the business',d:'e.g. BFA Interaction Design',s:'e.g. Figma',pn:'Case study title',pd:'Role, team and outcome'};
  return `<div class="lx l6"><div class="top"><div>${pf()}<div class="ct col">${ct()}</div></div><div>${nm()}${tl()}<div class="sm">${H('summary')?'':E('summary','Design point of view: the problems you love and how you partner with product and engineering')}</div></div></div>${secs(['exp','projects','skills','langs','edu','links','refs'],P)}</div>`};
 const X7=()=>{const P={r:'e.g. Creative Producer',c:'Agency or brand',b:'Shaped a campaign or rebrand; cite reach, awareness or awards',d:'e.g. BA Communications',s:'e.g. Brand positioning',pn:'Campaign or brand name',pd:'Brief, idea and result'};
- return `<div class="lx l7"><div class="sd">${S.photo?pf('lg'):'<div class="av"></div>'}${nm()}<div class="tt">${E('title','Your title')}</div><section class="sx"><h4>${TLx('contact','Contact')}</h4><div class="ct col">${ct()}</div></section>${secs(['skills','langs','edu'],P)}</div><div class="mn">${su('What brands hire you for: positioning, campaigns and the audiences you know best')}${secs(['exp','projects','links','refs'],P)}</div></div>`};
+ return `<div class="lx l7"><div class="sd">${S.photo||edit?pf('lg'):'<div class="av"></div>'}${nm()}<div class="tt">${E('title','Your title')}</div><section class="sx"><h4>${TLx('contact','Contact')}</h4><div class="ct col">${ct()}</div></section>${secs(['skills','langs','edu'],P)}</div><div class="mn">${su('What brands hire you for: positioning, campaigns and the audiences you know best')}${secs(['exp','projects','links','refs'],P)}</div></div>`};
 const X8=()=>{const P={r:'e.g. Copy Lead',c:'Agency, publication or brand',b:'Wrote a line, campaign or story; note reach or award',d:'e.g. MFA Creative Writing',s:'e.g. Long-form editing',pn:'Campaign, article or book',pd:'Your role and where it ran'};
  return `<div class="lx l8">${pf('abs')}${nm()}<div class="row"><span class="tt">${E('title','Your title')}</span><span class="ct">${ct()}</span></div>${H('summary')?'':`<div class="man">${E('summary','Write a one-line manifesto: what you make, for whom, and why it matters.')}</div>`}${secs(['exp'],P)}<div class="cols"><div>${secs(['projects','links','refs'],P)}</div><div>${secs(['skills','langs','edu'],P)}</div></div></div>`};
 const ORD_LAB=TT;
 function curOrd(){const d=['exp','edu','skills','langs','projects','links'];return S.order?S.order.filter(k=>d.includes(k)).concat(d.filter(k=>!S.order.includes(k))):(lay===8?['projects','skills','langs','exp','edu','links']:d)}
-const orderHTML=()=>`<div class="muted sm" style="margin-top:14px">Drag ☰ (or tap ▲ ▼) to reorder the sections on your CV. Not used by Asymmetric Neo (L08).</div><div id="ol">${curOrd().map(k=>`<div class="oi" data-sec="${k}"><span class="dh">☰</span><b>${TT[k]}</b><span><button class="rm" data-ea="mv" data-k="${k}:-1">▲</button><button class="rm" data-ea="mv" data-k="${k}:1">▼</button></span></div>`).join('')}</div>`;
+const orderHTML=()=>`<div class="tl" style="margin-top:14px">Show on CV</div><div class="muted sm" style="margin:4px 0 2px">Turn a section back on here after removing it with ×.</div>${Object.keys(SECN).map(k=>`<label class="tog"><span>${SECN[k]}</span><input type="checkbox" data-ea="tog" data-k="${k}" ${H(k)?'':'checked'}></label>`).join('')}<div class="tl" style="margin-top:18px">Order</div><div class="muted sm" style="margin-top:14px">Drag ☰ (or tap ▲ ▼) to reorder the sections on your CV. Not used by Asymmetric Neo (L08).</div><div id="ol">${curOrd().map(k=>`<div class="oi" data-sec="${k}"><span class="dh">☰</span><b>${TT[k]}</b><span><button class="rm" data-ea="mv" data-k="${k}:-1">▲</button><button class="rm" data-ea="mv" data-k="${k}:1">▼</button></span></div>`).join('')}</div>`;
 let dg=null;
 mEd.addEventListener('pointerdown',e=>{const h=e.target.closest('.dh');if(!h)return;dg=h.closest('.oi');dg.classList.add('drag');e.preventDefault();if(h.setPointerCapture)h.setPointerCapture(e.pointerId)});
 mEd.addEventListener('pointermove',e=>{if(!dg)return;const o=document.elementFromPoint(e.clientX,e.clientY),t=o&&o.closest('.oi');if(t&&t!==dg){const r=t.getBoundingClientRect();t.parentNode.insertBefore(dg,e.clientY<r.top+r.height/2?t:t.nextSibling)}});
@@ -1241,7 +1292,7 @@ function applyPc(){if(!/^#[0-9a-f]{6}$/i.test(pc))pc='#ffffff';document.document
 function renderPc(){$('#pcs').innerHTML=PCS.map(([n,c])=>`<i data-pc="${c}" title="${n}" class="${c===pc?'on':''}" style="background:${c}"></i>`).join('');$('#pcn').textContent=(PCS.find(x=>x[1]===pc)||['Custom'])[0];$('#pcc').value=pc}
 $('#pcs').onclick=e=>{const c=e.target.dataset.pc;if(c){pc=c;save();applyPc();renderPc()}};
 $('#pcc').oninput=e=>{pc=e.target.value;save();applyPc();renderPc()};
-const pf=c=>S.photo?`<div class="pf ${c||''}" style="background-image:url(${S.photo})"></div>`:'';
+const pf=c=>S.photo?`<div class="pf ${c||''}" style="background-image:url(${S.photo})"></div>`:(edit?`<div class="pf ${c||''} pfadd" role="button" aria-label="Add photo"><span>+ Photo</span></div>`:'');
 const PFPRE=[['','Default'],['2.5x3.5','1 inch · 2.5×3.5 cm'],['3.5x4.5','2 inch · 3.5×4.5 cm'],['4x6','4×6 cm'],['3x3','Square · 3×3 cm'],['c','Custom']];
 const photoField=()=>{const m=S.pfm,cus=!!(m&&m.custom),act=!m?'':cus?'c':(m.w+'x'+m.h);
  const sc=Math.round((S.pfs||1)*100);
@@ -1252,7 +1303,7 @@ const photoField=()=>{const m=S.pfm,cus=!!(m&&m.custom),act=!m?'':cus?'c':(m.w+'
  ${m?'':`<div class="seg" id="pfseg">${[[75,'Small'],[100,'Medium'],[130,'Large'],[160,'XL']].map(([v,n])=>`<button type="button" class="${sc===v?'on':''}" data-ea="pfsb" data-v="${v}">${n}</button>`).join('')}</div><input type="range" class="pfs" data-ea="pfs" min="50" max="200" step="5" value="${sc}" aria-label="Photo scale">`}
  <div class="fl" style="margin-top:14px"><label>Photo shape</label></div>
  <div class="seg" id="pfsh">${[['def','Default'],['rect','Square'],['round','Rounded'],['circle','Circle']].map(([v,n])=>`<button type="button" class="${(S.pfsh||'def')===v?'on':''}" data-ea="pfsh" data-v="${v}">${n}</button>`).join('')}</div>`:'')+`</div>`};
-$('#paper').addEventListener('click',e=>{if(e.target.closest('.pf'))openEd('p')});
+$('#paper').addEventListener('click',e=>{const p=e.target.closest('.pf');if(!p)return;if(p.classList.contains('pfadd')){imgIdx=-1;$('#file').click()}else openEd('p')});
 function observeFonts(){const bs=document.querySelectorAll('#fl .fo');if(!window.IntersectionObserver){bs.forEach(b=>loadFont(+b.dataset.fo));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){loadFont(+x.target.dataset.fo);io.unobserve(x.target)}}),{rootMargin:'250px'});bs.forEach(b=>io.observe(b))}
 document.querySelectorAll('.modal .sheet').forEach(sh=>{
@@ -1354,7 +1405,7 @@ const ini=()=>(S.name||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].t
 const X10=()=>{const P={r:'e.g. Senior Designer',c:'Company',b:'Led a redesign; cite the result',d:'e.g. B.A. Design',s:'e.g. Research',pn:'Project name',pd:'Role and outcome'};
  return `<div class="lx n1"><div class="band"><div>${nm()}${tl()}<div class="ct" style="margin-top:8px">${ct(' · ')}</div></div>${pf('lg2')}</div><div class="cols2"><div>${su('A short summary of what you do and for whom')}${secs(['exp','projects'],P)}</div><div>${secs(['skills','langs','edu','links','refs'],P)}</div></div></div>`};
 const X12=()=>{const P={r:'e.g. Senior Designer',c:'Company',b:'Led a redesign; cite the result',d:'e.g. B.A. Design',s:'e.g. Research',pn:'Project name',pd:'Role and outcome'};
- return `<div class="lx n3">${S.photo?pf('lg3'):`<div class="mg">${esc(ini())}</div>`}${nm()}${tl()}<div class="ct">${ct(' · ')}</div><div class="rule"></div>${su('A short summary of what you do and for whom')}${secs(['exp','edu','skills','langs','projects','links','refs'],P)}</div>`};
+ return `<div class="lx n3">${S.photo||edit?pf('lg3'):`<div class="mg">${esc(ini())}</div>`}${nm()}${tl()}<div class="ct">${ct(' · ')}</div><div class="rule"></div>${su('A short summary of what you do and for whom')}${secs(['exp','edu','skills','langs','projects','links','refs'],P)}</div>`};
 const X13=()=>{const P={r:'e.g. Senior Designer',c:'Company',b:'Led a redesign; cite the result',d:'e.g. B.A. Design',s:'e.g. Research',pn:'Project name',pd:'Role and outcome'};
  return `<div class="lx n4"><div class="mn">${nm()}${tl()}<div class="ct" style="margin:6px 0 4px">${ct(' · ')}</div>${su('A short summary of what you do and for whom')}${secs(['exp','projects'],P)}</div><div class="rl">${pf('lg')}${secs(['skills','langs','edu','links','refs'],P)}</div></div>`};
 const bl=(l,t,w,h,c)=>`<b style="position:absolute;left:${l}%;top:${t}%;width:${w}%;height:${h||3}px;border-radius:2px;background:${c||'#dfe3ec'}"></b>`;
@@ -1362,11 +1413,11 @@ const bk=(l,t,w,h,c)=>`<b style="position:absolute;left:${l}%;top:${t}%;width:${
 const LA='var(--a)',LT='var(--t)',LD='#2a3040';
 const rows=(l,w,ts)=>ts.map(t=>bl(l,t,w)+bl(l,t+6,w*.8)).join('');
 const X14=()=>{const P={r:'e.g. Content Writer',c:'Company, type of work, location',b:'Describe what you did and the result',d:'e.g. B.A. English',s:'e.g. Copywriting',pn:'Project name',pd:'Short description'};
- return `<div class="lx l14"><div class="hd14"><div class="hl"><h1>${E('name','Your name')}</h1><div class="tt">${E('title','Your professional tagline')}</div><div class="ct col">${ct()}</div></div><div class="hr">${S.photo?pf('rect'):'<div class="pf rect empty"></div>'}</div></div>${su('Summary of your qualifications and experience','Summary of Qualifications')}<div class="cols14"><div class="c1">${secs(['edu','langs','skills'],P)}</div><div class="c2">${secs(['exp','projects','links','refs'],P)}</div></div></div>`};
+ return `<div class="lx l14"><div class="hd14"><div class="hl"><h1>${E('name',NPH)}</h1><div class="tt">${E('title','Your professional tagline')}</div><div class="ct col">${ct()}</div></div><div class="hr">${pf('rect')}</div></div>${su('Summary of your qualifications and experience','Summary of Qualifications')}<div class="cols14"><div class="c1">${secs(['edu','langs','skills'],P)}</div><div class="c2">${secs(['exp','projects','links','refs'],P)}</div></div></div>`};
 const X16=()=>{const P={r:'e.g. Senior Consultant',c:'Firm and practice area',b:'Advised a client on a decision; state the value delivered',d:'e.g. PhD, Economics',s:'e.g. Financial modeling',pn:'Publication or research title',pd:'Co-authors, year and key finding'};
  return `<div class="lx l16"><div class="hd">${pf()}${nm()}${tl()}<div class="ct">${ct('<i>|</i>')}</div></div>${su('Problem-solving profile: industries, functions and the client questions you answer best')}${secs(['edu','exp','projects','skills','langs','links','refs'],P)}</div>`};
 const X15=()=>{const P={r:'e.g. Content Writer',c:'Company, location',b:'Describe what you did and the result',d:'e.g. B.A. English',s:'e.g. Copywriting',pn:'Project name',pd:'Short description'};
- return `<div class="lx l15"><div class="hd"><div class="hl">${nm()}${tl()}<div class="ct">${ct()}</div></div>${S.photo?`<div class="hr">${pf('rect')}</div>`:''}</div>${su('Summary of what you do and what you offer')}<div class="bd"><div class="sd">${secs(['edu','langs','skills','refs'],P)}</div><div class="mn">${secs(['exp','projects','links'],P)}</div></div></div>`};
+ return `<div class="lx l15"><div class="hd"><div class="hl">${nm()}${tl()}<div class="ct">${ct()}</div></div>${S.photo||edit?`<div class="hr">${pf('rect')}</div>`:''}</div>${su('Summary of what you do and what you offer')}<div class="bd"><div class="sd">${secs(['edu','langs','skills','refs'],P)}</div><div class="mn">${secs(['exp','projects','links'],P)}</div></div></div>`};
 
 const THUMBS={
 14:()=>bl(8,8,34,4,LA)+bl(8,15,42,2,LD)+bl(8,20,26,1.5,LD)+bk(72,6,20,22,LT)+bl(8,34,84,1,LA)+bl(8,38,84,3,'#c9cdd9')+bl(36,48,.6,46,'#e2d3de')+rows(8,24,[52,62,72])+rows(42,50,[52,62,72,82]),
@@ -1498,4 +1549,26 @@ setTimeout(_pgm,400);setTimeout(_pgm,1200);
 let _fp=false,_zi=0;const _zs=[1,1.5,2,.75];const setFocus=on=>{const b=document.body;if(on&&!b.classList.contains('focus')){_fp=edit;edit=false;b.classList.add('focus')}else if(!on&&b.classList.contains('focus')){b.classList.remove('focus');edit=_fp}render();setTimeout(fit,60)};$('#bFocus').onclick=()=>{setFocus(false);fit()};$('#bHide').onclick=()=>setFocus(true);
 document.addEventListener('click',e=>{if(edit&&e.target.closest('.l15 a.ll'))e.preventDefault()},true);
 setTimeout(fit,300);setTimeout(()=>document.body.classList.add('ready'),700);
+/* ===== Pro subscription: 1-day free trial, then 129 THB per week (Omise) ===== */
+const PRO={link:'' /* paste your Omise payment link here */,tk:'cv-trial-start-v1',pk:'cv-pro-v1',day:864e5};
+let _t0=0;try{_t0=+localStorage.getItem(PRO.tk)||0;if(!_t0){_t0=Date.now();localStorage.setItem(PRO.tk,String(_t0))}}catch(e){_t0=Date.now()}
+const isPro=()=>{try{return localStorage.getItem(PRO.pk)==='1'}catch(e){return false}};
+const trialLeft=()=>Math.max(0,_t0+PRO.day-Date.now());
+const isLocked=()=>!isPro()&&trialLeft()<=0;
+const fmtLeft=ms=>{const t=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(t/60),m=t%60;return h?h+'h '+m+'m':m+'m'};
+function proUI(){const p=$('#trialPill'),l=isLocked(),pro=isPro();
+ p.hidden=pro;p.textContent=l?'Free trial ended · Go Pro':'Free trial · '+fmtLeft(trialLeft())+' left · Go Pro';p.classList.toggle('end',l);
+ $('#proLbl').textContent=pro?'Active':l?'Trial ended':fmtLeft(trialLeft())+' left';
+ $('#proSub').textContent=pro?'Thanks for being Pro!':l?'Your 1-day free trial has ended. Subscribe to keep editing and downloading your CV.':'You are on the 1-day free trial with everything unlocked. Subscribe any time to keep it all after the trial ends.';
+ $('#mPro').classList.toggle('lock',l);requestAnimationFrame(fit)}
+function openPro(){proUI();document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!=='mPro')m.classList.remove('show')});$('#mPro').classList.add('show')}
+function lockApp(){if(!isLocked())return;if(edit){edit=false;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();render()}openPro()}
+$('#trialPill').onclick=openPro;
+$('#mProOpen').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(openPro,200)};
+$('#proGo').onclick=()=>{if(!PRO.link){toast('Payments are being set up. Please check back soon');return}window.open(PRO.link,'_blank','noopener')};
+/* after the trial, every action opens the Pro sheet instead */
+document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#mPro .sheet'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
+document.addEventListener('beforeinput',e=>{if(isLocked())e.preventDefault()},true);
+proUI();setInterval(()=>{proUI();if(isLocked()&&!$('#mPro').classList.contains('show'))lockApp()},30000);
+if(isLocked())setTimeout(lockApp,400);
 </script></body></html>
