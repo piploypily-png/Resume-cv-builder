@@ -1,1 +1,6 @@
-{ "name": "cv-builder", "version": "1.0.0", "private": true }
+{
+  "name": "cvbuilder",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" }
+}

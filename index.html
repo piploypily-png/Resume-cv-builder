@@ -69,7 +69,7 @@ ul{margin:6px 0 0;padding-left:14px;color:#555;font-size:11.5px}
 .bar button{background:none;border:0;font:inherit;font-size:11px;font-weight:500;flex:1;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--ink)}
 .bar svg{width:21px;height:21px}
 .bar .on{color:var(--a)}
-.modal{position:fixed;inset:0;background:#10183a40;display:flex;opacity:0;pointer-events:none;transition:opacity .2s;align-items:flex-end;justify-content:center;z-index:9}
+.modal{position:fixed;inset:0;background:#10183a40;display:flex;opacity:0;pointer-events:none;transition:opacity .2s;align-items:flex-end;justify-content:center;z-index:50}
 .modal.show{opacity:1;pointer-events:auto}
 .sheet{transform:translateY(24px);transition:transform .25s ease}.modal.show .sheet{transform:none}
 .fo{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid #e5e7ee;border-radius:12px;background:#fff;margin-bottom:8px;font-size:16px;cursor:pointer;color:var(--ink)}.fo.on{border-color:var(--a);background:var(--t)}
@@ -749,6 +749,12 @@ body.hintpulse #paper .ed{animation:edPulse 1.6s ease 2}
 .pro-price{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px}.pro-price b{font-size:34px;letter-spacing:-1px;color:var(--ink)}.pro-price span{color:#8a90a2;font-size:14px}
 #mPro .btn#proGo{background:#c2185b;color:#fff;width:100%}
 #mPro.lock [data-close]{display:none}
+#mPro .btn:disabled{opacity:.55;cursor:wait}
+.proqr{margin-top:14px;text-align:center;background:#fff;border:1px solid #eceef3;border-radius:18px;padding:16px}
+.proqr img{width:min(260px,70vw);height:auto;display:block;margin:0 auto 10px}
+.proqr p{font-size:13px;color:#6b7184;margin:0;line-height:1.5}
+.prorest{margin-top:12px;font-size:14px;color:#6b7184}.prorest summary{cursor:pointer;padding:6px 0}
+#proErr{margin-top:8px;text-align:center}
 /* empty photo slot: tap to add a photo right where it goes */
 .paper .pf.pfadd{display:grid;place-items:center;background:var(--t);border:1.5px dashed color-mix(in srgb,var(--a) 55%,#fff);color:var(--a);cursor:pointer;text-align:center}
 .paper .pf.pfadd span{font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.2;padding:0 4px}
@@ -763,6 +769,166 @@ body.hintpulse #paper .ed{animation:edPulse 1.6s ease 2}
 #utoast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #utoast button{border:0;background:#fff;color:#1f2430;border-radius:12px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
 @media print{.trialpill{display:none!important}}
+
+/* ===== toolbar + layout switcher: one card ===== */
+html body .dock .deck{display:flex;flex-direction:column;background:#fff;border:1px solid #e7e9ef;border-radius:22px;box-shadow:0 14px 34px rgba(31,36,48,.10);overflow:hidden;max-width:400px;padding:0}
+html body[data-tone] .dock .deck .nav{display:grid!important;grid-template-columns:38px 1fr 38px;align-items:center;gap:4px;width:100%;padding:7px 8px 9px;background:none;border:0;border-radius:0;box-shadow:none;position:relative;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body[data-tone] .dock .deck .nav:after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(var(--a),var(--a)) 0 0/var(--lp,8%) 100% no-repeat,#eef0f4;transition:background-size .35s ease}
+html body[data-tone] .dock .deck .nav>button:not(.lmid){width:38px;height:34px;border-radius:10px;border:0;background:none;box-shadow:none;color:#8a90a2;font-size:22px;line-height:1}
+html body[data-tone] .dock .deck .nav>button:not(.lmid):active{background:#f3f4f8;color:var(--ink)}
+html body[data-tone] .dock .deck .nav .lmid{width:auto;height:auto;border-radius:10px;border:0;background:none;box-shadow:none;font-size:inherit}
+.deck .lmid{display:flex;align-items:baseline;justify-content:center;gap:8px;min-width:0;background:none;border:0;font:inherit;cursor:pointer;padding:4px 0;color:inherit}
+html body[data-tone] .dock .deck .nav .code{background:none;padding:0;border-radius:0;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--a)}
+html body[data-tone] .dock .deck .nav b{font-size:15px;font-weight:650;color:#1f2430;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck .lmid small{font-size:11px;color:#a3a8b6;font-variant-numeric:tabular-nums}
+html body .dock .deck .bar2{border:0;border-top:1px solid #f1f2f6;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none;width:100%;padding:7px 4px 8px}
+.bar2 .ib .ico.heart{font-size:17px;line-height:1;filter:saturate(0) brightness(.62)}
+#bReq .ico.heart{filter:none}
+/* ===== sign in: plain ===== */
+.authsheet .edh{margin-bottom:2px}
+.authsub{font-size:14px;color:#6b7184;margin:0 0 16px;line-height:1.5}
+.authtabs{display:flex;gap:4px;background:#f3f4f8;border-radius:12px;padding:4px;margin-bottom:14px}
+.authtabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font:inherit;font-size:14px;font-weight:600;color:#6b7184;cursor:pointer}
+.authtabs button.on{background:#fff;color:#1f2430;box-shadow:0 1px 3px rgba(31,36,48,.1)}
+.authf input[hidden]{display:none}
+.acsync{font-size:12.5px;color:#6b7184;margin:2px 4px 8px}
+/* ===== request ===== */
+.devcard{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #eceef4;border-radius:16px;margin:4px 0 12px}
+.devav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:var(--a);font-weight:700;font-size:15px;flex:none}
+.devcard b{display:block;font-size:15px;color:#1f2430}.devcard span{font-size:13px;color:#6b7184}
+.devmsg{font-size:14px;line-height:1.55;color:#3b4050;margin:0 0 10px}
+.devabout{color:#5b6275;padding:0 2px}
+#devTx{width:100%;min-height:120px;border:1px solid #dfe2ec;border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;resize:vertical;margin-bottom:8px;background:#fff}
+#devTx:focus{outline:2px solid var(--t);border-color:var(--a)}
+/* ===== photo crop ===== */
+.cropwrap{display:grid;place-items:center;background:#f3f4f8;border-radius:16px;padding:16px;margin:4px 0 6px}
+.cropbox{position:relative;overflow:hidden;background:#dfe2ea;touch-action:none;cursor:grab;box-shadow:0 0 0 2px #fff,0 4px 18px rgba(31,36,48,.15)}
+.cropbox:active{cursor:grabbing}
+.cropbox img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none;pointer-events:none;max-width:none}
+.crophint{font-size:12px;color:#8a90a2;text-align:center;margin:4px 0 0}
+#mCrop .seg button{font-size:12.5px}
+/* pinch zoom on the CV */
+html,body{touch-action:pan-x pan-y}
+.lnk{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--a);cursor:pointer;padding:6px}
+
+/* switcher and toolbar as two separate cards */
+html body .dock .deck{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;gap:10px;align-items:center}
+html body[data-tone] .dock .deck .nav{width:auto;min-width:260px;max-width:100%;background:#fff;border:1px solid #e7e9ef;border-radius:18px;box-shadow:0 10px 26px rgba(31,36,48,.08);overflow:hidden;padding:6px 8px 8px}
+html body[data-tone] .dock .deck .nav:after{left:0;right:0;border-radius:0}
+html body .dock .deck .bar2{background:#fff;border:1px solid #e7e9ef;border-radius:22px;box-shadow:0 12px 30px rgba(31,36,48,.09);padding:7px 4px 8px}
+
+/* switcher v3: dark pill, distinct from the toolbar */
+html body[data-tone] .dock .deck .nav{background:#1f2430;border:0;border-radius:999px;box-shadow:0 10px 26px rgba(31,36,48,.22);padding:5px;min-width:0;grid-template-columns:36px auto 36px;gap:2px}
+html body[data-tone] .dock .deck .nav:after{display:none}
+html body[data-tone] .dock .deck .nav>button:not(.lmid){width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px}
+html body[data-tone] .dock .deck .nav>button:not(.lmid):active{background:rgba(255,255,255,.18);color:#fff}
+html body[data-tone] .dock .deck .nav .lmid{padding:0 12px;gap:9px;align-items:center}
+html body[data-tone] .dock .deck .nav .code{background:var(--a);color:#fff;border-radius:999px;padding:4px 7px;font-size:10px;letter-spacing:.06em}
+html body[data-tone] .dock .deck .nav b{color:#fff;font-size:14.5px;font-weight:600}
+html body[data-tone] .dock .deck .nav .lmid small{color:rgba(255,255,255,.5);font-size:11px}
+
+/* toolbar v3: dark, matches the switcher; accent colour for highlights */
+html body .dock .deck .bar2{background:#1f2430;border:0;box-shadow:0 12px 30px rgba(31,36,48,.22)}
+html body .dock .deck .bar2 .ib,html body .dock .deck .bar2 .ib .ico{color:rgba(255,255,255,.72)}
+html body .dock .deck .bar2 .ib:active .ico{background:rgba(255,255,255,.12);color:#fff}
+html body .dock .deck .bar2 #bPdf,html body .dock .deck .bar2 #bPdf .ico{color:#fff}
+html body .dock .deck .bar2 #bPdf .ico{background:var(--a)}
+html body .dock .deck .bar2 #bReq .ico{color:var(--a)}
+html body .dock .deck .bar2 #bReq svg{fill:var(--a);fill-opacity:.25}
+
+html body .dock .deck .bar2 .ib{white-space:nowrap}
+
+/* removed sections wait on the right edge */
+#shelf{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#shelf .stab{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:8px 4px 7px 6px;border:0;border-radius:14px 0 0 14px;background:#1f2430;color:#fff;font:inherit;font-size:9.5px;font-weight:600;line-height:1.1;cursor:pointer;box-shadow:-4px 6px 18px rgba(31,36,48,.18);transform:translateX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease;text-align:center}
+#shelf .stab svg{width:18px;height:18px;color:var(--a)}
+#shelf .stab span{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#shelf .stab .pl{position:absolute;left:-7px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--a);color:#fff;font-size:12px;line-height:16px;font-weight:700}
+#shelf .stab{position:relative}
+#shelf .stab:active{transform:translateX(-4px)}
+#shelf .stab.in{transform:translateX(100%);opacity:0}
+#shelf .stab.back{transform:translateX(-14px) scale(.9);opacity:0}
+#shelf .shd{pointer-events:none;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a90a2;text-align:center;width:64px;padding-left:4px}
+body:not(.edit) #shelf,body.focus #shelf,body.pdf-design #shelf{display:none}
+.flyghost{position:fixed;z-index:9;pointer-events:none;background:#1f2430;color:#fff;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:600;box-shadow:0 8px 22px rgba(31,36,48,.25);transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .5s ease;white-space:nowrap}
+.secgone{transition:opacity .22s ease,transform .3s ease;opacity:0!important;transform:translateX(40px)}
+@media print{#shelf,.flyghost{display:none!important}}
+
+/* section controls: move up / down next to × */
+.secmv{display:inline-grid;place-items:center;position:relative;width:22px;height:22px;margin-left:4px;padding:0;border:1px solid #e3e6ee;border-radius:7px;background:#fff;color:#6b7184;cursor:pointer;vertical-align:middle;flex:none;opacity:.85}
+.secmv svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.secmv:hover{opacity:1;color:var(--a);border-color:var(--a)}
+.secmv:active{transform:scale(.9)}
+.secmv[disabled]{visibility:hidden}
+.secmv+.secx{margin-left:4px}
+.secmv:first-of-type{margin-left:8px}
+.secflash{animation:secflash .9s ease}
+@keyframes secflash{0%{background:color-mix(in srgb,var(--a) 18%,transparent)}100%{background:transparent}}
+@media print{.secmv{display:none!important}}
+/* shelf v2: one clean rail on the right edge */
+#shelf{background:#1f2430;border-radius:16px 0 0 16px;padding:8px 0 6px;gap:0;box-shadow:-6px 10px 28px rgba(31,36,48,.2);pointer-events:auto}
+#shelf:empty{display:none}
+#shelf .stab{width:62px;padding:8px 4px 7px;border-radius:0;background:none;box-shadow:none;color:rgba(255,255,255,.85);font-size:9.5px;font-weight:500;gap:4px}
+#shelf .stab+.stab{border-top:1px solid rgba(255,255,255,.08)}
+#shelf .stab:hover,#shelf .stab:active{background:rgba(255,255,255,.06);transform:none}
+#shelf .stab .pl{display:none}
+#shelf .stab svg{width:19px;height:19px}
+#shelf .shd{width:62px;padding:0 0 6px;color:rgba(255,255,255,.45);font-size:8.5px;letter-spacing:.1em}
+/* export: file name */
+.fnl{display:block;font-size:12px;font-weight:600;color:#6b7184;margin:2px 2px 6px}
+.fnrow{display:flex;align-items:center;border:1px solid #dfe2ec;border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden}
+.fnrow:focus-within{outline:2px solid var(--t);border-color:var(--a)}
+.fnrow input{flex:1;min-width:0;border:0;outline:0;padding:13px 0 13px 14px;font:inherit;font-size:15px;background:none}
+.fnrow span{padding:0 14px 0 2px;color:#8a90a2;font-size:15px}
+
+/* bigger, non-overlapping tap areas for ▲ ▼ × */
+html body .paper .secmv{width:30px;height:30px;margin-left:6px;border-radius:9px}
+html body .paper .secmv:first-of-type{margin-left:10px}
+html body .paper .secmv svg{width:18px;height:18px}
+html body .paper .secmv::after{content:'';position:absolute;inset:-12px -3px}
+html body .paper .secmv~.secx{width:30px;height:30px;margin-left:6px}
+html body .paper .secmv~.secx::after{inset:-12px -3px}
+
+/* bars v4: white, accent highlights */
+html body[data-tone] .dock .deck .nav{background:#fff;border:1px solid #e7e9ef;box-shadow:0 10px 26px rgba(31,36,48,.08)}
+html body[data-tone] .dock .deck .nav>button:not(.lmid){background:#f3f4f8;color:#4a5064}
+html body[data-tone] .dock .deck .nav>button:not(.lmid):active{background:var(--t);color:var(--a)}
+html body[data-tone] .dock .deck .nav b{color:#1f2430}
+html body[data-tone] .dock .deck .nav .lmid small{color:#a3a8b6}
+html body .dock .deck .bar2{background:#fff;border:1px solid #e7e9ef;box-shadow:0 12px 30px rgba(31,36,48,.09)}
+html body .dock .deck .bar2 .ib,html body .dock .deck .bar2 .ib .ico{color:#6b7184}
+html body .dock .deck .bar2 .ib:active .ico{background:var(--t);color:var(--a)}
+html body .dock .deck .bar2 #bPdf{color:var(--a)}
+html body .dock .deck .bar2 #bPdf .ico{color:#fff;background:var(--a)}
+#shelf{background:#fff;border:1px solid #e7e9ef;border-right:0;box-shadow:-6px 10px 28px rgba(31,36,48,.1)}
+#shelf .stab{color:#3b4050}
+#shelf .stab+.stab{border-top:1px solid #f0f1f5}
+#shelf .stab:hover,#shelf .stab:active{background:var(--t)}
+#shelf .shd{color:#a3a8b6}
+.flyghost{background:#fff;color:#1f2430;border:1px solid #e7e9ef}
+/* trial notice */
+#mTrial .sheet{text-align:left}
+.tnote{display:flex;gap:12px;align-items:flex-start;background:var(--t);border-radius:14px;padding:12px 14px;margin:4px 0 14px;font-size:14px;line-height:1.5;color:#3b4050}
+.tnote svg{width:22px;height:22px;flex:none;color:var(--a);margin-top:1px}
+
+/* section controls as one tidy pill */
+html body .paper .secctl{display:inline-flex;align-items:center;gap:0;margin-left:10px;padding:2px;border:1px solid #e3e6ee;border-radius:11px;background:#fff;vertical-align:middle;white-space:nowrap;box-shadow:0 1px 3px rgba(31,36,48,.06);text-transform:none;letter-spacing:0;font-weight:400;line-height:1}
+html body .paper .secctl .secmv,html body .paper .secctl .secx{width:28px;height:28px;margin:0;border:0;border-radius:8px;background:none;box-shadow:none;opacity:1}
+html body .paper .secctl .secmv{color:#6b7184}
+html body .paper .secctl .secmv:hover{background:var(--t);color:var(--a)}
+html body .paper .secctl .secx{color:#d6457f;font-size:18px;position:relative;margin-left:3px}
+html body .paper .secctl .secx:before{content:'';position:absolute;left:-2px;top:6px;bottom:6px;width:1px;background:#e8eaf0}
+html body .paper .secctl .secx:hover{background:#fde8ee}
+html body .paper .secctl .secmv::after,html body .paper .secctl .secx::after{content:'';position:absolute;inset:-10px -1px}
+html body .paper .secctl .secmv[disabled]{visibility:visible;opacity:.25;pointer-events:none}
+@media print{.secctl{display:none!important}}
+
+#shelf{display:none!important}
+#mEdOpen{display:none!important}
+#backList .mrow small{font-size:18px;color:var(--a);font-weight:600}
+#backList .mrow i svg{width:18px;height:18px;color:var(--a)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#bMore.bump{animation:bump .45s ease}
 </style></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
@@ -773,30 +939,50 @@ body.hintpulse #paper .ed{animation:edPulse 1.6s ease 2}
 <div class="modal" id="mMore"><div class="sheet"><h3>More</h3>
 <button class="mrow" id="bAcct"><i>☺</i><span id="acLbl">Sign in</span><small>›</small></button>
 <button class="mrow" id="mProOpen"><i>★</i>CVBuilder Pro<small id="proLbl"></small></button>
-<button class="mrow" id="mEdOpen"><i>☰</i>Sections, order &amp; photo<small>›</small></button>
+<button class="mrow" id="mEdOpen" hidden><i>☰</i>Sections, order &amp; photo<small>›</small></button>
+<button class="mrow" id="mBackOpen" hidden><i>↺</i>Bring back<small id="backN"></small></button>
 <button class="mrow" id="mLibOpen"><i>▤</i>Library<small>›</small></button>
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
 <button class="mrow" id="bZ"><i>⌕</i>Zoom<small id="zl">100%</small></button>
 <button class="btn g" data-close style="margin-top:14px">Close</button></div></div>
 <div class="modal" id="mPro"><div class="sheet"><div class="edh"><h3>CVBuilder Pro</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <div class="muted" id="proSub" style="font-size:14px;line-height:1.5"></div>
+<div id="proBuy">
 <div class="pro-price"><b>129 ฿</b><span>per week · cancel anytime</span></div>
 <div class="perks"><div class="perk"><i>✎</i><span>Type straight onto your CV, in every layout</span></div><div class="perk"><i>▦</i><span>All 13 layouts, fonts, colours and themes</span></div><div class="perk"><i>↓</i><span>Exact, text and ATS-friendly PDF downloads</span></div><div class="perk"><i>▤</i><span>Library: save a CV for every job you apply to</span></div></div>
-<button class="btn" id="proGo">Subscribe · 129 ฿ / week</button>
-<p class="authn">Secure payment by Omise. Renews every week until you cancel.</p>
-<button class="btn g" data-close>Maybe later</button></div></div>
+<div class="authf"><input id="proEmail" type="email" placeholder="Email for your receipt" autocomplete="email" maxlength="120"></div>
+<button class="btn" id="proCard">Pay by card · renews weekly</button>
+<button class="btn g" id="proPP">PromptPay QR · 7 days</button>
+<p class="authn">Secure payment by Omise. The card plan renews every week until you cancel. PromptPay gives you 7 days and does not renew by itself.</p>
+<button class="lnk" id="proSignIn" type="button">Already have an account? Sign in</button>
+<details class="prorest"><summary>Have a member key instead?</summary><div class="lib-h"><input id="proKeyIn" placeholder="Member key, e.g. cvb_..." autocomplete="off" spellcheck="false"><button class="btn" id="proKeyGo">Restore</button></div></details>
+</div>
+<div id="proHave" hidden>
+<div class="mrow" style="cursor:default"><i>★</i><span><b id="proUntil"></b><br><small id="proRenew" style="margin:0"></small></span></div>
+<div class="lib-n" style="margin-top:14px">Your member key. Use it to turn on Pro on another device:</div>
+<div class="lib-h"><input id="proKeyOut" readonly><button class="btn g" id="proKeyCopy">Copy</button></div>
+<button class="btn g" id="proExtend">Add 7 days with PromptPay</button>
+<button class="btn g" id="proCancel">Cancel auto-renew</button>
+</div>
+<div id="proQR" class="proqr" hidden><img id="proQRimg" alt="PromptPay QR code"><p>Scan with any Thai banking app. This page unlocks by itself as soon as the payment arrives.</p></div>
+<p class="aerr" id="proErr"></p>
+<button class="btn g" data-close id="proClose">Maybe later</button></div></div>
 <div class="dock">
  <button id="trialPill" class="trialpill" hidden></button>
- <div class="nav"><button id="prev">‹</button><span class="code" id="code"></span><b id="lname"></b><button id="next">›</button></div>
+ <div class="deck">
+ <div class="nav"><button id="prev" aria-label="Previous layout">‹</button><button class="lmid" id="lmid" aria-label="All layouts"><span class="code" id="code"></span><b id="lname"></b><small id="lpos"></small></button><button id="next" aria-label="Next layout">›</button></div>
  <div class="bar2">
-  <button id="bLay" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></svg></span>Layouts</button>
+  <button id="bLay" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></svg></span>Templates</button>
   <button id="bTheme" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="12" r="1.1"/><circle cx="9.5" cy="7.6" r="1.1"/><circle cx="14.5" cy="7.6" r="1.1"/></svg></span>Theme</button>
-  <button id="bZ2" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span id="zl2">100%</span></button>
+  
   <button id="bHide" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Hide</button>
   <button id="bPdf" class="ib c6"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>PDF</button>
+  <button id="bReq" class="ib c7"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2.1 0 3.5 1.2 4.3 2.4l1.3 1.8 1.3-1.8C14.1 6.2 15.5 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg></span>Request</button>
+  <button id="bLang" class="ib c5" aria-label="Language"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span id="langLbl">ภาษา</span></button>
+ </div>
  </div>
 </div>
-<div class="modal" id="mLay"><div class="sheet"><h3>Layouts</h3><div class="lgrid" id="lgrid"></div><button class="btn g" data-close>Close</button></div></div>
+<div class="modal" id="mLay"><div class="sheet"><h3>Templates</h3><div class="lgrid" id="lgrid"></div><button class="btn g" data-close>Close</button></div></div>
 
 <div class="modal" id="mAi"><div class="sheet"><h3>Fill from text</h3>
 <div class="muted sm">Paste your old CV or notes. Use headings like Experience, Education and Skills for the best result.</div>
@@ -806,6 +992,7 @@ body.hintpulse #paper .ed{animation:edPulse 1.6s ease 2}
 <div class="modal" id="mTh"><div class="sheet"><h3>Theme</h3><div class="tabs"><button data-tab="tCv" class="on">CV theme</button><button data-tab="tApp">App background</button></div><div id="tCv"><div class="tl">Accent color</div><div class="sw" id="sw"></div><div class="tl">Paper color · <span id="pcn"></span></div><div class="sw" id="pcs"></div><label class="cust">Custom color <input type="color" id="pcc" value="#ffffff"></label><div class="tl">CV font</div><div id="fl"></div></div><div id="tApp" hidden><div class="tl">Color · <span id="bgn"></span></div><div class="sw" id="bgs"></div><label class="cust">Custom color <input type="color" id="bgc" value="#cfc6b9"></label></div><button class="btn g" data-close>Close</button></div></div>
 <div class="modal" id="mEd"><div class="sheet edsheet"><div class="edh"><h3>Edit content</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="etabs" id="etabs"></div><div class="edb" id="edb"></div></div></div>
 <div class="modal" id="mEx"><div class="sheet"><h3>Export PDF</h3>
+<label class="fnl" for="exName">File name</label><div class="fnrow"><input id="exName" maxlength="80" autocomplete="off" spellcheck="false"><span>.pdf</span></div>
 <button class="btn" id="exD">Exact PDF<br><small style="font-weight:400;opacity:.85">A sharp copy of what you see in the editor. Text stays searchable and links stay clickable</small></button>
 <button class="btn g" id="exV">Text PDF (vector)<br><small style="font-weight:400;opacity:.7">Built from live text. Smaller file, but fonts can look slightly different</small></button>
 <button class="btn g" id="exA">ATS-friendly PDF<br><small style="font-weight:400;opacity:.7">Plain text-style version, not the design. For job portals only</small></button>
@@ -816,19 +1003,48 @@ body.hintpulse #paper .ed{animation:edPulse 1.6s ease 2}
 <div class="lib-h"><button class="btn g" id="libNew" style="flex:1;margin:0;padding:12px;font-size:14px">+ New blank CV</button><button class="btn g" id="libFolderAdd" style="flex:1;margin:0;padding:12px;font-size:14px">+ New folder</button></div>
 <div class="lib-h" id="libFRow" hidden><input id="libFName" placeholder="Folder name" maxlength="40"><button class="btn" id="libFOk">Add</button></div>
 <div id="libList"></div></div></div>
-<div class="modal" id="mAuth"><div class="sheet"><div class="edh"><h3 id="authT">Save your CVs</h3><button class="xb" data-close aria-label="Close">×</button></div>
-<div class="hello"><svg width="104" height="112" viewBox="0 0 104 112" aria-hidden="true"><ellipse cx="52" cy="106" rx="30" ry="4.5" fill="#eceef5"/><rect x="20" y="10" width="64" height="88" rx="14" fill="#fff" stroke="#cfd4e4" stroke-width="2.5"/><path d="M62 10v16a4 4 0 004 4h18" fill="#ecebff" stroke="#cfd4e4" stroke-width="2.5" stroke-linejoin="round"/><circle cx="41" cy="52" r="4.2" fill="#2b2f45"/><circle cx="63" cy="52" r="4.2" fill="#2b2f45"/><circle cx="42.4" cy="50.6" r="1.3" fill="#fff"/><circle cx="64.4" cy="50.6" r="1.3" fill="#fff"/><ellipse cx="33" cy="63" rx="6" ry="3.8" fill="#ffc2d6"/><ellipse cx="71" cy="63" rx="6" ry="3.8" fill="#ffc2d6"/><path d="M45 63q7 8 14 0" fill="none" stroke="#2b2f45" stroke-width="2.6" stroke-linecap="round"/><path d="M26 72q-12-6-14-18" fill="none" stroke="#cfd4e4" stroke-width="3.5" stroke-linecap="round"/><path d="M78 72q12-6 14-18" fill="none" stroke="#cfd4e4" stroke-width="3.5" stroke-linecap="round"/><path d="M52 80l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#f48fb1"/><path d="M34 26h20M34 34h12" stroke="#d8dcea" stroke-width="3" stroke-linecap="round"/></svg>
-<div class="bubble" id="authB">Hi, I'm Page! Sign in and I'll keep all your CVs together in your Library.</div></div>
-<div class="perks"><div class="perk"><i>▤</i><span>Save a CV for every job you apply to</span></div><div class="perk"><i>✎</i><span>Come back any time and keep editing</span></div><div class="perk"><i>⇄</i><span>Switch templates in one tap, no retyping</span></div></div>
-<div class="authf"><input id="auN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="80"><p class="aerr" id="auErr"></p></div>
-<button class="btn" id="auGo" style="width:100%">Continue</button>
-<p class="authn">No password needed for now. Your account and saved CVs stay on this device and this browser.</p></div></div>
+<div class="modal" id="mAuth"><div class="sheet authsheet"><div class="edh"><h3 id="authT">Sign in</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<p class="authsub" id="authSub">Keep your CVs in your account and open them on any device.</p>
+<div class="authtabs" id="auTabs"><button type="button" data-m="login" class="on">Sign in</button><button type="button" data-m="signup">Create account</button></div>
+<form class="authf" id="auForm" onsubmit="return false"><input id="auN" placeholder="Full name" autocomplete="name" maxlength="50" hidden><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="auP" type="password" placeholder="Password" autocomplete="current-password" maxlength="200"><p class="aerr" id="auErr"></p>
+<button class="btn" id="auGo" style="width:100%">Sign in</button></form>
+<p class="authn" id="auNote">Forgot your password? Tap Request (♡) in the toolbar and tell us your email. We will help you get back in.</p></div></div>
 <div class="modal" id="mAcct"><div class="sheet"><div class="edh"><h3>Your account</h3><button class="xb" data-close aria-label="Close">×</button></div>
-<div class="mrow" style="margin-top:4px"><i id="acAv">?</i><span><b id="acN"></b><br><small id="acE" style="margin:0"></small></span></div>
+<div class="mrow" style="margin-top:4px;cursor:default"><i id="acAv">?</i><span><b id="acN"></b><br><small id="acE" style="margin:0"></small></span></div>
+<p class="acsync" id="acSync"></p>
 <button class="mrow" id="acLib"><i>▤</i>My CVs<small>›</small></button>
-<button class="mrow" id="acOut"><i>↪</i>Sign out<small>Saved CVs stay here</small></button>
+<button class="mrow" id="acOut"><i>↪</i>Sign out<small>CVs stay in your account</small></button>
 <button class="btn g" data-close style="margin-top:14px">Close</button></div></div>
 
+<div class="modal" id="mDev"><div class="sheet"><div class="edh"><h3>Request</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="devcard"><div class="devav">PP</div><div><b>Meet the developer</b><span>Piploy Pily · 29 · indie maker from Thailand</span></div></div>
+<p class="devmsg devabout">Hi, I'm Piploy! I built CVBuilder because making a good-looking CV shouldn't take a whole weekend. I design every layout and read every message here myself, so your feedback goes straight to the person who shapes what comes next.</p>
+<p class="devmsg">Do you find bugs? Or experience any issue? Tell me right in the box. I'll keep improving and you can expect it to be done just for you.</p>
+<textarea id="devTx" placeholder="A bug, an idea, a layout you wish we had..." maxlength="3000"></textarea>
+<div class="authf"><input id="devCt" placeholder="Email or LINE ID, if you'd like a reply (optional)" maxlength="120"></div>
+<p class="aerr" id="devErr"></p>
+<button class="btn" id="devGo">Send</button>
+<button class="btn g" data-close>Close</button></div></div>
+<div class="modal" id="mCrop"><div class="sheet"><div class="edh"><h3>Photo</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="cropwrap"><div class="cropbox" id="cropBox"><img id="cropImg" alt="" draggable="false"></div></div>
+<p class="crophint">Drag to move · pinch or use the slider to zoom</p>
+<input type="range" class="pfs" id="cropZ" min="100" max="400" step="1" value="100" aria-label="Zoom photo">
+<div class="tl" style="margin-top:12px">Size on your CV</div>
+<div class="seg seg3" id="cropSz"></div>
+<div class="tl" style="margin-top:12px">Shape</div>
+<div class="seg" id="cropSh"></div>
+<button class="btn" id="cropOk">Use photo</button>
+<div class="lib-h"><button class="btn g" id="cropNew" style="flex:1;margin:0">Choose another</button><button class="btn g" id="cropRm" style="flex:1;margin:0">Remove</button></div>
+</div></div>
+<div class="modal" id="mTrial"><div class="sheet"><div class="edh"><h3>Free trial</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="tnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>During the free trial, your CV is saved in this browser only. If you clear your browser or switch devices, it will not come with you.</span></div>
+<p class="devmsg">Go Pro with an account to keep your CVs saved and open them anywhere.</p>
+<button class="btn" id="trGo">Go Pro</button>
+<button class="btn g" id="trOk">Got it</button></div></div>
+<div class="modal" id="mBack"><div class="sheet"><div class="edh"><h3>Bring back</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<p class="authsub">Sections you removed from your CV. Tap one to put it back.</p>
+<div id="backList"></div>
+<button class="btn g" data-close>Close</button></div></div>
 <div id="ats"></div>
 <input type="file" id="file" accept="image/*" hidden>
 
@@ -841,7 +1057,7 @@ const D0=()=>({name:'',title:'Creative & Content Specialist',summary:'',email:''
 let S=D0(),lay=0,edit=true,zoom=1,theme=0,fi=0,bg='#ffffff',pc='#ffffff',imgIdx=null;
 try{const s=JSON.parse(localStorage.getItem('resume-v1')||'null');if(s){S=s.S||S;lay=s.lay||0;fi=s.fi||0;if(s.v===2){theme=s.theme||0;bg=s.bg||bg;pc=s.pc||pc}}}catch(e){}
 if(S&&S.name==='Juthamas Suksod')S.name='';
-let _t;const flush=()=>{try{localStorage.setItem('resume-v1',JSON.stringify({v:2,S,lay,theme,fi,bg,pc}))}catch(e){}};
+let _t;const flush=()=>{try{const j=JSON.stringify({v:2,S,lay,theme,fi,bg,pc});if(localStorage.getItem('resume-v1')===j)return;localStorage.setItem('resume-v1',j)}catch(e){}cloudLater()};
 const save=()=>{clearTimeout(_t);_t=setTimeout(flush,500)};addEventListener('pagehide',flush);
 const THEMES=[['#6b86f5','#eaf0ff'],['#f29a79','#fff1ea'],['#52b99a','#e6f6ef'],['#9a8bf5','#f0ecff'],['#ef82a8','#ffedf3'],['#4a5266','#eef0f5'],['#e39ad0','#fbeaf6'],['#e8a58f','#fdeee8'],['#8fbf9f','#eaf5ee'],['#9aa6e8','#eef0fd'],['#d98fa6','#fbebf0'],['#f4a3b8','#fdecf0'],['#f9a8d4','#fdeaf5'],['#e8638a','#fde6ee'],['#ec4899','#fde7f3'],['#d946a8','#fbe7f4'],['#c2185b','#fbe4ee'],['#f08a8a','#fdecec'],['#c98aa8','#f6ebf1']];
 const VIS=[2,3,4,5,6,7,8,9,10,12,13,15,16];const LAYS=[['','removed'],['','removed'],['L01','Minimal Ivy'],['L02','Sage Note'],['L03','Lotus Grid'],['L04','Willow Column'],['L05','Moonlit Studio'],['L06','Ink Bloom'],['L07','Meadow Gallery'],['L08','Drift'],['L09','Soft Dawn'],['',''],['L10','Rose Monogram'],['L11','Silk Rail'],['','removed'],['L12','Orchid Muse'],['L13','Blush Ledger']];
@@ -923,7 +1139,7 @@ function render(){if(lay===14)lay=15;S.hide=S.hide||{};S.titles=S.titles||{};S.l
  const [a,t]=THEMES[theme];applyFont();applyBg();applyPc();document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--t',t);
  document.body.classList.toggle('edit',edit);
  $('#paper').dataset.l=lay;if(window._ll!==lay){window._ll=lay;const pp=$('#paper');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap')}{const p=$('#paper'),st=S.bst||(S.bul===false?'dash':'dot');p.classList.toggle('bdot',st==='dot');p.classList.toggle('bdash',st==='dash');{const sm=S.sumst||'plain';['plain','box','bar','hl','accent','quote','out'].forEach(k=>p.classList.toggle('sm-'+k,k===sm))}{const ts=S.tst||(S.thl===false?'plain':'stripe');['stripe','underline','pill','bar','color','plain'].forEach(k=>p.classList.toggle('ts-'+k,k===ts))}p.style.setProperty('--bc',(S.bcl||'pink')==='gray'?'#b9bdc9':'#f48fb1');p.style.setProperty('--pfs',S.pfs||1);p.classList.toggle('pfc',!!S.pfm);p.style.setProperty('--pfw',S.pfm?Math.round(S.pfm.w*37.795)+'px':'0px');p.style.setProperty('--pfh',S.pfm?Math.round(S.pfm.h*37.795)+'px':'0px');['def','rect','round','circle'].forEach(k=>p.classList.toggle('pfsh-'+k,(S.pfsh||'def')===k))}$('#paper').innerHTML=[null,null,X3,X4,X5,X6,X7,X8,L9,L10,X10,null,X12,X13,X14,X15,X16][lay]();prune();linkify();addSecX();
- $('#code').textContent=LAYS[lay][0];$('#lname').textContent=LAYS[lay][1];
+ $('#code').textContent=LAYS[lay][0];$('#lname').textContent=LAYS[lay][1];{const i=VIS.indexOf(lay)+1;$('#lpos').textContent=i+'/'+VIS.length;document.documentElement.style.setProperty('--lp',(i/VIS.length*100).toFixed(1)+'%')}
  fit();
 }
 const vw=()=>Math.min(innerWidth,document.documentElement.clientWidth||innerWidth,(window.visualViewport&&visualViewport.width)||innerWidth);
@@ -940,7 +1156,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.img!==undefined&&edit){imgIdx=+t.dataset.img;$('#file').click();return}
  save();render();
 });
-$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');if(imgIdx===-1){const m=Math.min(im.width,im.height),z=Math.min(1000,m);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S.photo=c.toDataURL('image/jpeg',.93)}else{const k=Math.min(1,1000/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.projects[imgIdx].img=c.toDataURL('image/jpeg',.72)}save();render();if($('#mEd').classList.contains('show'))renderForm()};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');if(imgIdx===-1){const k=Math.min(1,1600/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);openCrop(c.toDataURL('image/jpeg',.9),true);return}else{const k=Math.min(1,1000/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.projects[imgIdx].img=c.toDataURL('image/jpeg',.72)}save();render();if($('#mEd').classList.contains('show'))renderForm()};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
 
 $('#next').onclick=()=>{lay=VIS[(VIS.indexOf(lay)+1)%VIS.length];save();render()};
 $('#prev').onclick=()=>{lay=VIS[(VIS.indexOf(lay)+VIS.length-1)%VIS.length];save();render()};
@@ -1150,7 +1366,7 @@ function atsHTML(){
  if(lk.length)o+='<h2>Links</h2>'+lk.map(l=>`<p>${v(l.label)?'<b>'+h(v(l.label))+'</b>: ':''}${h(v(l.url))}</p>`).join('');
  return o}
 async function exportPDF(){
- loadFont(0);const body=atsHTML(),old=document.title,fn=(S.name||'CV').replace(/\s+/g,'_')+'_CV';
+ loadFont(0);const body=atsHTML(),old=document.title,fn=pdfName();
  try{if(typeof claude!=='undefined'){const d=await claude.use('downloads');if(d){
   const doc=`<!doctype html><html><head><meta charset="utf-8"><title>${esc(fn)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"><style>${ATS_CSS}@page{size:A4;margin:14mm}</style></head><body><div id="ats">${body}</div><script>setTimeout(()=>print(),600)<\/script></body></html>`;
@@ -1160,12 +1376,12 @@ async function exportPDF(){
  setTimeout(()=>print(),150)}
 const H=k=>!!(S.hide&&S.hide[k]);
 const SECN={summary:'Summary',exp:'Experience',edu:'Education',skills:'Skills',langs:'Languages',projects:'Projects',links:'Links',refs:'References'};
-function addSecX(){if(!edit)return;const P=$('#paper');
- const put=(h,k)=>{if(!h||!k||h.querySelector(':scope>.secx'))return;const b=document.createElement('button');b.type='button';b.className='secx';b.dataset.hide=k;b.setAttribute('aria-label','Remove '+(SECN[k]||k)+' from your CV');b.title='Remove from CV';b.textContent='×';h.appendChild(b)};
+function addSecX(){renderShelf();if(!edit)return;const P=$('#paper');
+ const put=(h,k)=>{if(!h||!k||h.querySelector(':scope>.secctl'))return;const g=document.createElement('span');g.className='secctl';h.appendChild(g);if(k!=='summary')['up','dn'].forEach(d=>{const m=document.createElement('button');m.type='button';m.className='secmv';m.dataset.mv=d;m.dataset.k=k;m.setAttribute('aria-label',(d==='up'?'Move up ':'Move down ')+(SECN[k]||k));m.title=d==='up'?'Move up':'Move down';m.innerHTML=d==='up'?'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';g.appendChild(m)});const b=document.createElement('button');b.type='button';b.className='secx';b.dataset.hide=k;b.setAttribute('aria-label','Remove '+(SECN[k]||k)+' from your CV');b.title='Remove from CV';b.textContent='×';g.appendChild(b)};
  P.querySelectorAll('section.sx').forEach(s=>{const m=[...s.classList].map(c=>c.match(/^s-(\w+)$/)).find(Boolean);if(!m)return;const k=m[1]==='sum'?'summary':m[1];if(SECN[k])put(s.querySelector(':scope>h4'),k)});
- P.querySelectorAll('.sec[data-k],.h[data-k]').forEach(h=>{if(SECN[h.dataset.k])put(h,h.dataset.k)})}
+ P.querySelectorAll('.sec[data-k],.h[data-k]').forEach(h=>{if(SECN[h.dataset.k])put(h,h.dataset.k)});secMvState()}
 function undoToast(t,fn){let e=$('#utoast');if(!e){e=document.createElement('div');e.id='utoast';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML='';const s=document.createElement('span');s.textContent=t;const u=document.createElement('button');u.type='button';u.textContent='Undo';u.onclick=()=>{e.classList.remove('show');fn()};e.append(s,u);e.classList.add('show');clearTimeout(undoToast._t);undoToast._t=setTimeout(()=>e.classList.remove('show'),5000)}
-$('#paper').addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.hide;S.hide=S.hide||{};S.hide[k]=true;save();render();undoToast((SECN[k]||'Section')+' removed',()=>{S.hide[k]=false;save();render()})});
+$('#paper').addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.hide;shelfAway(k,b,()=>{S.hide=S.hide||{};S.hide[k]=true;save();render();shelfPop(k);undoToast(tr(SECN[k]||'Section')+(LANG==='th'?' ถูกนำออก · นำกลับได้ที่ •••':' removed · bring it back from •••'),()=>{S.hide[k]=false;save();render()})})});
 const etabs=[['p','Profile'],['x','Experience'],['e','Education'],['s','Skills'],['g','Languages'],['r','References'],['j','Projects'],['l','Links'],['o','Sections']];let etab='p';
 const escA=s=>esc(s).replace(/"/g,'&quot;');
 function field(path,label,o={}){
@@ -1192,6 +1408,10 @@ function prune(){
   if(lay===8){const h=[...P.querySelectorAll('.l9 > .sec')].find(x=>x.dataset.k===k);if(h){let n=h.nextElementSibling;h.remove();while(n&&!n.classList.contains('sec')){const nx=n.nextElementSibling;n.remove();n=nx}}}
   else if(lay===9)[...P.querySelectorAll('.l10 .box')].filter(b=>{const h=b.querySelector(':scope > .h');return h&&h.dataset.k===k}).forEach(b=>b.remove())}
  if(H('summary')){if(lay===8){const m=P.querySelector('.l9 > .muted');if(m)m.remove()}else if(lay===9){const b=[...P.querySelectorAll('.l10 > .box')].find(b=>{const n=b.querySelector('.n');return n&&n.textContent.startsWith('02')});if(b)b.remove()}}
+ if(lay===9&&S.order){const rk=k=>{const i=S.order.indexOf(k);return i<0?999:i};
+  const resl=items=>{const slots=items.map(it=>{const m=document.createComment('');it.n[0].before(m);return m});[...items].sort((x,y)=>rk(x.k)-rk(y.k)).forEach((it,i)=>{const f=document.createDocumentFragment();it.n.forEach(n=>f.appendChild(n));slots[i].replaceWith(f)})};
+  const grp=new Map();P.querySelectorAll('.l10 .box').forEach(b=>{if(b.querySelectorAll('.h[data-k]').length!==1)return;if(!grp.has(b.parentElement))grp.set(b.parentElement,[]);grp.get(b.parentElement).push({k:b.querySelector('.h[data-k]').dataset.k,n:[b]})});grp.forEach(resl);
+  P.querySelectorAll('.l10 > .box').forEach(b=>{const hs=[...b.querySelectorAll(':scope > .h[data-k]')];if(hs.length<2)return;resl(hs.map(h=>{const n=[h];let x=h.nextElementSibling;while(x&&!(x.matches('.h[data-k]'))){n.push(x);x=x.nextElementSibling}return{k:h.dataset.k,n}}))})}
  if(lay===8&&S.order){const box=P.querySelector('.l9'),g={};[...P.querySelectorAll('.l9 > .sec')].forEach(h=>{const k=Object.keys(map).find(x=>x===h.dataset.k),a=[h];let n=h.nextElementSibling;while(n&&!n.classList.contains('sec')){a.push(n);n=n.nextElementSibling}g[k]=a});S.order.forEach(k=>g[k]&&g[k].forEach(n=>box.appendChild(n)))}
  if(lay===9)P.querySelectorAll('.l10 .grid').forEach(g=>{if(g.children.length===1)g.style.gridTemplateColumns='1fr'})}
 let _pr;const rp=()=>{clearTimeout(_pr);_pr=setTimeout(render,110)};
@@ -1303,7 +1523,7 @@ const photoField=()=>{const m=S.pfm,cus=!!(m&&m.custom),act=!m?'':cus?'c':(m.w+'
  ${m?'':`<div class="seg" id="pfseg">${[[75,'Small'],[100,'Medium'],[130,'Large'],[160,'XL']].map(([v,n])=>`<button type="button" class="${sc===v?'on':''}" data-ea="pfsb" data-v="${v}">${n}</button>`).join('')}</div><input type="range" class="pfs" data-ea="pfs" min="50" max="200" step="5" value="${sc}" aria-label="Photo scale">`}
  <div class="fl" style="margin-top:14px"><label>Photo shape</label></div>
  <div class="seg" id="pfsh">${[['def','Default'],['rect','Square'],['round','Rounded'],['circle','Circle']].map(([v,n])=>`<button type="button" class="${(S.pfsh||'def')===v?'on':''}" data-ea="pfsh" data-v="${v}">${n}</button>`).join('')}</div>`:'')+`</div>`};
-$('#paper').addEventListener('click',e=>{const p=e.target.closest('.pf');if(!p)return;if(p.classList.contains('pfadd')){imgIdx=-1;$('#file').click()}else openEd('p')});
+$('#paper').addEventListener('click',e=>{const p=e.target.closest('.pf');if(!p)return;if(p.classList.contains('pfadd')){imgIdx=-1;$('#file').click()}else{let o='';try{o=localStorage.getItem('cv-photo-src')||''}catch(e){}openCrop(o||S.photo,false)}});
 function observeFonts(){const bs=document.querySelectorAll('#fl .fo');if(!window.IntersectionObserver){bs.forEach(b=>loadFont(+b.dataset.fo));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){loadFont(+x.target.dataset.fo);io.unobserve(x.target)}}),{rootMargin:'250px'});bs.forEach(b=>io.observe(b))}
 document.querySelectorAll('.modal .sheet').forEach(sh=>{
@@ -1341,7 +1561,7 @@ function prepPrint(){const P=$('#paper');
  if(lay===8)P.querySelectorAll('.l9 > .sec').forEach(h=>{const g=[h];let n=h.nextElementSibling;while(n&&!n.classList.contains('sec')){g.push(n);n=n.nextElementSibling}if(!g.some(filled))g.forEach(x=>x.classList.add('pdf-hide'))});
  if(lay===9)P.querySelectorAll('.l10 .box').forEach(b=>{if(b.querySelector(':scope > .h')&&!filled(b))b.classList.add('pdf-hide')})}
 async function exportDesigned(){
- const fn=(S.name||'CV').replace(/\s+/g,'_')+'_CV',old=document.title;
+ const fn=pdfName(),old=document.title;
  if(typeof claude!=='undefined'){try{const d=await claude.use('downloads');if(d){prepPrint();
   const cs=getComputedStyle(document.documentElement),vars=['--a','--t','--pc','--f'].map(k=>k+':'+cs.getPropertyValue(k)).join(';');
   const css=document.querySelector('style').textContent;
@@ -1361,7 +1581,7 @@ function printOnScreen(on){if(on){for(const sh of document.styleSheets){let rs;t
 /* Exact PDF: every page is captured from the editor's own rendering (so it looks identical), then text and links are added on top so it stays searchable and clickable */
 async function exportExact(){
  if(typeof claude!=='undefined')return exportDesigned();
- const fn=(S.name||'CV').replace(/\s+/g,'_')+'_CV',wasEdit=edit,old=document.title;
+ const fn=pdfName(),wasEdit=edit,old=document.title;
  const ov=document.createElement('div');ov.id='pdfbusy';ov.textContent='Creating PDF…';document.documentElement.appendChild(ov);
  let root=null,fail=null;
  try{
@@ -1442,7 +1662,7 @@ const LK='resume-lib-v1';
 let LIB={folders:[],cvs:[],cur:null,open:null};
 try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&Array.isArray(l.cvs))LIB={folders:l.folders||[],cvs:l.cvs,cur:l.cur||null,open:null}}catch(e){}
 const lid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function libFlush(){try{localStorage.setItem(LK,JSON.stringify({folders:LIB.folders,cvs:LIB.cvs,cur:LIB.cur}));return true}catch(e){return false}}
+function libFlush(){try{const j=JSON.stringify({folders:LIB.folders,cvs:LIB.cvs,cur:LIB.cur});if(localStorage.getItem(LK)!==j){cloudLater();localStorage.setItem(LK,j)}return true}catch(e){return false}}
 const snap=()=>JSON.parse(JSON.stringify({S,lay,fi,theme,pc}));
 function libMsg(t){const n=$('#libCur');n.textContent=t;clearTimeout(libMsg._t);libMsg._t=setTimeout(libHead,2600)}
 function libHead(){const c=LIB.cvs.find(x=>x.id===LIB.cur);$('#libCur').textContent=c?'Editing: '+c.name:'Not saved to the Library yet'}
@@ -1486,25 +1706,78 @@ $('#libFOk').onclick=addFolder;$('#libFName').onkeydown=e=>{if(e.key==='Enter')a
 $('#mLib').addEventListener('click',e=>{if(e.target===$('#mLib'))$('#mLib').classList.remove('show')});
 $('#mLibOpen').onclick=()=>{$('#mMore').classList.remove('show');libHead();libRender();setTimeout(()=>$('#mLib').classList.add('show'),200)};
 
-$('#bZ2').onclick=()=>{$('#bZ').click();$('#zl2').textContent=$('#zl').textContent};
+
 
 /* ===== account (stored on this device; swap AUTH for a real service later) ===== */
-const AUTH={k:'cvbuilder-user-v1',get(){try{return JSON.parse(localStorage.getItem(this.k)||'null')}catch(e){return null}},set(u){try{localStorage.setItem(this.k,JSON.stringify(u));return true}catch(e){return false}},clear(){try{localStorage.removeItem(this.k)}catch(e){}}};
-let _authAfter=null;
+const AUTH={k:'cvbuilder-user-v1',get(){try{const u=JSON.parse(localStorage.getItem(this.k)||'null');return u&&u.token?u:null}catch(e){return null}},set(u){try{localStorage.setItem(this.k,JSON.stringify(u));return true}catch(e){return false}},clear(){try{localStorage.removeItem(this.k)}catch(e){}}};
+try{const u=JSON.parse(localStorage.getItem(AUTH.k)||'null');if(u&&!u.token)AUTH.clear()}catch(e){}  /* old device-only accounts */
+let _authAfter=null,_auMode='login';
 const _ini=n=>((n||'').trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||'').join('')||'?').toUpperCase();
-function authUI(){const u=AUTH.get();$('#acLbl').textContent=u?u.name:'Sign in'}
-function openAuth(why,after){_authAfter=after||null;$('#authT').textContent=why?'Sign in to save':'Sign in';$('#authB').textContent=why?'Almost there! Pop in your name and email and I will file this CV in your Library.':"Hi, I'm Page! Sign in and I'll keep all your CVs together in your Library.";$('#auErr').textContent='';$('#mAuth').classList.add('show');setTimeout(()=>$('#auN').focus(),260)}
-function openAcct(){const u=AUTH.get();if(!u)return openAuth();$('#acAv').textContent=_ini(u.name);$('#acN').textContent=u.name;$('#acE').textContent=u.email;$('#mAcct').classList.add('show')}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function authUI(){const u=AUTH.get();$('#acLbl').textContent=u?u.name:'Sign in';$('#bAcct').hidden=!u}
+function auMode(m){_auMode=m;document.querySelectorAll('#auTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const up=m==='signup';
+ $('#auN').hidden=!up;$('#auP').setAttribute('autocomplete',up?'new-password':'current-password');$('#auP').placeholder=up?'Password (at least 8 characters)':'Password';
+ $('#auGo').textContent=up?'Create account':'Sign in';$('#authT').textContent=up?'Create account':'Sign in';$('#auNote').hidden=up;$('#auErr').textContent=''}
+function openAuth(why,after){_authAfter=after||null;const last=LS.get('cv-last-email');auMode(last?'login':'signup');if(last&&!$('#auE').value)$('#auE').value=last;
+ $('#authSub').textContent=typeof why==='string'?why:why?'Sign in to save this CV. Your CVs are kept in your account, so you can open them on any device.':'Keep your CVs in your account and open them on any device.';
+ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));$('#mAuth').classList.add('show');
+ setTimeout(()=>{const f=!$('#auN').hidden&&!$('#auN').value?$('#auN'):!$('#auE').value?$('#auE'):$('#auP');f.focus()},260)}
+$('#auTabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b)auMode(b.dataset.m)};
+function syncLine(){if(!AUTH.get())return'';if(_cloud.err)return _cloud.err;if(LS.get('cv-dirty'))return'Saving to your account…';const t=+LS.get('cv-sync-at')||0;return t?'All CVs saved to your account · '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Saved to your account'}
+function openAcct(){const u=AUTH.get();if(!u)return openAuth();$('#acAv').textContent=_ini(u.name);$('#acN').textContent=u.name;$('#acE').textContent=u.email;$('#acSync').textContent=syncLine();$('#mAcct').classList.add('show')}
 $('#bAcct').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(()=>AUTH.get()?openAcct():openAuth(),200)};
 $('#acLib').onclick=()=>{$('#mAcct').classList.remove('show');setTimeout(()=>$('#mLibOpen').click(),200)};
-$('#acOut').onclick=()=>{AUTH.clear();authUI();$('#mAcct').classList.remove('show');toast('Signed out')};
-$('#auGo').onclick=()=>{const n=$('#auN').value.trim(),e=$('#auE').value.trim();
- if(!n){$('#auErr').textContent='Please add your name.';return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){$('#auErr').textContent='That email does not look right.';return}
- if(!AUTH.set({name:n,email:e,at:Date.now()})){$('#auErr').textContent='This browser blocked saving. Turn off private mode and try again.';return}
- authUI();$('#mAuth').classList.remove('show');toast('Welcome, '+n.split(' ')[0]+'!');const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)};
-['#auN','#auE'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')$('#auGo').click()});
-$('#mLib').addEventListener('click',e=>{if(!AUTH.get()&&e.target.closest('#libSave')){e.stopImmediatePropagation();e.preventDefault();openAuth(true,()=>$('#libSave').click())}},true);
+$('#auGo').onclick=async()=>{const up=_auMode==='signup',n=$('#auN').value.trim(),e=$('#auE').value.trim().toLowerCase(),pw=$('#auP').value,er=$('#auErr');
+ if(up&&!n){er.textContent='Please add your name.';$('#auN').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){er.textContent='That email does not look right.';$('#auE').focus();return}
+ if(!pw){er.textContent='Please enter your password.';$('#auP').focus();return}
+ if(up&&pw.length<8){er.textContent='Use at least 8 characters for your password.';$('#auP').focus();return}
+ const g=$('#auGo');g.disabled=true;er.textContent='';
+ try{const r=await proApi('/auth',{action:up?'signup':'login',name:n,email:e,password:pw,trialStart:typeof _t0!=='undefined'?_t0:0});
+  AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);$('#auP').value='';authUI();$('#mAuth').classList.remove('show');
+  toast((up?'Welcome, ':'Welcome back, ')+r.user.name.split(' ')[0]+'!');
+  await cloudPull(true);const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)}
+ catch(x){if(x.status===409)auMode('login');er.textContent=x.message}
+ g.disabled=false};
+['#auN','#auE','#auP'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')$('#auGo').click()});
+$('#acOut').onclick=async()=>{const b=$('#acOut');b.disabled=true;
+ if(LS.get('cv-dirty')&&!(await cloudPush())){b.disabled=false;$('#acSync').textContent='Could not save your latest changes. Check your connection, then sign out again.';return}
+ try{await proApi('/auth',{action:'logout'})}catch(e){}
+ AUTH.clear();LS.del('cv-sync-at');LS.del('cv-dirty');LS.del('cv-photo-src');LS.del(PRO.pk);
+ LIB={folders:[],cvs:[],cur:null,open:null};libFlush();S=D0();S.name='';flush();render();authUI();afterPro();
+ b.disabled=false;$('#mAcct').classList.remove('show');toast('Signed out. Your CVs are safe in your account.')};
+$('#mLib').addEventListener('click',e=>{if(!AUTH.get()&&e.target.closest('#libSave')){e.stopImmediatePropagation();e.preventDefault();const nm=$('#libName').value;openAuth(true,()=>{libSaveCur(nm);$('#libName').value='';$('#mLibOpen').click()})}},true);
+/* ----- cloud sync: the account keeps the CVs, this browser is a cache ----- */
+const _cloud={timer:0,busy:false,err:'',big:false};
+function cloudLater(){if(!window._cloudReady||!AUTH.get())return;LS.set('cv-dirty','1');clearTimeout(_cloud.timer);_cloud.timer=setTimeout(cloudPush,2500)}
+function cloudData(){return{cur:{v:2,S,lay,theme,fi,bg,pc},lib:{folders:LIB.folders,cvs:LIB.cvs,cur:LIB.cur}}}
+async function cloudPush(){if(!AUTH.get())return false;if(_cloud.busy){cloudLater();return false}_cloud.busy=true;clearTimeout(_cloud.timer);
+ try{const r=await proApi('/me',{data:cloudData()},'PUT');LS.set('cv-sync-at',String(r.savedAt));LS.del('cv-dirty');_cloud.err='';_cloud.big=false;return true}
+ catch(e){if(e.status===401){cloudSignedOut();return false}
+  if(e.status===413){_cloud.err=e.message;if(!_cloud.big){_cloud.big=true;toast(e.message)}}else{_cloud.err='Not synced yet. We will try again shortly.';_cloud.timer=setTimeout(cloudPush,30000)}return false}
+ finally{_cloud.busy=false}}
+function cloudSignedOut(){AUTH.clear();authUI();toast('Please sign in again to keep saving to your account')}
+const blankCV=()=>!(S.name||S.email||S.phone||S.summary||(S.exp||[]).some(x=>x&&(x.role||x.company)));
+function cloudApply(d){S=d.cur.S;lay=VIS.includes(d.cur.lay)?d.cur.lay:VIS[0];theme=d.cur.theme||0;fi=d.cur.fi||0;bg=d.cur.bg||bg;pc=d.cur.pc||pc}
+function cloudShow(){if(typeof applyPc==='function')applyPc();applyBg();applyFont();render();libHead();libRender()}
+async function cloudPull(merge){const dirty=!!LS.get('cv-dirty');let d;try{d=await proApi('/me')}catch(e){if(e.status===401)cloudSignedOut();return}
+ const u=AUTH.get();if(!u)return;if(d.user&&d.user.name&&d.user.name!==u.name){u.name=d.user.name;AUTH.set(u);authUI()}
+ if(d.user&&d.user.trialStart&&d.user.trialStart<_t0){_t0=d.user.trialStart;LS.set(PRO.tk,String(_t0))}
+ const loc=proGet();
+ if(d.pro)proSet({...(loc||{}),...d.pro,checked:Date.now()});
+ else if(loc&&loc.key){try{const c=await proApi('/me',{action:'claim',key:loc.key});if(c.pro)proSet({...loc,...c.pro,checked:Date.now()})}catch(e){}}
+ const sd=d.data,at=+LS.get('cv-sync-at')||0;
+ if(sd&&merge){   /* first sign-in on this device: keep both */
+  const ids=new Set(LIB.cvs.map(c=>c.id)),fids=new Set(LIB.folders.map(f=>f.id));
+  ((sd.lib||{}).cvs||[]).forEach(c=>{if(!ids.has(c.id))LIB.cvs.push(c)});((sd.lib||{}).folders||[]).forEach(f=>{if(!fids.has(f.id))LIB.folders.push(f)});
+  LIB.cvs.sort((a,b)=>(b.updated||0)-(a.updated||0));if(sd.cur&&sd.cur.S&&blankCV()){cloudApply(sd);LIB.cur=(sd.lib||{}).cur||null}
+  libFlush();flush();cloudShow();await cloudPush()}
+ else if(sd&&!dirty&&(sd.savedAt||0)>at){   /* changed on another device */
+  clearTimeout(_cloud.timer);LS.del('cv-dirty');if(sd.cur&&sd.cur.S)cloudApply(sd);if(sd.lib)LIB={folders:sd.lib.folders||[],cvs:sd.lib.cvs||[],cur:sd.lib.cur||null,open:null};
+  try{localStorage.setItem('resume-v1',JSON.stringify({v:2,S,lay,theme,fi,bg,pc}));localStorage.setItem(LK,JSON.stringify({folders:LIB.folders,cvs:LIB.cvs,cur:LIB.cur}))}catch(e){}
+  LS.set('cv-sync-at',String(sd.savedAt));cloudShow()}
+ else if(dirty||!sd)await cloudPush();
+ afterPro()}
 authUI();
 /* tapping near a link (the CV is scaled down on phones) opens the closest link */
 $('#paper').addEventListener('click',e=>{if(edit||e.defaultPrevented||e.target.closest('a[href]'))return;
@@ -1550,9 +1823,11 @@ let _fp=false,_zi=0;const _zs=[1,1.5,2,.75];const setFocus=on=>{const b=document
 document.addEventListener('click',e=>{if(edit&&e.target.closest('.l15 a.ll'))e.preventDefault()},true);
 setTimeout(fit,300);setTimeout(()=>document.body.classList.add('ready'),700);
 /* ===== Pro subscription: 1-day free trial, then 129 THB per week (Omise) ===== */
-const PRO={link:'' /* paste your Omise payment link here */,tk:'cv-trial-start-v1',pk:'cv-pro-v1',day:864e5};
+const PRO={api:'/api' /* where the payment API runs */,pkey:'' /* your Omise PUBLIC key: pkey_... */,tk:'cv-trial-start-v1',pk:'cv-pro-v2',day:864e5,grace:864e5};
 let _t0=0;try{_t0=+localStorage.getItem(PRO.tk)||0;if(!_t0){_t0=Date.now();localStorage.setItem(PRO.tk,String(_t0))}}catch(e){_t0=Date.now()}
-const isPro=()=>{try{return localStorage.getItem(PRO.pk)==='1'}catch(e){return false}};
+const proGet=()=>{try{return JSON.parse(localStorage.getItem(PRO.pk)||'null')}catch(e){return null}};
+const proSet=v=>{try{localStorage.setItem(PRO.pk,JSON.stringify(v))}catch(e){}};
+const isPro=()=>{const p=proGet();return !!(p&&p.paidUntil&&p.paidUntil+(p.autoRenew&&p.method==='card'?PRO.grace:0)>Date.now())};
 const trialLeft=()=>Math.max(0,_t0+PRO.day-Date.now());
 const isLocked=()=>!isPro()&&trialLeft()<=0;
 const fmtLeft=ms=>{const t=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(t/60),m=t%60;return h?h+'h '+m+'m':m+'m'};
@@ -1560,15 +1835,221 @@ function proUI(){const p=$('#trialPill'),l=isLocked(),pro=isPro();
  p.hidden=pro;p.textContent=l?'Free trial ended · Go Pro':'Free trial · '+fmtLeft(trialLeft())+' left · Go Pro';p.classList.toggle('end',l);
  $('#proLbl').textContent=pro?'Active':l?'Trial ended':fmtLeft(trialLeft())+' left';
  $('#proSub').textContent=pro?'Thanks for being Pro!':l?'Your 1-day free trial has ended. Subscribe to keep editing and downloading your CV.':'You are on the 1-day free trial with everything unlocked. Subscribe any time to keep it all after the trial ends.';
- $('#mPro').classList.toggle('lock',l);requestAnimationFrame(fit)}
+ $('#mPro').classList.toggle('lock',l);proSheet();requestAnimationFrame(fit)}
 function openPro(){proUI();document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!=='mPro')m.classList.remove('show')});$('#mPro').classList.add('show')}
 function lockApp(){if(!isLocked())return;if(edit){edit=false;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();render()}openPro()}
 $('#trialPill').onclick=openPro;
 $('#mProOpen').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(openPro,200)};
-$('#proGo').onclick=()=>{if(!PRO.link){toast('Payments are being set up. Please check back soon');return}window.open(PRO.link,'_blank','noopener')};
 /* after the trial, every action opens the Pro sheet instead */
-document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#mPro .sheet'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
-document.addEventListener('beforeinput',e=>{if(isLocked())e.preventDefault()},true);
+document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#mPro .sheet,#mAuth .sheet,#mAcct .sheet,#mDev .sheet,#bReq,#bMore,#bAcct,#mMore [data-close]'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
+document.addEventListener('beforeinput',e=>{if(isLocked()&&!(e.target.closest&&e.target.closest('#mPro,#mAuth,#mDev')))e.preventDefault()},true);
 proUI();setInterval(()=>{proUI();if(isLocked()&&!$('#mPro').classList.contains('show'))lockApp()},30000);
 if(isLocked())setTimeout(lockApp,400);
+/* ===== real payments: Omise card (weekly auto-renew) + PromptPay (7 days) ===== */
+const proErr=t=>{$('#proErr').textContent=t||''};
+const proBusy=on=>document.querySelectorAll('#mPro .btn').forEach(b=>{if(!b.hasAttribute('data-close'))b.disabled=on});
+async function proApi(path,data,method){let r;const h={},u=AUTH.get();if(u)h.authorization='Bearer '+u.token;if(data)h['content-type']='application/json';
+ try{r=await fetch(PRO.api+path,{method:method||(data?'POST':'GET'),headers:h,cache:'no-store',body:data?JSON.stringify(data):undefined})}catch(e){throw new Error('Could not reach the server. Check your connection and try again.')}
+ let d=null;try{d=await r.json()}catch(e){}
+ if(!d)throw new Error('This works on the live website only, not in this preview.');
+ if(!r.ok){const er=new Error(d.error||'Something went wrong. Please try again.');er.status=r.status;throw er}return d}
+function proSheet(){const p=proGet()||{},pro=isPro();$('#proSignIn').hidden=!!AUTH.get();$('#proBuy').hidden=pro;$('#proHave').hidden=!pro;$('#proClose').textContent=pro?'Close':'Maybe later';
+ const em=$('#proEmail');if(!em.value)em.value=p.email||((typeof AUTH!=='undefined'&&AUTH.get())||{}).email||'';
+ if(pro){$('#proUntil').textContent='Pro until '+new Date(p.paidUntil).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  $('#proRenew').textContent=p.autoRenew?'Renews by card every week':'Does not renew by itself';$('#proCancel').hidden=!p.autoRenew;$('#proKeyOut').value=p.key||''}}
+let _wasLocked=isLocked();
+function afterPro(){proUI();const l=isLocked();if(_wasLocked&&!l&&!edit&&!document.body.classList.contains('focus')){edit=true;render()}_wasLocked=l}
+async function refreshPro(){const p=proGet();if(!p||!p.key)return null;try{const s=await proApi('/status?key='+encodeURIComponent(p.key));proSet({...p,...s,checked:Date.now()});afterPro();return s}catch(e){return null}}
+const proEmailOk=()=>{const v=$('#proEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){proErr('Please enter your email first.');$('#proEmail').focus();return''}proErr('');return v};
+$('#proCard').onclick=async()=>{const em=proEmailOk();if(!em)return;
+ if(!PRO.pkey){proErr('Card payments are being set up. Please use PromptPay or try again soon.');return}
+ try{if(!window.OmiseCard)await loadJS('https://cdn.omise.co/omise.js');}catch(e){proErr('Could not load the payment form. Check your connection.');return}
+ OmiseCard.configure({publicKey:PRO.pkey});
+ OmiseCard.open({amount:12900,currency:'THB',frameLabel:'CVBuilder Pro',frameDescription:'129 ฿ per week',submitLabel:'Pay 129 ฿',defaultPaymentMethod:'credit_card',otherPaymentMethods:[],
+  onCreateTokenSuccess:async tok=>{proBusy(true);proErr('');
+   try{const r=await proApi('/checkout',{method:'card',token:tok,email:em,key:(proGet()||{}).key});proSet({...(proGet()||{}),...r,email:em});
+    if(r.redirect){location.href=r.redirect;return}
+    afterPro();toast('Welcome to Pro! 🎉')}catch(e){proErr(e.message)}
+   proBusy(false)}})};
+let _pp=null;
+async function payPP(){const em=proEmailOk();if(!em)return;proBusy(true);
+ try{const r=await proApi('/checkout',{method:'promptpay',email:em,key:(proGet()||{}).key});proSet({...(proGet()||{}),key:r.key,email:em});
+  $('#proQRimg').src=r.qr;$('#proQR').hidden=false;$('#proQR').scrollIntoView({block:'nearest',behavior:'smooth'});pollPP()}catch(e){proErr(e.message)}
+ proBusy(false)}
+function pollPP(){clearInterval(_pp);const t0=Date.now(),before=(proGet()||{}).paidUntil||0;
+ _pp=setInterval(async()=>{if(Date.now()-t0>20*6e4){clearInterval(_pp);return}await refreshPro();const p=proGet()||{};
+  if((p.paidUntil||0)>before){clearInterval(_pp);$('#proQR').hidden=true;proSheet();toast('Payment received. You are Pro! 🎉')}},3000)}
+$('#proPP').onclick=payPP;$('#proExtend').onclick=payPP;
+$('#proKeyGo').onclick=async()=>{const k=$('#proKeyIn').value.trim();if(!/^cvb_[a-z0-9]{20,40}$/.test(k)){proErr('That member key does not look right.');return}proBusy(true);
+ try{const s=await proApi('/status?key='+encodeURIComponent(k));proSet({...s,key:k,checked:Date.now()});afterPro();proErr('');toast(s.pro?'Pro restored on this device':'Key found, but the subscription has ended')}catch(e){proErr(e.message)}proBusy(false)};
+$('#proKeyCopy').onclick=()=>{const v=$('#proKeyOut').value;if(!v)return;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Member key copied'),()=>{$('#proKeyOut').select();document.execCommand('copy');toast('Member key copied')})};
+$('#proCancel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to stop weekly charges';return}delete b.dataset.sure;b.textContent='Cancel auto-renew';proBusy(true);
+ try{const s=await proApi('/cancel',{key:(proGet()||{}).key});proSet({...proGet(),...s});afterPro();toast('Auto-renew cancelled. Pro stays on until '+new Date(s.paidUntil).toLocaleDateString())}catch(err){proErr(err.message)}proBusy(false)};
+if(/[?&]pay=return/.test(location.search)){history.replaceState(null,'',location.pathname);refreshPro().then(s=>{if(s&&s.pro)toast('Payment received. You are Pro! 🎉');else if(s&&s.pending)toast('Waiting for your bank to confirm the payment…');openPro()})}
+else refreshPro();
+setInterval(refreshPro,10*6e4);
+/* ===== account: check in with the server when the page opens ===== */
+$('#proSignIn').onclick=()=>openAuth(false);
+window._cloudReady=true;
+if(AUTH.get())cloudPull(false);
+addEventListener('online',()=>{if(LS.get('cv-dirty'))cloudPush()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&LS.get('cv-dirty'))cloudPush();else if(document.visibilityState==='visible'&&AUTH.get())cloudPull(false)});
+
+/* ===== Request: talk to the developer ===== */
+$('#bReq').onclick=()=>{$('#devErr').textContent='';const u=AUTH.get();if(u&&!$('#devCt').value)$('#devCt').value=u.email;$('#mDev').classList.add('show');setTimeout(()=>$('#devTx').focus(),260)};
+$('#devGo').onclick=async()=>{const m=$('#devTx').value.trim();if(m.length<3){$('#devErr').textContent='Please write a little more.';return}
+ const g=$('#devGo');g.disabled=true;$('#devErr').textContent='';
+ try{await proApi('/feedback',{message:m,contact:$('#devCt').value.trim(),page:LAYS[lay][0]+' '+LAYS[lay][1]});$('#devTx').value='';$('#mDev').classList.remove('show');toast('Sent. Thank you!')}
+ catch(e){$('#devErr').textContent=e.message}g.disabled=false};
+$('#lmid').onclick=()=>$('#bLay').click();
+
+/* ===== photo: crop, size and shape ===== */
+const CR={src:'',iw:0,ih:0,bw:0,bh:0,z:1,base:1,x:0,y:0,isNew:false,pts:new Map(),pinch:null};
+const cropEl=()=>document.querySelector('#paper .pf:not(.big)');
+function cropAspect(){if(S.pfm)return S.pfm.w/S.pfm.h;const el=cropEl();if(el){const r=el.getBoundingClientRect();if(r.width>4&&r.height>4)return r.width/r.height}return 1}
+function cropRadius(){const sh=S.pfsh||'def';if(sh==='circle')return'50%';if(sh==='round')return'14px';if(sh==='rect')return'0';
+ const el=cropEl();if(!el)return'50%';const cs=getComputedStyle(el),r=parseFloat(cs.borderTopLeftRadius)||0,b=el.getBoundingClientRect();
+ return /%/.test(cs.borderTopLeftRadius)||r>=Math.min(b.width,b.height)/(b.width/el.offsetWidth||1)/2-1?'50%':r?'14px':'0'}
+function cropClamp(){const sc=CR.base*CR.z,w=CR.iw*sc,h=CR.ih*sc;CR.x=Math.min(0,Math.max(CR.bw-w,CR.x));CR.y=Math.min(0,Math.max(CR.bh-h,CR.y))}
+function cropDraw(){cropClamp();const im=$('#cropImg'),sc=CR.base*CR.z;im.style.width=CR.iw*sc+'px';im.style.height=CR.ih*sc+'px';im.style.transform=`translate(${CR.x}px,${CR.y}px)`;$('#cropZ').value=Math.round(CR.z*100)}
+function cropZoom(nz,cx,cy){nz=Math.max(1,Math.min(4,nz));const s0=CR.base*CR.z,s1=CR.base*nz;if(cx==null){cx=CR.bw/2;cy=CR.bh/2}
+ CR.x=cx-(cx-CR.x)*s1/s0;CR.y=cy-(cy-CR.y)*s1/s0;CR.z=nz;cropDraw()}
+function cropLayout(keep){const a=cropAspect(),maxW=Math.min(280,($('#mCrop .sheet').clientWidth||320)-72),maxH=300;let bw=maxW,bh=bw/a;if(bh>maxH){bh=maxH;bw=bh*a}
+ bw=Math.round(bw);bh=Math.round(bh);
+ let fx=.5,fy=.5;if(keep&&CR.bw){const sc=CR.base*CR.z;fx=(CR.bw/2-CR.x)/(CR.iw*sc);fy=(CR.bh/2-CR.y)/(CR.ih*sc)}
+ CR.bw=bw;CR.bh=bh;const box=$('#cropBox');box.style.width=bw+'px';box.style.height=bh+'px';box.style.borderRadius=cropRadius();
+ CR.base=Math.max(bw/CR.iw,bh/CR.ih);const sc=CR.base*CR.z;CR.x=bw/2-fx*CR.iw*sc;CR.y=bh/2-fy*CR.ih*sc;cropDraw()}
+const SZ=[['s75','Small'],['s100','Medium'],['s130','Large'],['s160','XL'],['2.5x3.5','1 inch'],['3.5x4.5','2 inch']];
+function cropChips(){const cur=S.pfm?(S.pfm.custom?'':S.pfm.w+'x'+S.pfm.h):'s'+Math.round((S.pfs||1)*100);
+ $('#cropSz').innerHTML=SZ.map(([v,n])=>`<button type="button" data-v="${v}" class="${cur===v?'on':''}">${n}</button>`).join('');
+ $('#cropSh').innerHTML=[['def','Default'],['rect','Square'],['round','Rounded'],['circle','Circle']].map(([v,n])=>`<button type="button" data-v="${v}" class="${(S.pfsh||'def')===v?'on':''}">${n}</button>`).join('')}
+function openCrop(src,isNew){if(!src)return;const im=new Image();im.onload=()=>{CR.src=src;CR.iw=im.naturalWidth;CR.ih=im.naturalHeight;CR.z=1;CR.bw=0;CR.isNew=isNew;$('#cropImg').src=src;
+  $('#cropRm').hidden=!S.photo;document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));$('#mCrop').classList.add('show');cropChips();requestAnimationFrame(()=>cropLayout(false))};im.src=src}
+$('#cropSz').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
+ if(v[0]==='s'){delete S.pfm;S.pfs=+v.slice(1)/100}else{const [w,h]=v.split('x').map(Number);S.pfm={w,h}}
+ save();render();cropChips();requestAnimationFrame(()=>cropLayout(true))};
+$('#cropSh').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.pfsh=b.dataset.v;save();render();cropChips();$('#cropBox').style.borderRadius=cropRadius()};
+$('#cropZ').oninput=e=>cropZoom(+e.target.value/100);
+{const box=$('#cropBox'),pt=e=>{const r=box.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);CR.pts.set(e.pointerId,pt(e));if(CR.pts.size===2){const [a,b]=[...CR.pts.values()];CR.pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:CR.z}}});
+ box.addEventListener('pointermove',e=>{if(!CR.pts.has(e.pointerId))return;const p=pt(e),o=CR.pts.get(e.pointerId);CR.pts.set(e.pointerId,p);
+  if(CR.pts.size>=2&&CR.pinch){const [a,b]=[...CR.pts.values()];cropZoom(CR.pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/CR.pinch.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+  else{CR.x+=p.x-o.x;CR.y+=p.y-o.y;cropDraw()}});
+ const up=e=>{CR.pts.delete(e.pointerId);if(CR.pts.size<2)CR.pinch=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ box.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);cropZoom(CR.z*Math.exp(-e.deltaY/300),p.x,p.y)},{passive:false})}
+$('#cropOk').onclick=()=>{const sc=CR.base*CR.z,W=Math.min(800,Math.round(CR.bw/sc)),H=Math.round(W*CR.bh/CR.bw),c=document.createElement('canvas');c.width=W;c.height=H;
+ const im=$('#cropImg'),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,-CR.x/sc,-CR.y/sc,CR.bw/sc,CR.bh/sc,0,0,W,H);
+ S.photo=c.toDataURL('image/jpeg',.88);try{localStorage.setItem('cv-photo-src',CR.src)}catch(e){try{localStorage.removeItem('cv-photo-src')}catch(x){}}
+ save();render();$('#mCrop').classList.remove('show');if($('#mEd').classList.contains('show'))renderForm();toast(CR.isNew?'Photo added':'Photo updated')};
+$('#cropNew').onclick=()=>{imgIdx=-1;$('#file').click()};
+$('#cropRm').onclick=()=>{delete S.photo;LS.del('cv-photo-src');save();render();$('#mCrop').classList.remove('show');toast('Photo removed')};
+
+/* ===== pinch with two fingers (or ctrl + scroll) to zoom the CV ===== */
+{let pz=null;const lbl=()=>{const t=Math.round(zoom*100)+'%';$('#zl').textContent=t};
+ const inUI=t=>t.closest&&t.closest('.modal,.dock,#bMore');
+ function setZoom(z,mx,my){z=Math.round(Math.max(.5,Math.min(3,z))*100)/100;if(z===zoom)return;const se=document.scrollingElement,
+   rx=(se.scrollLeft+mx)/Math.max(1,se.scrollWidth),ry=(se.scrollTop+my)/Math.max(1,se.scrollHeight);
+  zoom=z;lbl();fit();se.scrollLeft=rx*se.scrollWidth-mx;se.scrollTop=ry*se.scrollHeight-my}
+ document.addEventListener('touchstart',e=>{if(e.touches.length===2&&!inUI(e.target)){const [a,b]=e.touches;pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:zoom}}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches;
+  setZoom(pz.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pz.d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)},{passive:false});
+ document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
+ ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!inUI(e.target))e.preventDefault()}));
+ addEventListener('wheel',e=>{if(!e.ctrlKey||inUI(e.target))return;e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY/250),e.clientX,e.clientY)},{passive:false})}
+/* ===== language: English / ไทย ===== */
+const TH={
+ 'Templates':'เทมเพลต','Theme':'ธีม','Hide':'ซ่อน','Request':'ส่งคำขอ','More':'เพิ่มเติม','Close':'ปิด','Cancel':'ยกเลิก',
+ 'Sign in':'เข้าสู่ระบบ','Create account':'สมัครสมาชิก','Sections, order & photo':'หัวข้อ ลำดับ และรูป','Library':'คลัง CV','Export PDF':'ดาวน์โหลด PDF','Zoom':'ซูม',
+ '✎ Tap any text on your CV to type in it':'✎ แตะข้อความบน CV เพื่อพิมพ์ได้เลย',
+ 'Your account':'บัญชีของคุณ','My CVs':'CV ของฉัน','Sign out':'ออกจากระบบ','CVs stay in your account':'CV ยังอยู่ในบัญชีของคุณ',
+ 'Keep your CVs in your account and open them on any device.':'เก็บ CV ไว้ในบัญชี เปิดได้จากทุกเครื่อง',
+ 'Sign in to save this CV. Your CVs are kept in your account, so you can open them on any device.':'เข้าสู่ระบบเพื่อบันทึก CV นี้ CV จะเก็บไว้ในบัญชีของคุณ เปิดได้จากทุกเครื่อง',
+ 'Full name':'ชื่อ-นามสกุล','Email':'อีเมล','Password':'รหัสผ่าน','Password (at least 8 characters)':'รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)',
+ 'Forgot your password? Tap Request (♡) in the toolbar and tell us your email. We will help you get back in.':'ลืมรหัสผ่าน? แตะ ส่งคำขอ (♡) ในแถบเครื่องมือแล้วบอกอีเมลของคุณ เราจะช่วยให้กลับเข้าบัญชีได้',
+ 'Meet the developer':'รู้จักผู้พัฒนา','Piploy Pily · 29 · indie maker from Thailand':'Piploy Pily · 29 ปี · ครีเอเตอร์อิสระจากประเทศไทย',
+ "Hi, I'm Piploy! I built CVBuilder because making a good-looking CV shouldn't take a whole weekend. I design every layout and read every message here myself, so your feedback goes straight to the person who shapes what comes next.":'สวัสดี! เราชื่อ Piploy ทำ CVBuilder ขึ้นมาเพราะการทำ CV สวย ๆ ไม่ควรกินเวลาทั้งสุดสัปดาห์ ทุกเทมเพลตออกแบบเอง และอ่านทุกข้อความที่ส่งมาด้วยตัวเอง ความเห็นของคุณจึงถึงคนที่กำหนดว่าแอปจะไปทางไหนต่อโดยตรง',
+ "Do you find bugs? Or experience any issue? Tell me right in the box. I'll keep improving and you can expect it to be done just for you.":'เจอบั๊ก หรือใช้งานแล้วติดปัญหาไหม? บอกได้เลยในกล่องนี้ จะปรับปรุงต่อเรื่อย ๆ และทำให้เพื่อคุณโดยเฉพาะ',
+ 'A bug, an idea, a layout you wish we had...':'บั๊ก ไอเดีย หรือเทมเพลตที่อยากให้มี...',"Email or LINE ID, if you'd like a reply (optional)":'อีเมลหรือ LINE ID หากต้องการให้ตอบกลับ (ไม่บังคับ)','Send':'ส่ง',
+ 'Photo':'รูปภาพ','Drag to move · pinch or use the slider to zoom':'ลากเพื่อเลื่อน · ถ่างนิ้วหรือใช้แถบเลื่อนเพื่อซูม','Size on your CV':'ขนาดบน CV','Shape':'ทรง',
+ 'Small':'เล็ก','Medium':'กลาง','Large':'ใหญ่','1 inch':'1 นิ้ว','2 inch':'2 นิ้ว','Default':'ค่าเริ่มต้น','Square':'สี่เหลี่ยม','Rounded':'มุมมน','Circle':'วงกลม',
+ 'Use photo':'ใช้รูปนี้','Choose another':'เลือกรูปอื่น','Remove':'ลบ',
+ 'per week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ','Type straight onto your CV, in every layout':'พิมพ์ลงบน CV ได้โดยตรง ทุกเทมเพลต',
+ 'All 13 layouts, fonts, colours and themes':'ครบ 13 เทมเพลต ฟอนต์ สี และธีม','Exact, text and ATS-friendly PDF downloads':'ดาวน์โหลด PDF ได้ทั้งแบบตรงตามจอ แบบข้อความ และแบบ ATS',
+ 'Library: save a CV for every job you apply to':'คลัง CV: เก็บ CV แยกตามงานที่สมัคร','Email for your receipt':'อีเมลสำหรับรับใบเสร็จ',
+ 'Pay by card · renews weekly':'จ่ายด้วยบัตร · ต่ออายุทุกสัปดาห์','PromptPay QR · 7 days':'พร้อมเพย์ QR · 7 วัน','Maybe later':'ไว้ทีหลัง',
+ 'Already have an account? Sign in':'มีบัญชีแล้ว? เข้าสู่ระบบ','Have a member key instead?':'มี member key?','Restore':'กู้คืน',
+ 'Cancel auto-renew':'ยกเลิกการต่ออายุอัตโนมัติ','Add 7 days with PromptPay':'เพิ่ม 7 วันด้วยพร้อมเพย์','Copy':'คัดลอก',
+ 'Thanks for being Pro!':'ขอบคุณที่เป็นสมาชิก Pro!',
+ 'Your 1-day free trial has ended. Subscribe to keep editing and downloading your CV.':'ทดลองใช้ฟรี 1 วันหมดแล้ว สมัคร Pro เพื่อแก้ไขและดาวน์โหลด CV ต่อ',
+ 'You are on the 1-day free trial with everything unlocked. Subscribe any time to keep it all after the trial ends.':'คุณกำลังทดลองใช้ฟรี 1 วัน ใช้ได้ทุกฟีเจอร์ สมัครได้ทุกเมื่อเพื่อใช้ต่อหลังหมดช่วงทดลอง',
+ 'Secure payment by Omise. The card plan renews every week until you cancel. PromptPay gives you 7 days and does not renew by itself.':'ชำระเงินอย่างปลอดภัยผ่าน Omise แบบบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง',
+ 'Scan with any Thai banking app. This page unlocks by itself as soon as the payment arrives.':'สแกนด้วยแอปธนาคารใดก็ได้ หน้านี้จะปลดล็อกเองทันทีที่ได้รับเงิน',
+ 'Your member key. Use it to turn on Pro on another device:':'Member key ของคุณ ใช้เปิด Pro บนเครื่องอื่น:',
+ 'Renews by card every week':'ต่ออายุด้วยบัตรทุกสัปดาห์','Does not renew by itself':'ไม่ต่ออายุอัตโนมัติ','Active':'ใช้งานอยู่','Trial ended':'หมดช่วงทดลอง'
+};
+let LANG=(()=>{try{const v=localStorage.getItem('cv-lang');if(v)return v}catch(e){}return /^th/i.test(navigator.language||'')?'th':'en'})();
+const tr=en=>LANG==='th'&&TH[en]||en;
+function applyLang(root){document.documentElement.lang=LANG;
+ const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('#paper,#ats,script,style,#code,#lname,#langLbl')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){const v=n.nodeValue.trim();if(!v)continue;
+  if(n._en===undefined||(v!==n._en&&v!==TH[n._en]))n._en=TH[v]!==undefined?v:(Object.keys(TH).find(k=>TH[k]===v)||null);
+  if(n._en){const t=tr(n._en);if(v!==t)n.nodeValue=n.nodeValue.replace(v,t)}}
+ document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(i=>{if(i.closest('#paper'))return;const v=i.placeholder;if(i._en===undefined||(v!==i._en&&v!==TH[i._en]))i._en=TH[v]!==undefined?v:(Object.keys(TH).find(k=>TH[k]===v)||null);if(i._en)i.placeholder=tr(i._en)});
+ }
+$('#bLang').onclick=()=>{LANG=LANG==='th'?'en':'th';try{localStorage.setItem('cv-lang',LANG)}catch(e){}proUI();applyLang();toast(LANG==='th'?'เปลี่ยนเป็นภาษาไทยแล้ว':'Switched to English')};
+{const _pu=proUI;proUI=function(){_pu();if(LANG==='th'){const l=isLocked(),p=$('#trialPill');p.textContent=l?'หมดช่วงทดลองฟรี · อัปเกรด Pro':'ทดลองฟรี · เหลือ '+fmtLeft(trialLeft()).replace('h',' ชม.').replace('m',' นาที')+' · อัปเกรด Pro';
+  if(!isPro()&&!l)$('#proLbl').textContent='เหลือ '+fmtLeft(trialLeft()).replace('h',' ชม.').replace('m',' นาที')}applyLang()}}
+{const _am=auMode;auMode=function(m){_am(m);applyLang($('#mAuth'))}}
+{const _ps=proSheet;proSheet=function(){_ps();applyLang($('#mPro'))}}
+{const _cc=cropChips;cropChips=function(){_cc();applyLang($('#mCrop'))}}
+proUI();
+
+/* ===== shelf: removed sections slide to the right edge; tap to bring back ===== */
+const SECI={summary:'<path d="M4 6h16M4 10h16M4 14h10"/>',exp:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>',edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',skills:'<path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8-5-2.8-5 2.8 1-5.8-4-4 5.4-.9z"/>',langs:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',projects:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',links:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',refs:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>'};
+Object.assign(TH,{Summary:'สรุป',Profile:'โปรไฟล์',Experience:'ประสบการณ์',Education:'การศึกษา',Skills:'ทักษะ',Languages:'ภาษา',Projects:'โปรเจกต์',Links:'ลิงก์',References:'อ้างอิง',Removed:'ที่ซ่อน'});
+function renderShelf(){if(!window._shelfReady)return;const ks=Object.keys(SECN).filter(k=>S.hide&&S.hide[k]);
+ $('#mBackOpen').hidden=!ks.length;$('#backN').textContent=ks.length||'';
+ $('#backList').innerHTML=ks.map(k=>`<button type="button" class="mrow stab" data-k="${k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SECI[k]||''}</svg></i>${tr(SECN[k])}<small>+</small></button>`).join('');
+ if($('#mBack').classList.contains('show')&&!ks.length)$('#mBack').classList.remove('show')}
+document.addEventListener('click',e=>{const b=e.target.closest('#backList .stab');if(!b)return;const k=b.dataset.k;b.classList.add('back');
+ setTimeout(()=>{S.hide[k]=false;save();render();if(!$('#backList .stab'))$('#mBack').classList.remove('show');toast(LANG==='th'?tr(SECN[k])+' กลับมาบน CV แล้ว':SECN[k]+' is back on your CV');
+  const h=document.querySelector(`#paper .secx[data-hide="${k}"]`);const sec=h&&(h.closest('section,.sec,.h')||h);if(sec&&sec.scrollIntoView)sec.scrollIntoView({block:'center',behavior:'smooth'})},220)});
+function shelfAway(k,btn,done){const head=btn.closest('.secctl').parentElement,sec=btn.closest('section.sx')||head;const r=head.getBoundingClientRect();
+ const g=document.createElement('div');g.className='flyghost';g.textContent=tr(SECN[k]||k);g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);
+ if(sec&&sec!==head)sec.classList.add('secgone');else head.classList.add('secgone');
+ const m=$('#bMore').getBoundingClientRect(),tx=m.left+m.width/2-r.left-g.offsetWidth/2,ty=m.top+m.height/2-r.top-g.offsetHeight/2;
+ requestAnimationFrame(()=>{g.style.transform=`translate(${tx}px,${ty}px) scale(.6)`;g.style.opacity='.2'});
+ setTimeout(()=>{g.remove();done()},460)}
+function shelfPop(k){const m=$('#bMore');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump')}
+Object.assign(TH,{'Tap to put back':'แตะเพื่อนำกลับมา'});
+window._shelfReady=true;renderShelf();
+
+/* ===== move sections up / down right on the page ===== */
+function secHeads(){const P=$('#paper');return[...P.querySelectorAll('.secx')].map(x=>{const hh=x.closest('.secctl').parentElement;let u=x.closest('section.sx')||hh;while(u.parentElement&&u.parentElement!==P&&u.parentElement.querySelectorAll('.secx').length===1)u=u.parentElement;return{k:x.dataset.hide,h:hh,box:u.parentElement}}).filter(o=>o.k!=='summary')}
+function secMvState(){const hs=secHeads();hs.forEach((o,i)=>{const same=hs.filter(x=>x.box===o.box),j=same.indexOf(o);
+ o.h.querySelectorAll('.secmv').forEach(b=>{b.disabled=b.dataset.mv==='up'?j<=0:j>=same.length-1})})}
+document.addEventListener('click',e=>{const b=e.target.closest('#paper .secmv');if(!b)return;e.preventDefault();e.stopPropagation();
+ const k=b.dataset.k,hs=secHeads(),me=hs.find(o=>o.k===k);if(!me)return;const same=hs.filter(o=>o.box===me.box),j=same.indexOf(me),t=same[j+(b.dataset.mv==='up'?-1:1)];if(!t)return;
+ const all=hs.map(o=>o.k),rest=(S.order||[]).filter(x=>!all.includes(x));const o=[...all,...rest],a=o.indexOf(k),c=o.indexOf(t.k);[o[a],o[c]]=[o[c],o[a]];S.order=o;save();render();
+ const nb=document.querySelector(`#paper .secmv[data-k="${k}"][data-mv="${b.dataset.mv}"]`);if(nb){const sec=nb.closest('section.sx')||nb.parentElement;sec.classList.remove('secflash');void sec.offsetWidth;sec.classList.add('secflash');if(!nb.disabled)nb.focus({preventScroll:true})}},true);
+/* ===== export: choose the PDF file name ===== */
+const pdfDef=()=>((S.name||'CV').trim().replace(/\s+/g,'_')+'_CV');
+function pdfName(){const v=(($('#exName')||{}).value||'').trim().replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ');return v||pdfDef()}
+$('#exName').addEventListener('input',e=>{S.pdfName=e.target.value.trim();save()});
+new MutationObserver(()=>{if($('#mEx').classList.contains('show')){const i=$('#exName');i.placeholder=pdfDef();if(document.activeElement!==i)i.value=S.pdfName||pdfDef()}}).observe($('#mEx'),{attributes:true,attributeFilter:['class']});
+Object.assign(TH,{'File name':'ชื่อไฟล์','Move up':'เลื่อนขึ้น','Move down':'เลื่อนลง','Remove from CV':'ลบออกจาก CV'});
+
+/* ===== sign-in only when it matters: going Pro or saving to the account ===== */
+['#proCard','#proPP','#proExtend'].forEach(id=>$(id).addEventListener('click',e=>{if(AUTH.get())return;e.stopImmediatePropagation();e.preventDefault();
+ openAuth(LANG==='th'?'สร้างบัญชีหรือเข้าสู่ระบบก่อนอัปเกรด Pro เพื่อให้ Pro และ CV ของคุณใช้ได้ทุกเครื่อง':'Create an account or sign in before going Pro, so Pro and your CVs work on every device.',()=>setTimeout(openPro,250))},true));
+/* ===== free trial notice: saved in this browser only ===== */
+const trDone=()=>{LS.set('cv-trialnote-v1','1');$('#mTrial').classList.remove('show')};
+$('#trOk').onclick=trDone;$('#mTrial .xb').addEventListener('click',()=>LS.set('cv-trialnote-v1','1'));
+$('#trGo').onclick=()=>{trDone();setTimeout(openPro,250)};
+if(!AUTH.get()&&!isPro()&&!isLocked()&&!LS.get('cv-trialnote-v1'))setTimeout(()=>{if(!document.querySelector('.modal.show')){$('#mTrial').classList.add('show');applyLang($('#mTrial'))}},1400);
+Object.assign(TH,{'Free trial':'ทดลองใช้ฟรี','During the free trial, your CV is saved in this browser only. If you clear your browser or switch devices, it will not come with you.':'ระหว่างทดลองใช้ฟรี CV จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง CV จะไม่ตามไปด้วย',
+ 'Go Pro with an account to keep your CVs saved and open them anywhere.':'อัปเกรด Pro พร้อมบัญชี เพื่อเก็บ CV ไว้และเปิดได้จากทุกที่','Go Pro':'อัปเกรด Pro','Got it':'เข้าใจแล้ว'});
+
+$('#mBackOpen').onclick=()=>{$('#mMore').classList.remove('show');renderShelf();setTimeout(()=>{$('#mBack').classList.add('show');applyLang($('#mBack'))},200)};
+Object.assign(TH,{'Bring back':'นำกลับมา','Sections you removed from your CV. Tap one to put it back.':'หัวข้อที่คุณนำออกจาก CV แตะเพื่อนำกลับมา'});
 </script></body></html>
