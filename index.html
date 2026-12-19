@@ -2154,10 +2154,10 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Sign-in is being set up. Please try again soon.':'กำลังตั้งค่าการเข้าสู่ระบบ ลองใหม่อีกครั้งเร็วๆ นี้',
   'Could not load Google sign-in. Check your connection and try again.':'โหลดการเข้าสู่ระบบด้วย Google ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'});
  const GSUB='Sign in with Google to start your 1-day free trial. Your CVs are saved in your account, so you can open them on any device.';
- const out=()=>!AUTH.get();
+ let need=false;   /* turns on only when the server says Google sign-in and the database are ready */
+ const out=()=>need&&!AUTH.get();
  const er=t=>{$('#gErr').textContent=t?tr(t):''};
  let cid=null,drawn='';
- if(out())_t0=Date.now();   /* nothing is locked before sign-in; the real trial clock comes from the account */
  async function onG(resp){er('');
   try{const r=await proApi('/auth',{action:'google',credential:resp&&resp.credential});
    AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);
@@ -2182,6 +2182,8 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  document.addEventListener('beforeinput',e=>{if(out()&&!(e.target.closest&&e.target.closest('#mAuth')))e.preventDefault()},true);
  $('#bLang').addEventListener('click',()=>{if($('#mAuth').classList.contains('show'))setTimeout(()=>{$('#authT').textContent='Welcome to CVBuilder';applyLang($('#mAuth'));drawn='';drawG()},40)});
  setInterval(gate,1000);   /* also brings the sheet back after signing out */
- if(out())setTimeout(gate,300);
+ proApi('/config').then(c=>{cid=c.googleClientId||'';need=!!c.signInReady;
+  if(out()){_t0=Date.now();afterPro();setTimeout(gate,100)}   /* nothing is locked before sign-in; the real trial clock comes from the account */
+ }).catch(()=>{});
 })();
 </script></body></html>
