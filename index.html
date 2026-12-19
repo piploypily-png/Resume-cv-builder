@@ -1031,7 +1031,6 @@ html body.focus .dock{transform:none}
 <button class="btn g" id="proPP">PromptPay QR · 7 days</button>
 <p class="authn">Secure payment by Stripe. The card plan renews every week until you cancel. PromptPay gives you 7 days and does not renew by itself.</p>
 <button class="lnk" id="proSignIn" type="button">Already have an account? Sign in</button>
-<details class="prorest"><summary>Have a member key instead?</summary><div class="lib-h"><input id="proKeyIn" placeholder="Member key, e.g. cvb_..." autocomplete="off" spellcheck="false"><button class="btn" id="proKeyGo">Restore</button></div></details>
 </div>
 <div id="proHave" hidden>
 <div class="mrow" style="cursor:default"><i>★</i><span><b id="proUntil"></b><br><small id="proRenew" style="margin:0"></small></span></div>
@@ -1955,10 +1954,6 @@ function pollPP(){clearInterval(_pp);const t0=Date.now(),before=(proGet()||{}).p
  _pp=setInterval(async()=>{if(Date.now()-t0>20*6e4){clearInterval(_pp);return}const s=await refreshPro();const p=proGet()||{};
   if((p.paidUntil||0)>before){clearInterval(_pp);proSheet();toast('Payment received. You are Pro! 🎉')}else if(s&&!s.pending)clearInterval(_pp)},3000)}
 $('#proPP').onclick=payPP;$('#proExtend').onclick=payPP;
-$('#proKeyGo').onclick=async()=>{const k=$('#proKeyIn').value.trim();
- if(k&&!/^cvb_/.test(k)&&AUTH.get()){proBusy(true);try{const c=await proApi('/me',{action:'owner',admin:k});proSet({...c.pro,checked:Date.now()});$('#proKeyIn').value='';afterPro();proErr('');proSheet();toast('Owner access on. Pro is free on this account 🎉')}catch(e){proErr(e.message)}proBusy(false);return}
- if(!/^cvb_[a-z0-9]{20,40}$/.test(k)){proErr('That member key does not look right.');return}proBusy(true);
- try{const s=await proApi('/status?key='+encodeURIComponent(k));proSet({...s,key:k,checked:Date.now()});afterPro();proErr('');toast(s.pro?'Pro restored on this device':'Key found, but the subscription has ended')}catch(e){proErr(e.message)}proBusy(false)};
 $('#proKeyCopy').onclick=()=>{const v=$('#proKeyOut').value;if(!v)return;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Member key copied'),()=>{$('#proKeyOut').select();document.execCommand('copy');toast('Member key copied')})};
 $('#proCancel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to stop weekly charges';return}delete b.dataset.sure;b.textContent='Cancel auto-renew';proBusy(true);
  try{const s=await proApi('/cancel',{key:(proGet()||{}).key});proSet({...proGet(),...s});afterPro();toast('Auto-renew cancelled. Pro stays on until '+new Date(s.paidUntil).toLocaleDateString())}catch(err){proErr(err.message)}proBusy(false)};
