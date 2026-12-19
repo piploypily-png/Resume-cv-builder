@@ -1,5 +1,5 @@
 // POST /api/cancel { key }  -> stops weekly card charges; Pro stays until the paid week ends
-import { json, bad, body, omise, getSub, putSub, validKey, publicStatus } from './_lib.js';
+import { json, bad, body, stripe, getSub, putSub, validKey, publicStatus } from './_lib.js';
 
 export async function POST(req) {
   const { key } = await body(req);
@@ -7,8 +7,8 @@ export async function POST(req) {
   try {
     const sub = await getSub(key);
     if (!sub) return bad('Subscription not found.', 404);
-    if (sub.schedule) { try { await omise('DELETE', '/schedules/' + sub.schedule); } catch (e) { console.error('cancel', e); } }
-    sub.autoRenew = false; delete sub.schedule;
+    if (sub.subscription) await stripe('POST', '/subscriptions/' + sub.subscription, { cancel_at_period_end: true });
+    sub.autoRenew = false;
     await putSub(sub);
     return json(publicStatus(sub));
   } catch (e) {

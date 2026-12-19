@@ -1,10 +1,11 @@
-// Shared helpers for the CVBuilder payment API (Omise + Upstash Redis). No dependencies.
+// Shared helpers for the CVBuilder API (Stripe + Upstash Redis). No dependencies.
+import { createHmac, timingSafeEqual as tse } from 'node:crypto';
 export const PRICE = 12900;            // 129.00 THB, in satang
 export const WEEK = 7 * 864e5;
 export const GRACE = 864e5;            // card renewals: keep Pro 1 extra day while the weekly charge settles
 
 const env = k => process.env[k] || '';
-const SKEY = () => env('OMISE_SECRET_KEY');
+const SKEY = () => env('STRIPE_SECRET_KEY');
 export const siteUrl = req => env('SITE_URL') || new URL(req.url).origin;
 
 /* ---------- HTTP ---------- */
@@ -14,32 +15,44 @@ export const json = (data, status = 200) => new Response(JSON.stringify(data), {
 export const bad = (msg, status = 400) => json({ error: msg }, status);
 export async function body(req) { try { return await req.json(); } catch { return {}; } }
 
-/* ---------- Omise ---------- */
+/* ---------- Stripe (REST, form-encoded) ---------- */
 function form(obj, prefix = '', out = new URLSearchParams()) {
   for (const [k, v] of Object.entries(obj)) {
     if (v === undefined || v === null) continue;
     const key = prefix ? `${prefix}[${k}]` : k;
-    if (Array.isArray(v)) v.forEach(x => out.append(key + '[]', x));
+    if (Array.isArray(v)) v.forEach((x, i) => (x && typeof x === 'object') ? form(x, `${key}[${i}]`, out) : out.append(`${key}[${i}]`, String(x)));
     else if (typeof v === 'object') form(v, key, out);
     else out.append(key, String(v));
   }
   return out;
 }
-export async function omise(method, path, params) {
-  if (!SKEY()) throw new Error('OMISE_SECRET_KEY is not set');
-  const r = await fetch('https://api.omise.co' + path, {
+export async function stripe(method, path, params) {
+  if (!SKEY()) throw new Error('STRIPE_SECRET_KEY is not set');
+  const get = method === 'GET';
+  const q = get && params ? '?' + form(params) : '';
+  const r = await fetch('https://api.stripe.com/v1' + path + q, {
     method,
-    headers: {
-      authorization: 'Basic ' + Buffer.from(SKEY() + ':').toString('base64'),
-      ...(params ? { 'content-type': 'application/x-www-form-urlencoded' } : {})
-    },
-    body: params ? form(params) : undefined
+    headers: { authorization: 'Bearer ' + SKEY(), ...(!get && params ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) },
+    body: !get && params ? form(params) : undefined
   });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok || d.object === 'error') throw new Error(d.message || `Omise ${r.status}`);
+  if (!r.ok || d.error) throw new Error((d.error && d.error.message) || `Stripe ${r.status}`);
   return d;
 }
-export const isPaid = c => c && c.object === 'charge' && c.status === 'successful' && c.paid === true;
+// Check the Stripe-Signature header against the raw request body (STRIPE_WEBHOOK_SECRET = whsec_...)
+export function verifyStripe(raw, header, toleranceSec = 300) {
+  const secret = env('STRIPE_WEBHOOK_SECRET'); if (!secret || !header) return false;
+  const pairs = header.split(',').map(x => { const i = x.indexOf('='); return [x.slice(0, i).trim(), x.slice(i + 1)]; });
+  const t = Number((pairs.find(([k]) => k === 't') || [])[1]);
+  if (!t || Math.abs(Date.now() / 1000 - t) > toleranceSec) return false;
+  const want = createHmac('sha256', secret).update(`${t}.${raw}`).digest();
+  return pairs.some(([k, v]) => { if (k !== 'v1' || !/^[0-9a-f]+$/.test(v || '')) return false; const got = Buffer.from(v, 'hex'); return got.length === want.length && tse(got, want); });
+}
+// end of a subscription's paid period in ms (older and newer Stripe API shapes)
+export const periodEnd = s => 1000 * ((s && (s.current_period_end || (s.items && s.items.data && s.items.data[0] && s.items.data[0].current_period_end))) || 0);
+// subscription id and period end from an invoice (older and newer Stripe API shapes)
+export const invoiceSub = inv => (inv && (inv.subscription || (inv.parent && inv.parent.subscription_details && inv.parent.subscription_details.subscription))) || null;
+export const invoiceEnd = inv => { const l = inv && inv.lines && inv.lines.data && inv.lines.data[0]; return 1000 * ((l && l.period && l.period.end) || 0); };
 
 /* ---------- Redis (Upstash REST; Vercel Marketplace sets these env vars) ---------- */
 const RURL = () => env('UPSTASH_REDIS_REST_URL') || env('KV_REST_API_URL');
@@ -61,32 +74,37 @@ export const newKey = () => 'cvb_' + [...crypto.getRandomValues(new Uint8Array(1
 export const validKey = k => typeof k === 'string' && /^cvb_[a-z0-9]{20,40}$/.test(k);
 export const validEmail = e => typeof e === 'string' && e.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-const bkkDate = ms => new Date(ms + 7 * 36e5).toISOString().slice(0, 10);           // YYYY-MM-DD in Asia/Bangkok
-const bkkWeekday = ms => ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date(ms + 7 * 36e5).getUTCDay()];
-
-// Add one paid week for a successful charge. Each charge counts once, however often it is reported.
-export async function credit(sub, charge) {
-  if (!isPaid(charge)) return false;
-  const first = await redis('SET', 'paid:' + charge.id, '1', 'NX');
-  if (first !== 'OK') return false;
-  sub.paidUntil = Math.max(Date.now(), sub.paidUntil || 0) + WEEK;
-  sub.lastCharge = charge.id;
-  if (sub.pending === charge.id) delete sub.pending;
-  // first card payment: start the weekly auto-charge from the day the paid week ends
-  if (sub.method === 'card' && sub.customer && !sub.schedule && sub.autoRenew !== false) {
-    try {
-      const start = sub.paidUntil;
-      const sc = await omise('POST', '/schedules', {
-        every: 1, period: 'week', on: { weekdays: [bkkWeekday(start)] },
-        start_date: bkkDate(start), end_date: bkkDate(start + 3 * 365 * 864e5),
-        charge: { customer: sub.customer, amount: PRICE, currency: 'thb', description: 'CVBuilder Pro (weekly)', metadata: { key: sub.key } }
-      });
-      sub.schedule = sc.id; sub.autoRenew = true;
-      await link('sched', sc.id, sub.key);
-    } catch (e) { sub.scheduleError = String(e.message || e); }
+// Record a payment once. Card plan: Pro runs to the end of the paid Stripe period.
+// PromptPay: one payment adds 7 days. Each payment id counts once, however often it is reported.
+export async function credit(sub, payId, until) {
+  if (!payId) return false;
+  const first = await redis('SET', 'paid:' + payId, '1', 'NX');
+  if (first !== 'OK') {                     // already counted: still let a later period end move Pro forward
+    if (until && until > (sub.paidUntil || 0)) { sub.paidUntil = until; await putSub(sub); }
+    return false;
   }
+  sub.paidUntil = until ? Math.max(sub.paidUntil || 0, until) : Math.max(Date.now(), sub.paidUntil || 0) + WEEK;
+  sub.lastPayment = payId;
+  delete sub.pending;
   await putSub(sub);
   return true;
+}
+
+// Apply a finished Checkout Session (from the webhook or from a status check). Safe to run more than once.
+export async function applySession(sub, cs) {
+  if (!cs || cs.status !== 'complete' || cs.payment_status !== 'paid') return false;
+  if (cs.customer && typeof cs.customer === 'string') sub.customer = cs.customer;
+  if (cs.mode === 'subscription') {
+    const subId = typeof cs.subscription === 'string' ? cs.subscription : cs.subscription && cs.subscription.id;
+    const s = subId ? await stripe('GET', '/subscriptions/' + subId) : null;
+    sub.method = 'card'; sub.subscription = subId; sub.autoRenew = !!s && !s.cancel_at_period_end && s.status !== 'canceled';
+    if (subId) await link('stsub', subId, sub.key);
+    const done = await credit(sub, cs.id, periodEnd(s) || Date.now() + WEEK);
+    if (!done) await putSub(sub);
+    return done;
+  }
+  if (!(sub.method === 'card' && sub.autoRenew)) sub.method = 'promptpay';
+  return credit(sub, cs.id);
 }
 
 export function publicStatus(sub) {
