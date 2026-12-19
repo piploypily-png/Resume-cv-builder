@@ -1025,16 +1025,16 @@ html body.focus .dock{transform:none}
 .wcard{background:#fff;border:1px solid #e7e6f3;border-radius:22px;padding:22px 20px 16px;box-shadow:0 10px 30px rgba(74,63,208,.07)}
 .wpts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .wpts li{position:relative;padding-left:26px;font-size:15px;color:#3a3f55}
-.wpts li::before{content:'✓';position:absolute;left:0;top:0;width:18px;height:18px;border-radius:6px;background:#ecebff;color:var(--a);font-size:12px;font-weight:700;display:grid;place-items:center}
+.wpts li::before{content:'✓';position:absolute;left:0;top:0;width:18px;height:18px;border-radius:6px;background:#ffe3ed;color:#d6457a;font-size:12px;font-weight:700;display:grid;place-items:center}
 .wsec{max-width:1080px;margin:0 auto;padding:36px 20px}
 .wsec h2{font-size:26px;letter-spacing:-.4px;margin:0 0 20px;line-height:1.2}
 .fgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .fcard{background:#fff;border:1px solid #e7e6f3;border-radius:18px;padding:18px}
 .fcard h3{font-size:16px;margin:12px 0 6px}.fcard p{font-size:14px;line-height:1.5;color:#5b6275;margin:0}
-.fic{width:40px;height:40px;border-radius:12px;background:#ecebff;color:var(--a);display:grid;place-items:center}
+.fic{width:40px;height:40px;border-radius:12px;background:#ffe3ed;color:#d6457a;display:grid;place-items:center}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:st}
 .steps li{counter-increment:st;background:#fff;border:1px solid #e7e6f3;border-radius:18px;padding:18px;display:grid;gap:4px}
-.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:#ecebff;color:var(--a);font-weight:700;display:grid;place-items:center;margin-bottom:8px}
+.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:#ffe3ed;color:#d6457a;font-weight:700;display:grid;place-items:center;margin-bottom:8px}
 .steps b{font-size:16px}.steps span{font-size:14px;color:#5b6275;line-height:1.5}
 .prices{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .pcard{background:#fff;border:1px solid #e7e6f3;border-radius:20px;padding:20px}
@@ -1052,12 +1052,13 @@ html body.focus .dock{transform:none}
 #welcome[hidden]{display:none}
 
 .wlogo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:30px}
-.wmark{width:34px;height:34px;border-radius:11px;background:#ecebff;color:var(--a);display:grid;place-items:center;flex:none}
+.wmark{width:34px;height:34px;border-radius:11px;background:#f48fb1;color:#fff;display:grid;place-items:center;flex:none}
 .wh{font-size:30px;line-height:1.15;letter-spacing:-.6px;margin:0 0 10px;color:var(--ink);font-weight:700}
 .wsub{font-size:15px;line-height:1.55;color:#5b6275;margin:0 0 24px}
 .wform input[hidden]{display:none}
 .wform .btn{margin-top:4px}
-#wNote[hidden]{display:none}#wSkip[hidden]{display:none}
+#wNote[hidden]{display:none}#wSkip[hidden]{display:none}#bLang[hidden],#wBack[hidden]{display:none!important}
+#wBack{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:45;border:1px solid #f6c9d8;background:#fff;color:#c2185b;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(31,36,48,.08)}#wBack span{font-size:17px;line-height:0}
 body.wl{overflow:hidden}
 </style></head><body class="edit">
 
@@ -1093,12 +1094,13 @@ body.wl{overflow:hidden}
 </div>
 <p class="aerr" id="proErr"></p>
 <button class="lnk quiet" data-close id="proClose">Maybe later</button></div></div>
+<button id="wBack" type="button" hidden><span aria-hidden="true">‹</span> Home</button>
 <div id="welcome" hidden>
 <header class="wtop"><div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><a class="wtoplink" href="#wForm" id="wTopIn">Sign in</a></header>
 <section class="whero"><div class="wbox">
 <div class="wleft"><h1 class="wh" id="wH">Make a CV you're proud of, in minutes.</h1>
 <p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
-<ul class="wpts"><li>1 day free, everything unlocked</li><li>No card needed to start</li><li>Thai and English</li></ul></div>
+<ul class="wpts"><li>1 day free, everything unlocked</li><li>No card needed to start</li><li>Thai and English</li><li>Built by indie maker Piploy</li></ul></div>
 <div class="wcard"><form class="authf wform" id="wForm" onsubmit="return false"><input id="wN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="wE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="wP" type="password" placeholder="Password (8 or more characters)" autocomplete="new-password" maxlength="200"><p class="aerr" id="wErr"></p>
 <button class="btn" id="wGo" type="submit">Start my free day</button></form>
 <button class="lnk" id="wSwap" type="button">Already have an account? Sign in</button>
@@ -1121,6 +1123,7 @@ body.wl{overflow:hidden}
   <button id="bTheme" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="12" r="1.1"/><circle cx="9.5" cy="7.6" r="1.1"/><circle cx="14.5" cy="7.6" r="1.1"/></svg></span>Theme</button>
   
   <button id="bHide" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Hide</button>
+  <button id="bLangT" class="ib c6"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span id="langT">ภาษาไทย</span></button>
   <button id="bSet" class="ib c7"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span>Settings</button>
  </div>
  </div>
@@ -1163,7 +1166,7 @@ body.wl{overflow:hidden}
 <div class="modal" id="mSet"><div class="sheet"><div class="edh"><h3>Settings</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <div class="setlbl">Export PDF</div><div id="setEx"></div>
 <div class="setlbl">Preferences</div>
-<button class="mrow" id="bLang"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span id="langLbl">Language</span><small id="langCur">English</small></button>
+<button class="mrow" id="bLang" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span id="langLbl">Language</span><small id="langCur">English</small></button>
 <button class="mrow" id="bReq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2.1 0 3.5 1.2 4.3 2.4l1.3 1.8 1.3-1.8C14.1 6.2 15.5 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg></i>Support<small>›</small></button>
 </div></div>
 <div class="modal" id="mDev"><div class="sheet"><div class="edh"><h3>Support</h3><button class="xb" data-close aria-label="Close">×</button></div>
@@ -1994,7 +1997,7 @@ function lockApp(){if(!isLocked())return;if(edit){edit=false;if(document.activeE
 $('#trialPill').onclick=openPro;
 $('#mProOpen').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(openPro,30)};
 /* after the trial, every action opens the Pro sheet instead */
-document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#welcome,#mPro .sheet,#mAuth .sheet,#mAcct .sheet,#mDev .sheet,#bSet,#mSet .edh,#bLang,#bReq,#bMore,#bAcct,#mMore [data-close]'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
+document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#welcome,#wBack,#bLangT,#mPro .sheet,#mAuth .sheet,#mAcct .sheet,#mDev .sheet,#bSet,#mSet .edh,#bLang,#bReq,#bMore,#bAcct,#mMore [data-close]'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
 document.addEventListener('beforeinput',e=>{if(isLocked()&&!(e.target.closest&&e.target.closest('#welcome,#mPro,#mAuth,#mDev')))e.preventDefault()},true);
 proUI();setInterval(()=>{proUI();if(isLocked()&&!$('#mPro').classList.contains('show'))lockApp()},30000);
 if(isLocked())setTimeout(lockApp,400);
@@ -2220,7 +2223,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
- Object.assign(TH,{'1 day free, everything unlocked':'ฟรี 1 วัน ใช้ได้ทุกอย่าง','No card needed to start':'เริ่มใช้ได้โดยไม่ต้องใส่บัตร','Thai and English':'ภาษาไทยและอังกฤษ','Everything you need for a good CV':'ครบทุกอย่างสำหรับ CV ที่ดี','Type right on your CV':'พิมพ์บน CV ได้เลย','Tap any line and type. What you see is exactly what you download.':'แตะบรรทัดไหนก็พิมพ์ได้ เห็นแบบไหนก็ได้ไฟล์แบบนั้น','Paste your old CV':'วาง CV เก่าของคุณ','Paste text from an old CV or notes, and CVBuilder fills in the sections for you.':'วางข้อความจาก CV เก่าหรือโน้ต แล้ว CVBuilder จะใส่ลงแต่ละหัวข้อให้','13 layouts':'13 แบบ','From minimal to bold. Switch layouts any time and your content stays.':'มีทั้งแบบเรียบและแบบเด่น เปลี่ยนแบบได้ตลอด เนื้อหาไม่หาย','Colours, fonts and photo':'สี ฟอนต์ และรูป','Pick a theme, a font and a paper colour, and add a photo you can crop.':'เลือกธีม ฟอนต์ และสีกระดาษ ใส่รูปและครอปได้','3 kinds of PDF':'PDF 3 แบบ','An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.':'แบบเหมือนดีไซน์ แบบข้อความ และแบบ ATS สำหรับเว็บสมัครงาน','A CV for every job':'CV สำหรับทุกงาน','Save different versions in your Library and keep them in folders.':'เก็บหลายเวอร์ชันไว้ในคลัง และจัดเป็นโฟลเดอร์ได้','Use CVBuilder in Thai or English with one tap.':'ใช้ CVBuilder เป็นภาษาไทยหรืออังกฤษได้ในแตะเดียว','Saved in your account':'เก็บไว้ในบัญชีของคุณ','Your CVs are kept in your account, so you can open them on any device.':'CV ของคุณเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง','How it works':'ใช้งานอย่างไร','Sign up':'สมัคร','Make your free account with your email.':'สร้างบัญชีฟรีด้วยอีเมลของคุณ','Fill in your CV':'ใส่ข้อมูล CV','Type on the page or paste your old CV.':'พิมพ์บนหน้า CV หรือวาง CV เก่า','Download':'ดาวน์โหลด','Pick a layout and download your PDF.':'เลือกแบบ แล้วดาวน์โหลดเป็น PDF','Simple pricing':'ราคาเข้าใจง่าย','Free day':'ฟรี 1 วัน','for 1 day':'สำหรับ 1 วัน','Everything unlocked, so you can see if CVBuilder is right for you.':'ใช้ได้ทุกอย่าง ลองดูก่อนว่า CVBuilder เหมาะกับคุณไหม','a week':'ต่อสัปดาห์','Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.':'จ่ายด้วยบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก หรือจ่ายพร้อมเพย์ได้ 7 วัน','Questions':'คำถามที่พบบ่อย','Is it free to try?':'ลองใช้ฟรีได้ไหม','Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.':'ได้ ใช้ฟรี 1 วันแบบครบทุกฟีเจอร์ หลังจากนั้น Pro ราคา 129 ฿ ต่อสัปดาห์','Do I need a card to start?':'ต้องใส่บัตรก่อนไหม','No. You only need an email and a password to sign up.':'ไม่ต้อง ใช้แค่อีเมลและรหัสผ่านในการสมัคร','How do I cancel?':'ยกเลิกอย่างไร','Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.':'เปิดหน้า Pro แล้วแตะยกเลิกการต่ออายุ Pro จะใช้ได้จนหมดสัปดาห์ที่จ่ายไว้','Can I pay with PromptPay?':'จ่ายด้วยพร้อมเพย์ได้ไหม','Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.':'ได้ จ่ายพร้อมเพย์ 1 ครั้งได้ Pro 7 วัน และไม่ต่ออายุเอง','Is my payment safe?':'จ่ายเงินปลอดภัยไหม','Payments go through Stripe. CVBuilder never sees your card number.':'การชำระเงินผ่าน Stripe โดย CVBuilder ไม่เห็นเลขบัตรของคุณ','Will my CV work on job portals?':'CV ใช้กับเว็บสมัครงานได้ไหม','Yes. The ATS-friendly PDF is a plain version made for job portals.':'ได้ PDF แบบ ATS เป็นแบบเรียบที่ทำมาเพื่อเว็บสมัครงานโดยเฉพาะ','Questions or problems? Email':'มีคำถามหรือปัญหา? อีเมลมาที่','Made in Thailand by an indie maker.':'ทำในประเทศไทยโดยนักพัฒนาอิสระ'});   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
+ Object.assign(TH,{'1 day free, everything unlocked':'ฟรี 1 วัน ใช้ได้ทุกอย่าง','No card needed to start':'เริ่มใช้ได้โดยไม่ต้องใส่บัตร','Thai and English':'ภาษาไทยและอังกฤษ','Built by indie maker Piploy':'พัฒนาโดย Indie Maker, Piploy','Home':'หน้าแรก','Everything you need for a good CV':'ครบทุกอย่างสำหรับ CV ที่ดี','Type right on your CV':'พิมพ์บน CV ได้เลย','Tap any line and type. What you see is exactly what you download.':'แตะบรรทัดไหนก็พิมพ์ได้ เห็นแบบไหนก็ได้ไฟล์แบบนั้น','Paste your old CV':'วาง CV เก่าของคุณ','Paste text from an old CV or notes, and CVBuilder fills in the sections for you.':'วางข้อความจาก CV เก่าหรือโน้ต แล้ว CVBuilder จะใส่ลงแต่ละหัวข้อให้','13 layouts':'13 แบบ','From minimal to bold. Switch layouts any time and your content stays.':'มีทั้งแบบเรียบและแบบเด่น เปลี่ยนแบบได้ตลอด เนื้อหาไม่หาย','Colours, fonts and photo':'สี ฟอนต์ และรูป','Pick a theme, a font and a paper colour, and add a photo you can crop.':'เลือกธีม ฟอนต์ และสีกระดาษ ใส่รูปและครอปได้','3 kinds of PDF':'PDF 3 แบบ','An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.':'แบบเหมือนดีไซน์ แบบข้อความ และแบบ ATS สำหรับเว็บสมัครงาน','A CV for every job':'CV สำหรับทุกงาน','Save different versions in your Library and keep them in folders.':'เก็บหลายเวอร์ชันไว้ในคลัง และจัดเป็นโฟลเดอร์ได้','Use CVBuilder in Thai or English with one tap.':'ใช้ CVBuilder เป็นภาษาไทยหรืออังกฤษได้ในแตะเดียว','Saved in your account':'เก็บไว้ในบัญชีของคุณ','Your CVs are kept in your account, so you can open them on any device.':'CV ของคุณเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง','How it works':'ใช้งานอย่างไร','Sign up':'สมัคร','Make your free account with your email.':'สร้างบัญชีฟรีด้วยอีเมลของคุณ','Fill in your CV':'ใส่ข้อมูล CV','Type on the page or paste your old CV.':'พิมพ์บนหน้า CV หรือวาง CV เก่า','Download':'ดาวน์โหลด','Pick a layout and download your PDF.':'เลือกแบบ แล้วดาวน์โหลดเป็น PDF','Simple pricing':'ราคาเข้าใจง่าย','Free day':'ฟรี 1 วัน','for 1 day':'สำหรับ 1 วัน','Everything unlocked, so you can see if CVBuilder is right for you.':'ใช้ได้ทุกอย่าง ลองดูก่อนว่า CVBuilder เหมาะกับคุณไหม','a week':'ต่อสัปดาห์','Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.':'จ่ายด้วยบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก หรือจ่ายพร้อมเพย์ได้ 7 วัน','Questions':'คำถามที่พบบ่อย','Is it free to try?':'ลองใช้ฟรีได้ไหม','Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.':'ได้ ใช้ฟรี 1 วันแบบครบทุกฟีเจอร์ หลังจากนั้น Pro ราคา 129 ฿ ต่อสัปดาห์','Do I need a card to start?':'ต้องใส่บัตรก่อนไหม','No. You only need an email and a password to sign up.':'ไม่ต้อง ใช้แค่อีเมลและรหัสผ่านในการสมัคร','How do I cancel?':'ยกเลิกอย่างไร','Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.':'เปิดหน้า Pro แล้วแตะยกเลิกการต่ออายุ Pro จะใช้ได้จนหมดสัปดาห์ที่จ่ายไว้','Can I pay with PromptPay?':'จ่ายด้วยพร้อมเพย์ได้ไหม','Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.':'ได้ จ่ายพร้อมเพย์ 1 ครั้งได้ Pro 7 วัน และไม่ต่ออายุเอง','Is my payment safe?':'จ่ายเงินปลอดภัยไหม','Payments go through Stripe. CVBuilder never sees your card number.':'การชำระเงินผ่าน Stripe โดย CVBuilder ไม่เห็นเลขบัตรของคุณ','Will my CV work on job portals?':'CV ใช้กับเว็บสมัครงานได้ไหม','Yes. The ATS-friendly PDF is a plain version made for job portals.':'ได้ PDF แบบ ATS เป็นแบบเรียบที่ทำมาเพื่อเว็บสมัครงานโดยเฉพาะ','Questions or problems? Email':'มีคำถามหรือปัญหา? อีเมลมาที่','Made in Thailand by an indie maker.':'ทำในประเทศไทยโดยนักพัฒนาอิสระ'});   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
  const W=$('#welcome'),out=()=>!AUTH.get(),er=t=>{$('#wErr').textContent=t?tr(t):''};
  let mode='signup',need=false,preview=false;
  function setMode(m){mode=m;const up=m==='signup';$('#wN').hidden=!up;
@@ -2229,11 +2232,14 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   $('#wH').textContent=up?"Make a CV you're proud of, in minutes.":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
  function show(m){if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
   const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
-  W.hidden=false;W.scrollTop=0;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
- function hide(){W.hidden=true;document.body.classList.remove('wl')}
+  W.hidden=false;W.scrollTop=0;$('#wBack').hidden=true;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
+ function hide(){W.hidden=true;document.body.classList.remove('wl');$('#wBack').hidden=!out()}
  $('#wSwap').onclick=()=>setMode(mode==='signup'?'login':'signup');
  $('#wTopIn').onclick=e=>{e.preventDefault();setMode('login');W.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#wE').focus(),250)};
  $('#wSkip').onclick=hide;
+ $('#wBack').onclick=()=>show(mode);
+ const langT=()=>{$('#langT').textContent=LANG==='th'?'English':'ภาษาไทย'};langT();
+ $('#bLangT').onclick=()=>{$('#bLang').click();setTimeout(langT,0)};
  $('#wGo').onclick=async()=>{const up=mode==='signup',n=$('#wN').value.trim(),e=$('#wE').value.trim().toLowerCase(),pw=$('#wP').value;
   if(up&&!n){er('Please add your name.');$('#wN').focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){er('That email does not look right.');$('#wE').focus();return}
@@ -2243,7 +2249,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   try{const r=await proApi('/auth',{action:up?'signup':'login',name:n,email:e,password:pw});
    AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);$('#wP').value='';
    if(r.user.trialStart){_t0=r.user.trialStart;LS.set(PRO.tk,String(_t0))}
-   authUI();hide();toast((LANG==='th'?(up?'ยินดีต้อนรับ ':'ยินดีต้อนรับกลับมา '):(up?'Welcome, ':'Welcome back, '))+r.user.name.split(' ')[0]+'!');
+   authUI();hide();$('#wBack').hidden=true;toast((LANG==='th'?(up?'ยินดีต้อนรับ ':'ยินดีต้อนรับกลับมา '):(up?'Welcome, ':'Welcome back, '))+r.user.name.split(' ')[0]+'!');
    await cloudPull(true);afterPro();if(isLocked())setTimeout(lockApp,300);
    const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)}
   catch(x){if(x.status===409)setMode('login');er(x.message)}
