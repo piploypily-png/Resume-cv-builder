@@ -1529,7 +1529,7 @@ const impLib=(()=>{const c={};return u=>c[u]||(c[u]=new Promise((ok,no)=>{const 
 const iT=(en,th)=>LANG==='th'?th:en;
 /* PDF text pieces -> lines, in the order the PDF stores them (keeps two-column CVs in reading order) */
 function pdfLinesOf(items){
- const out=[];let line='',py=null,pe=null,ph=10;
+ const out=[];let line='',py=null,pe=null,ph=10,px=0,pxe=0;
  const push=()=>{if(line.trim())out.push(line.replace(/\s+/g,' ').trim());line=''};
  for(const it of items){
   if(!it||typeof it.str!=='string')continue;
@@ -1539,7 +1539,7 @@ function pdfLinesOf(items){
   else{const dy=Math.abs(y-py);
    if(dy>Math.max(h,ph)*0.55||x<px-2){push();if(dy>Math.max(h,ph)*1.9&&out[out.length-1]!=='')out.push('');line=it.str}
    else line+=(x-pxe>Math.max(h,ph)*0.18&&!/\s$/.test(line)?' ':'')+it.str}
-  py=y;pe=y;ph=h;var px=x,pxe=x+w;
+  py=y;pe=y;ph=h;px=x;pxe=x+w;
   if(it.hasEOL){push();py=null}
  }
  push();while(out.length&&out[out.length-1]==='')out.pop();return out}
