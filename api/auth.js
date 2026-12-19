@@ -1,7 +1,7 @@
 // POST /api/auth  { action: 'google', credential } | { action: 'logout' }
 // Everyone signs in with Google, so every account's email is proven to be theirs.
 // The old email + password sign-up is switched off.
-import { json, bad, body, validEmail, getUser, putUser, hashPw, checkPw, newSession, endSession, bearer, publicUser, limit, ip, verifyGoogle } from './_lib.js';
+import { json, bad, body, validEmail, getUser, putUser, hashPw, checkPw, newSession, endSession, bearer, publicUser, limit, ip, verifyGoogle, googleClientId } from './_lib.js';
 
 export async function POST(req) {
   const b = await body(req);
@@ -19,7 +19,8 @@ export async function POST(req) {
       await putUser(u);
       return json({ token: await newSession(g.email), user: publicUser(u) });
     }
-    if (b.action === 'signup' || b.action === 'login') return bad('Please use Continue with Google to sign in.', 410);
+    // once Google sign-in is set up, it is the only way in; until then the old email + password still works
+    if ((b.action === 'signup' || b.action === 'login') && googleClientId()) return bad('Please use Continue with Google to sign in.', 410);
     const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || '');
     if (!validEmail(email)) return bad('Please enter a valid email.');
     if (!(await limit('ip:' + ip(req), 30, 900)) || !(await limit('em:' + email, 10, 900)))

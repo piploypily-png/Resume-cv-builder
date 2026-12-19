@@ -735,7 +735,7 @@ body.focus .appbar,body.pdf-design .appbar{display:none!important}
 .authf input:focus{outline:2px solid var(--t);border-color:var(--a)}
 .authn{font-size:11.5px;color:#8a90a2;text-align:center;margin:8px 0 0;line-height:1.5}
 .aerr{color:#d6336c;font-size:12.5px;min-height:16px;margin:0}
-#gBtn{display:flex;justify-content:center;min-height:44px;margin:16px 0 8px}#gErr{text-align:center}#auNote[data-off],#auTabs[hidden]{display:none!important}
+#gBox[hidden],#auForm[hidden]{display:none!important}#gBtn{display:flex;justify-content:center;min-height:44px;margin:16px 0 8px}#gErr{text-align:center}#auNote[data-off],#auTabs[hidden]{display:none!important}
 /* tap-to-type hint */
 .taphint{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:5;background:#1f2430;color:#fff;border-radius:18px;padding:8px 8px 8px 14px;font-size:13px;line-height:1.35;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;max-width:calc(100vw - 130px);box-shadow:0 8px 24px rgba(31,36,48,.18)}
 .taphint.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -1079,11 +1079,11 @@ html body.focus .dock{transform:none}
 <div id="libList"></div></div></div>
 <div class="modal" id="mAuth"><div class="sheet authsheet"><div class="edh"><h3 id="authT">Sign in</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <p class="authsub" id="authSub">Keep your CVs in your account and open them on any device.</p>
-<div id="gBox"><div id="gBtn"></div><p class="aerr" id="gErr"></p><p class="authn">We only use your Google account to sign you in and to know which CVs are yours.</p></div>
-<div class="authtabs" id="auTabs" hidden><button type="button" data-m="login" class="on">Sign in</button><button type="button" data-m="signup">Create account</button></div>
-<form class="authf" id="auForm" onsubmit="return false" hidden><input id="auN" placeholder="Full name" autocomplete="name" maxlength="50" hidden><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="auP" type="password" placeholder="Password" autocomplete="current-password" maxlength="200"><p class="aerr" id="auErr"></p>
+<div id="gBox" hidden><div id="gBtn"></div><p class="aerr" id="gErr"></p><p class="authn">We only use your Google account to sign you in and to know which CVs are yours.</p></div>
+<div class="authtabs" id="auTabs"><button type="button" data-m="login" class="on">Sign in</button><button type="button" data-m="signup">Create account</button></div>
+<form class="authf" id="auForm" onsubmit="return false"><input id="auN" placeholder="Full name" autocomplete="name" maxlength="50" hidden><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="auP" type="password" placeholder="Password" autocomplete="current-password" maxlength="200"><p class="aerr" id="auErr"></p>
 <button class="btn" id="auGo" style="width:100%">Sign in</button></form>
-<p class="authn" id="auNote" hidden data-off="1">Forgot your password? Tap Request (♡) in the toolbar and tell us your email. We will help you get back in.</p></div></div>
+<p class="authn" id="auNote">Forgot your password? Tap Request (♡) in the toolbar and tell us your email. We will help you get back in.</p></div></div>
 <div class="modal" id="mAcct"><div class="sheet"><div class="edh"><h3>Your account</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <div class="mrow" style="margin-top:4px;cursor:default"><i id="acAv">?</i><span><b id="acN"></b><br><small id="acE" style="margin:0"></small></span></div>
 <p class="acsync" id="acSync"></p>
@@ -2174,13 +2174,15 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   google.accounts.id.initialize({client_id:cid,callback:onG,ux_mode:'popup',auto_select:false});
   box.innerHTML='';google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:Math.min(320,(box.clientWidth||320)),locale:LANG==='th'?'th':'en'});drawn=key}
  const _oa=openAuth;
- openAuth=function(why,after){_oa(why,after);$('#authT').textContent='Welcome to CVBuilder';
-  if(!why)$('#authSub').textContent=GSUB;$('#mAuth .xb').hidden=out();applyLang($('#mAuth'));er('');setTimeout(drawG,60)};
+ const useG=()=>!!cid;   /* Google sign-in is set up: it becomes the only way in */
+ function mode(){const g=useG();$('#gBox').hidden=!g;$('#auTabs').hidden=g;$('#auForm').hidden=g;if(g)$('#auNote').setAttribute('data-off','1');else $('#auNote').removeAttribute('data-off')}
+ openAuth=function(why,after){_oa(why,after);mode();$('#mAuth .xb').hidden=out();
+  if(useG()){$('#authT').textContent='Welcome to CVBuilder';if(!why)$('#authSub').textContent=GSUB;applyLang($('#mAuth'));er('');setTimeout(drawG,60)}};
  const gate=()=>{if(out()&&!$('#mAuth').classList.contains('show'))openAuth()};
  /* until signed in, the only things that work are the sign-in sheet and the language button */
  document.addEventListener('click',e=>{if(!out()||e.target.closest('#mAuth .sheet,#bLang'))return;e.preventDefault();e.stopImmediatePropagation();gate()},true);
  document.addEventListener('beforeinput',e=>{if(out()&&!(e.target.closest&&e.target.closest('#mAuth')))e.preventDefault()},true);
- $('#bLang').addEventListener('click',()=>{if($('#mAuth').classList.contains('show'))setTimeout(()=>{$('#authT').textContent='Welcome to CVBuilder';applyLang($('#mAuth'));drawn='';drawG()},40)});
+ $('#bLang').addEventListener('click',()=>{if(useG()&&$('#mAuth').classList.contains('show'))setTimeout(()=>{$('#authT').textContent='Welcome to CVBuilder';applyLang($('#mAuth'));drawn='';drawG()},40)});
  setInterval(gate,1000);   /* also brings the sheet back after signing out */
  proApi('/config').then(c=>{cid=c.googleClientId||'';need=!!c.signInReady;
   if(out()){_t0=Date.now();afterPro();setTimeout(gate,100)}   /* nothing is locked before sign-in; the real trial clock comes from the account */
