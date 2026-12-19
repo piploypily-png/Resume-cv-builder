@@ -1098,7 +1098,7 @@ body.wl{overflow:hidden}
 <div id="welcome" hidden>
 <header class="wtop"><div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><div class="wtopr"><button class="wlang" id="wLang" type="button">English</button><a class="wtoplink" href="#wForm" id="wTopIn">Sign in</a></div></header>
 <section class="whero"><div class="wbox">
-<div class="wleft"><h1 class="wh" id="wH">Make a CV you're proud of, in minutes.</h1>
+<div class="wleft"><h1 class="wh" id="wH">Create your dream CV/Resume with CVBuilder 🤍</h1>
 <p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
 <ul class="wpts"><li>1 day free, everything unlocked</li><li>No card needed to start</li><li>Thai and English</li><li>Built by indie maker Piploy</li></ul></div>
 <div class="wcard"><form class="authf wform" id="wForm" onsubmit="return false"><input id="wN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="wE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="wP" type="password" placeholder="Password (8 or more characters)" autocomplete="new-password" maxlength="200"><p class="aerr" id="wErr"></p>
@@ -2215,7 +2215,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
 </script><script>
 /* ===== Welcome page: everyone signs up or signs in before using CVBuilder ===== */
 (()=>{
- Object.assign(TH,{"Make a CV you're proud of, in minutes.":'สร้าง CV ที่คุณภูมิใจได้ในไม่กี่นาที','Welcome back':'ยินดีต้อนรับกลับมา',
+ Object.assign(TH,{"Create your dream CV/Resume with CVBuilder 🤍":'สร้าง CV/Resume ในฝันกับ CVBuilder 🤍','Welcome back':'ยินดีต้อนรับกลับมา',
   'Type right on the page, pick from 13 layouts and download a clean PDF.':'พิมพ์บน CV ได้เลย เลือกได้ 13 แบบ แล้วดาวน์โหลดเป็น PDF สวยๆ',
   'Your name':'ชื่อของคุณ','Password (8 or more characters)':'รหัสผ่าน (อย่างน้อย 8 ตัว)','Start my free day':'เริ่มใช้ฟรี 1 วัน',
   'New here? Create an account':'ยังไม่มีบัญชี? สมัครเลย','1 day free, then 129 ฿ a week. Cancel anytime.':'ฟรี 1 วัน จากนั้น 129 ฿ ต่อสัปดาห์ ยกเลิกได้ทุกเมื่อ',
@@ -2229,7 +2229,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  function setMode(m){mode=m;const up=m==='signup';$('#wN').hidden=!up;
   $('#wP').setAttribute('autocomplete',up?'new-password':'current-password');$('#wP').placeholder=up?'Password (8 or more characters)':'Password';
   $('#wGo').textContent=up?'Start my free day':'Sign in';$('#wSwap').textContent=up?'Already have an account? Sign in':'New here? Create an account';
-  $('#wH').textContent=up?"Make a CV you're proud of, in minutes.":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
+  $('#wH').textContent=up?"Create your dream CV/Resume with CVBuilder 🤍":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
  function show(m){if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
   const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
   W.hidden=false;W.scrollTop=0;$('#wBack').hidden=true;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
