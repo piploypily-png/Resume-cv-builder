@@ -1018,7 +1018,7 @@ html body.focus .dock{transform:none}
 .trialpill.end{background:#c2185b;color:#fff;border-color:#c2185b}
 #welcome{position:fixed;inset:0;z-index:70;display:block;background:linear-gradient(180deg,#fff 0%,#fff6f9 420px,#fff6f9 100%);overflow:auto;-webkit-overflow-scrolling:touch;color:var(--ink)}
 .wtop{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:18px 20px}
-.wtop .wlogo{margin:0}.wtoplink{font-weight:600;font-size:14.5px;color:var(--a);text-decoration:none;padding:10px 4px}
+.wtop .wlogo{margin:0}.wtopr{display:flex;align-items:center;gap:6px}.wlang{border:1px solid #f6c9d8;background:#fff;color:#c2185b;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.wtoplink{font-weight:600;font-size:14.5px;color:var(--a);text-decoration:none;padding:10px 4px}
 .whero{padding:8px 20px 40px}
 .whero .wbox{max-width:1080px;margin:0 auto;display:grid;gap:28px;align-items:center}
 @media(min-width:880px){.whero .wbox{grid-template-columns:1.1fr .9fr;gap:56px}.whero{padding:40px 20px 72px}.wh{font-size:46px!important}}
@@ -1096,7 +1096,7 @@ body.wl{overflow:hidden}
 <button class="lnk quiet" data-close id="proClose">Maybe later</button></div></div>
 <button id="wBack" type="button" hidden><span aria-hidden="true">‹</span> Home</button>
 <div id="welcome" hidden>
-<header class="wtop"><div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><a class="wtoplink" href="#wForm" id="wTopIn">Sign in</a></header>
+<header class="wtop"><div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><div class="wtopr"><button class="wlang" id="wLang" type="button">English</button><a class="wtoplink" href="#wForm" id="wTopIn">Sign in</a></div></header>
 <section class="whero"><div class="wbox">
 <div class="wleft"><h1 class="wh" id="wH">Make a CV you're proud of, in minutes.</h1>
 <p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
@@ -2239,7 +2239,9 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  $('#wSkip').onclick=hide;
  $('#wBack').onclick=()=>show(mode);
  const langT=()=>{$('#langT').textContent=LANG==='th'?'English':'ภาษาไทย'};langT();
- $('#bLangT').onclick=()=>{$('#bLang').click();setTimeout(langT,0)};
+ const wLang=()=>{$('#wLang').textContent=LANG==='th'?'English':'ภาษาไทย'};wLang();
+ $('#bLangT').onclick=()=>{$('#bLang').click();setTimeout(()=>{langT();wLang()},60)};
+ $('#wLang').onclick=()=>{$('#bLang').click();setTimeout(()=>{langT();wLang()},60)};
  $('#wGo').onclick=async()=>{const up=mode==='signup',n=$('#wN').value.trim(),e=$('#wE').value.trim().toLowerCase(),pw=$('#wP').value;
   if(up&&!n){er('Please add your name.');$('#wN').focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){er('That email does not look right.');$('#wE').focus();return}
