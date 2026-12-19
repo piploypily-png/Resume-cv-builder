@@ -1072,7 +1072,12 @@ body.wl{overflow:hidden}
 /* modern font for the app and home page; each CV keeps the font picked for it */
 body,#welcome,.sheet,.dock,#toast,#utoast{font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif}
 .paper{font-family:var(--f)}
-</style><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
+/* lighter weights: text 300, buttons 400, headings 500 (CVs and layout previews keep their own) */
+:is(#welcome,.sheet,.dock,#toast,#utoast,#wBack) :not(.paper *,.lt *,svg *){font-weight:300}
+:is(#welcome,.sheet,.dock,#toast,#utoast) :is(button,.btn,.lnk,label,summary,input,select,textarea):not(.paper *,.lt *){font-weight:400}
+:is(#welcome,.sheet,.dock,#toast,#utoast) :is(h1,h2,h3,h4,b,strong):not(.paper *,.lt *){font-weight:500}
+#wBack{font-weight:400}
+</style><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500&display=swap" rel="stylesheet"></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
