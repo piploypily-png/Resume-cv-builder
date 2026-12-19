@@ -1072,6 +1072,16 @@ body.wl{overflow:hidden}
 /* text a little smaller on the home page, sheets and toolbar (the CV itself keeps its own sizes); typing boxes stay 16px so phones don't zoom in */
 #welcome>*,.sheet>*,.deck>*{zoom:.92}
 :is(#welcome,.sheet) :is(input,select,textarea):not(.paper *){font-size:17.4px}
+/* home page: look inside without an account */
+.wor{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:#8a90a2;font-size:12.5px}.wor:before,.wor:after{content:"";flex:1;height:1px;background:#e6e8ef}
+#wSkip{margin-top:6px}
+#wGuest{margin-top:8px}
+/* site font (the CV keeps its own font) */
+html.uif body,html.uif #welcome,html.uif .sheet,html.uif .dock,html.uif #toast,html.uif #utoast,html.uif #wBack{font-family:var(--uif),'Noto Sans Thai',system-ui,sans-serif}
+html.uif .paper{font-family:var(--f)}
+html.uif :is(#welcome,.sheet,.dock) :is(button,input,select,textarea):not(.paper *){font-family:inherit}
+#fontPick{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e3e5ec;border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 4px 14px rgba(31,36,48,.1);font:13px/1.2 system-ui,sans-serif;color:#5b6275}
+#fontPick select{border:0;background:#f4f3ff;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;color:#1f2430}
 /* preview before a PDF downloads */
 .pvsheet{max-width:880px}
 .sheet>.pvbox{zoom:1}
@@ -1132,7 +1142,7 @@ body.wl{overflow:hidden}
 <button class="btn" id="wGo" type="submit">Start my free day</button></form>
 <button class="lnk" id="wSwap" type="button">Already have an account? Sign in</button>
 <p class="authn" id="wNote">1 day free, then 129 ฿ a week. Cancel anytime.</p>
-<button class="lnk quiet" id="wSkip" type="button" hidden>Preview only: look around without an account</button></div>
+<div class="wor"><span>or</span></div><button class="btn g" id="wSkip" type="button">Look inside first</button><p class="authn" id="wGuest">No account needed to try the editor. To download a PDF, keep your CV in your account or get Pro, you make a free account.</p></div>
 </div></section>
 <section class="wsec"><h2>Everything you need for a good CV</h2><div class="fgrid"><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span><h3>Type right on your CV</h3><p>Tap any line and type. What you see is exactly what you download.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><h3>Paste your old CV</h3><p>Paste text from an old CV or notes, and CVBuilder fills in the sections for you.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><h3>13 layouts</h3><p>From minimal to bold. Switch layouts any time and your content stays.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16c1.5 0 2-1 2-2s-1-2 0-3 3 0 4-1 2-2 2-3"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/></svg></span><h3>Colours, fonts and photo</h3><p>Pick a theme, a font and a paper colour, and add a photo you can crop.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 11v6m-3-3l3 3 3-3"/></svg></span><h3>3 kinds of PDF</h3><p>An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l4 1-3 14-4-1z"/></svg></span><h3>A CV for every job</h3><p>Save different versions in your Library and keep them in folders.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></span><h3>Thai and English</h3><p>Use CVBuilder in Thai or English with one tap.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></span><h3>Saved in your account</h3><p>Your CVs are kept in your account, so you can open them on any device.</p></div></div></section>
 <section class="wsec"><h2>How it works</h2><ol class="steps"><li><b>Sign up</b><span>Make your free account with your email.</span></li><li><b>Fill in your CV</b><span>Type on the page or paste your old CV.</span></li><li><b>Download</b><span>Pick a layout and download your PDF.</span></li></ol></section>
@@ -1953,6 +1963,19 @@ async function exportExact(){
  const blob=new Blob([window._exactBytes],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn+'.pdf';document.body.appendChild(a);a.click();
  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();window._exactBytes=null},5000);toast('PDF saved')}
 
+/* ===== Site font. The CV keeps the font picked for it. In the preview a small picker lets you compare ===== */
+const UIF=[['Original',''],['IBM Plex Sans Thai',"'IBM Plex Sans Thai'",'IBM+Plex+Sans+Thai:wght@300;400;500;600;700'],['Anuphan',"'Anuphan'",'Anuphan:wght@300;400;500;600;700'],['Noto Sans Thai',"'Noto Sans Thai'",'Noto+Sans+Thai:wght@300;400;500;600;700']];
+const UIF_DEFAULT='IBM Plex Sans Thai';
+function setUIF(name){const f=UIF.find(x=>x[0]===name)||UIF[0],h=document.documentElement;
+ if(!f[1]){h.classList.remove('uif');h.style.removeProperty('--uif');return}
+ const id='uif-'+f[0].replace(/\W/g,'');if(!document.getElementById(id)){const l=document.createElement('link');l.rel='stylesheet';l.id=id;l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.appendChild(l)}
+ h.style.setProperty('--uif',f[1]);h.classList.add('uif')}
+{let cur=UIF_DEFAULT;const inPreview=typeof claude!=='undefined';
+ if(inPreview){try{cur=localStorage.getItem('cv-uifont')||UIF_DEFAULT}catch(e){}
+  const d=document.createElement('label');d.id='fontPick';d.innerHTML='<span>Font</span><select aria-label="Font">'+UIF.map(f=>'<option value="'+f[0]+'"'+(f[0]===cur?' selected':'')+'>'+f[0]+'</option>').join('')+'</select>';document.body.appendChild(d);
+  d.querySelector('select').onchange=e=>{setUIF(e.target.value);try{localStorage.setItem('cv-uifont',e.target.value)}catch(x){}}}
+ setUIF(cur)}
+
 /* ===== Preview before a PDF downloads: the same pages the PDF is made from, shown in a frame ===== */
 let pvKind='';
 function pvDoc(kind){
@@ -1992,7 +2015,9 @@ const pvClose=()=>{const m=$('#mPv');if(m._fit){removeEventListener('resize',m._
 $('#exD').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(()=>openPv('exact'),130)};
 $('#exV').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(()=>openPv('vector'),130)};
 $('#exA').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(()=>openPv('ats'),130)};
-$('#pvGo').onclick=()=>{const k=pvKind;$('#mPv').classList.remove('show');pvClose();setTimeout(()=>(k==='ats'?exportPDF:k==='vector'?exportDesigned:exportExact)(),180)};
+$('#pvGo').onclick=()=>{const k=pvKind,go=()=>(k==='ats'?exportPDF:k==='vector'?exportDesigned:exportExact)();$('#mPv').classList.remove('show');pvClose();
+ if(window.cvGuestBlock&&cvGuestBlock()){toast(LANG==='th'?'สร้างบัญชีฟรีก่อน แล้วจะดาวน์โหลดให้เลยค่ะ':'Make a free account first, then your PDF downloads');setTimeout(()=>openAuth(true,()=>setTimeout(go,400)),250);return}
+ setTimeout(go,180)};
 $('#pvBack').onclick=()=>{$('#mPv').classList.remove('show');pvClose()};
 $('#mPv').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===e.currentTarget)pvClose()});
 
@@ -2438,25 +2463,26 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Type right on the page, pick from 13 layouts and download a clean PDF.':'พิมพ์บน CV ได้เลย เลือกได้ 13 แบบ แล้วดาวน์โหลดเป็น PDF สวยๆ',
   'Your name':'ชื่อของคุณ','Password (8 or more characters)':'รหัสผ่าน (อย่างน้อย 8 ตัว)','Start my free day':'เริ่มใช้ฟรี 1 วัน',
   'New here? Create an account':'ยังไม่มีบัญชี? สมัครเลย','1 day free, then 129 ฿ a week. Cancel anytime.':'ฟรี 1 วัน จากนั้น 129 ฿ ต่อสัปดาห์ ยกเลิกได้ทุกเมื่อ',
-  'Preview only: look around without an account':'ดูตัวอย่าง: ลองใช้โดยไม่ต้องมีบัญชี','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
+  'Look inside first':'ลองดูข้างในก่อน','or':'หรือ','No account needed to try the editor. To download a PDF, keep your CV in your account or get Pro, you make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF เก็บ CV ไว้ในบัญชี หรือสมัคร Pro ต้องสร้างบัญชีฟรีก่อน','Font':'ฟอนต์','Original':'แบบเดิม','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
  Object.assign(TH,{'Preview':'ตัวอย่างก่อนดาวน์โหลด','Download PDF':'ดาวน์โหลด PDF','Back to edit':'กลับไปแก้ไข','Import your CV':'นำเข้า CV เก่า','Upload your old CV and CVBuilder fills in your details for you.':'อัปโหลด CV เก่า แล้ว CVBuilder จะใส่ข้อมูลให้คุณเอง','Upload a file':'อัปโหลดไฟล์','PDF, Word (.docx), text or a photo of your CV':'PDF, Word (.docx), ไฟล์ข้อความ หรือรูปถ่าย CV','or paste your old CV or notes below':'หรือวางข้อความจาก CV เก่าหรือโน้ตด้านล่าง','Paste your details here...':'วางข้อมูลของคุณตรงนี้...','Fill my CV':'ใส่ข้อมูลลง CV'});
  Object.assign(TH,{'1 day free, everything unlocked':'ฟรี 1 วัน ใช้ได้ทุกอย่าง','No card needed to start':'เริ่มใช้ได้โดยไม่ต้องใส่บัตร','Thai and English':'ภาษาไทยและอังกฤษ','Built by indie maker Piploy':'พัฒนาโดย Indie Maker, Piploy','Home':'หน้าแรก','Everything you need for a good CV':'ครบทุกอย่างสำหรับ CV ที่ดี','Type right on your CV':'พิมพ์บน CV ได้เลย','Tap any line and type. What you see is exactly what you download.':'แตะบรรทัดไหนก็พิมพ์ได้ เห็นแบบไหนก็ได้ไฟล์แบบนั้น','Paste your old CV':'วาง CV เก่าของคุณ','Paste text from an old CV or notes, and CVBuilder fills in the sections for you.':'วางข้อความจาก CV เก่าหรือโน้ต แล้ว CVBuilder จะใส่ลงแต่ละหัวข้อให้','13 layouts':'13 แบบ','From minimal to bold. Switch layouts any time and your content stays.':'มีทั้งแบบเรียบและแบบเด่น เปลี่ยนแบบได้ตลอด เนื้อหาไม่หาย','Colours, fonts and photo':'สี ฟอนต์ และรูป','Pick a theme, a font and a paper colour, and add a photo you can crop.':'เลือกธีม ฟอนต์ และสีกระดาษ ใส่รูปและครอปได้','3 kinds of PDF':'PDF 3 แบบ','An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.':'แบบเหมือนดีไซน์ แบบข้อความ และแบบ ATS สำหรับเว็บสมัครงาน','A CV for every job':'CV สำหรับทุกงาน','Save different versions in your Library and keep them in folders.':'เก็บหลายเวอร์ชันไว้ในคลัง และจัดเป็นโฟลเดอร์ได้','Use CVBuilder in Thai or English with one tap.':'ใช้ CVBuilder เป็นภาษาไทยหรืออังกฤษได้ในแตะเดียว','Saved in your account':'เก็บไว้ในบัญชีของคุณ','Your CVs are kept in your account, so you can open them on any device.':'CV ของคุณเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง','How it works':'ใช้งานอย่างไร','Sign up':'สมัคร','Make your free account with your email.':'สร้างบัญชีฟรีด้วยอีเมลของคุณ','Fill in your CV':'ใส่ข้อมูล CV','Type on the page or paste your old CV.':'พิมพ์บนหน้า CV หรือวาง CV เก่า','Download':'ดาวน์โหลด','Pick a layout and download your PDF.':'เลือกแบบ แล้วดาวน์โหลดเป็น PDF','Simple pricing':'ราคาเข้าใจง่าย','Free day':'ฟรี 1 วัน','for 1 day':'สำหรับ 1 วัน','Everything unlocked, so you can see if CVBuilder is right for you.':'ใช้ได้ทุกอย่าง ลองดูก่อนว่า CVBuilder เหมาะกับคุณไหม','a week':'ต่อสัปดาห์','Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.':'จ่ายด้วยบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก หรือจ่ายพร้อมเพย์ได้ 7 วัน','Questions':'คำถามที่พบบ่อย','Is it free to try?':'ลองใช้ฟรีได้ไหม','Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.':'ได้ ใช้ฟรี 1 วันแบบครบทุกฟีเจอร์ หลังจากนั้น Pro ราคา 129 ฿ ต่อสัปดาห์','Do I need a card to start?':'ต้องใส่บัตรก่อนไหม','No. You only need an email and a password to sign up.':'ไม่ต้อง ใช้แค่อีเมลและรหัสผ่านในการสมัคร','How do I cancel?':'ยกเลิกอย่างไร','Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.':'เปิดหน้า Pro แล้วแตะยกเลิกการต่ออายุ Pro จะใช้ได้จนหมดสัปดาห์ที่จ่ายไว้','Can I pay with PromptPay?':'จ่ายด้วยพร้อมเพย์ได้ไหม','Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.':'ได้ จ่ายพร้อมเพย์ 1 ครั้งได้ Pro 7 วัน และไม่ต่ออายุเอง','Is my payment safe?':'จ่ายเงินปลอดภัยไหม','Payments go through Stripe. CVBuilder never sees your card number.':'การชำระเงินผ่าน Stripe โดย CVBuilder ไม่เห็นเลขบัตรของคุณ','Will my CV work on job portals?':'CV ใช้กับเว็บสมัครงานได้ไหม','Yes. The ATS-friendly PDF is a plain version made for job portals.':'ได้ PDF แบบ ATS เป็นแบบเรียบที่ทำมาเพื่อเว็บสมัครงานโดยเฉพาะ','Questions or problems? Email':'มีคำถามหรือปัญหา? อีเมลมาที่','Made in Thailand by an indie maker.':'ทำในประเทศไทยโดยนักพัฒนาอิสระ'});   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
  const W=$('#welcome'),out=()=>!AUTH.get(),er=t=>{$('#wErr').textContent=t?tr(t):''};
- let mode='signup',need=false,preview=false;
+ let mode='signup',need=false,preview=false,guest=false;
+ window.cvGuestBlock=()=>(need||preview)&&out();
  function setMode(m){mode=m;const up=m==='signup';$('#wN').hidden=!up;
   $('#wP').setAttribute('autocomplete',up?'new-password':'current-password');$('#wP').placeholder=up?'Password (8 or more characters)':'Password';
   $('#wGo').textContent=up?'Start my free day':'Sign in';$('#wSwap').textContent=up?'Already have an account? Sign in':'New here? Create an account';
   $('#wH').textContent=up?"Create your dream CV/Resume with CVBuilder 🤍":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
- function show(m){if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
+ function show(m){guest=false;if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
   const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
-  W.hidden=false;W.scrollTop=0;$('#wBack').hidden=true;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
+  W.hidden=false;W.scrollTop=0;$('#wBack').hidden=true;document.body.classList.add('wl');applyLang(W)}
  function hide(){W.hidden=true;document.body.classList.remove('wl');$('#wBack').hidden=!out()}
  $('#wSwap').onclick=()=>setMode(mode==='signup'?'login':'signup');
  $('#wTopIn').onclick=e=>{e.preventDefault();setMode('login');W.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#wE').focus(),250)};
- $('#wSkip').onclick=hide;
+ $('#wSkip').onclick=()=>{guest=true;hide();toast(LANG==='th'?'ลองดูได้เลย กด ‹ หน้าแรก เพื่อกลับไปสมัคร':'Have a look around. Tap ‹ Home to go back and sign up')};
  $('#wBack').onclick=()=>show(mode);
  const langT=()=>{$('#langT').textContent=LANG==='th'?'English':'ภาษาไทย'};langT();
  const wLang=()=>{$('#wLang').textContent=LANG==='th'?'English':'ภาษาไทย'};wLang();
@@ -2484,8 +2510,8 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  proApi('/config').then(c=>{need=!!c.accountsReady;
   if(need&&out()){_t0=Date.now();afterPro()}   /* nothing locks before sign-up; the real trial clock comes with the account */
   else if(!need)hide();                         /* the server isn't ready yet: don't block anyone */
- }).catch(()=>{preview=true;if(!W.hidden)$('#wSkip').hidden=false});
- setInterval(()=>{if(need&&out()&&W.hidden)show('login')},1000);   /* comes back after signing out */
+ }).catch(()=>{preview=true});
+ setInterval(()=>{if(need&&out()&&W.hidden&&!guest)show('login')},1000);   /* comes back after signing out */
 })();
 </script>
 </body></html>
