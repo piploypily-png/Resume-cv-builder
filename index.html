@@ -1080,8 +1080,6 @@ body.wl{overflow:hidden}
 html.uif body,html.uif #welcome,html.uif .sheet,html.uif .dock,html.uif #toast,html.uif #utoast,html.uif #wBack{font-family:var(--uif),'Noto Sans Thai',system-ui,sans-serif}
 html.uif .paper{font-family:var(--f)}
 html.uif :is(#welcome,.sheet,.dock) :is(button,input,select,textarea):not(.paper *){font-family:inherit}
-#fontPick{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e3e5ec;border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 4px 14px rgba(31,36,48,.1);font:13px/1.2 system-ui,sans-serif;color:#5b6275}
-#fontPick select{border:0;background:#f4f3ff;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;color:#1f2430}
 /* preview before a PDF downloads */
 .pvsheet{max-width:880px}
 .sheet>.pvbox{zoom:1}
@@ -1096,7 +1094,7 @@ html.uif :is(#welcome,.sheet,.dock) :is(button,input,select,textarea):not(.paper
 .imp b{display:block;font-size:15px}.imp small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
 .imp[disabled]{opacity:.6;cursor:progress}
 .impor{text-align:center;font-size:12.5px;color:#8a90a2;margin:10px 0 6px}
-</style></head><body class="edit">
+</style><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
@@ -1963,18 +1961,8 @@ async function exportExact(){
  const blob=new Blob([window._exactBytes],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn+'.pdf';document.body.appendChild(a);a.click();
  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();window._exactBytes=null},5000);toast('PDF saved')}
 
-/* ===== Site font. The CV keeps the font picked for it. In the preview a small picker lets you compare ===== */
-const UIF=[['Original',''],['IBM Plex Sans Thai',"'IBM Plex Sans Thai'",'IBM+Plex+Sans+Thai:wght@300;400;500;600;700'],['Anuphan',"'Anuphan'",'Anuphan:wght@300;400;500;600;700'],['Noto Sans Thai',"'Noto Sans Thai'",'Noto+Sans+Thai:wght@300;400;500;600;700']];
-const UIF_DEFAULT='IBM Plex Sans Thai';
-function setUIF(name){const f=UIF.find(x=>x[0]===name)||UIF[0],h=document.documentElement;
- if(!f[1]){h.classList.remove('uif');h.style.removeProperty('--uif');return}
- const id='uif-'+f[0].replace(/\W/g,'');if(!document.getElementById(id)){const l=document.createElement('link');l.rel='stylesheet';l.id=id;l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.appendChild(l)}
- h.style.setProperty('--uif',f[1]);h.classList.add('uif')}
-{let cur=UIF_DEFAULT;const inPreview=typeof claude!=='undefined';
- if(inPreview){try{cur=localStorage.getItem('cv-uifont')||UIF_DEFAULT}catch(e){}
-  const d=document.createElement('label');d.id='fontPick';d.innerHTML='<span>Font</span><select aria-label="Font">'+UIF.map(f=>'<option value="'+f[0]+'"'+(f[0]===cur?' selected':'')+'>'+f[0]+'</option>').join('')+'</select>';document.body.appendChild(d);
-  d.querySelector('select').onchange=e=>{setUIF(e.target.value);try{localStorage.setItem('cv-uifont',e.target.value)}catch(x){}}}
- setUIF(cur)}
+/* ===== Site font: Anuphan for the app and home page. The CV keeps the font picked for it ===== */
+document.documentElement.style.setProperty('--uif',"'Anuphan'");document.documentElement.classList.add('uif');
 
 /* ===== Preview before a PDF downloads: the same pages the PDF is made from, shown in a frame ===== */
 let pvKind='';
@@ -2463,7 +2451,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Type right on the page, pick from 13 layouts and download a clean PDF.':'พิมพ์บน CV ได้เลย เลือกได้ 13 แบบ แล้วดาวน์โหลดเป็น PDF สวยๆ',
   'Your name':'ชื่อของคุณ','Password (8 or more characters)':'รหัสผ่าน (อย่างน้อย 8 ตัว)','Start my free day':'เริ่มใช้ฟรี 1 วัน',
   'New here? Create an account':'ยังไม่มีบัญชี? สมัครเลย','1 day free, then 129 ฿ a week. Cancel anytime.':'ฟรี 1 วัน จากนั้น 129 ฿ ต่อสัปดาห์ ยกเลิกได้ทุกเมื่อ',
-  'Look inside first':'ลองดูข้างในก่อน','or':'หรือ','No account needed to try the editor. To download a PDF, keep your CV in your account or get Pro, you make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF เก็บ CV ไว้ในบัญชี หรือสมัคร Pro ต้องสร้างบัญชีฟรีก่อน','Font':'ฟอนต์','Original':'แบบเดิม','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
+  'Look inside first':'ลองดูข้างในก่อน','or':'หรือ','No account needed to try the editor. To download a PDF, keep your CV in your account or get Pro, you make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF เก็บ CV ไว้ในบัญชี หรือสมัคร Pro ต้องสร้างบัญชีฟรีก่อน','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
