@@ -1072,6 +1072,13 @@ body.wl{overflow:hidden}
 /* text a little smaller on the home page, sheets and toolbar (the CV itself keeps its own sizes); typing boxes stay 16px so phones don't zoom in */
 #welcome>*,.sheet>*,.deck>*{zoom:.92}
 :is(#welcome,.sheet) :is(input,select,textarea):not(.paper *){font-size:17.4px}
+/* preview before a PDF downloads */
+.pvsheet{max-width:880px}
+.sheet>.pvbox{zoom:1}
+.pvbox{margin-top:12px;height:min(62vh,760px);overflow:auto;background:#e9eaee;border-radius:16px;padding:10px;display:flex;justify-content:center;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.pvin{position:relative;flex:none;overflow:hidden}
+.pvin iframe{position:absolute;left:0;top:0;width:794px;border:0;transform-origin:0 0;background:#e9eaee;pointer-events:none}
+#pvAts *{pointer-events:none}
 /* import a CV file */
 .imp{display:flex;align-items:center;gap:12px;width:100%;border:1.5px dashed #e7a3bd;background:#fff6f9;border-radius:16px;padding:14px;margin:12px 0 4px;font:inherit;color:var(--ink,#1f2430);text-align:left;cursor:pointer}
 .imp.drag{background:#ffe3ed;border-color:#d6457a}
@@ -1160,6 +1167,7 @@ body.wl{overflow:hidden}
 <button class="btn g" data-close>Close</button></div></div>
 <div class="modal" id="mTh"><div class="sheet"><h3>Theme</h3><div class="tabs"><button data-tab="tCv" class="on">CV theme</button><button data-tab="tApp">App background</button></div><div id="tCv"><div class="tl">Accent color</div><div class="sw" id="sw"></div><div class="tl">Paper color · <span id="pcn"></span></div><div class="sw" id="pcs"></div><label class="cust">Custom color <input type="color" id="pcc" value="#ffffff"></label><div class="tl">CV font</div><div id="fl"></div></div><div id="tApp" hidden><div class="tl">Color · <span id="bgn"></span></div><div class="sw" id="bgs"></div><label class="cust">Custom color <input type="color" id="bgc" value="#cfc6b9"></label></div><button class="btn g" data-close>Close</button></div></div>
 <div class="modal" id="mEd"><div class="sheet edsheet"><div class="edh"><h3>Design</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="etabs" id="etabs"></div><div class="edb" id="edb"></div></div></div>
+<div class="modal" id="mPv"><div class="sheet pvsheet"><div class="edh"><h3>Preview</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="muted" id="pvSub" style="font-size:14px;line-height:1.5;margin-top:2px"></div><div class="pvbox" id="pvBox"></div><button class="btn" id="pvGo">Download PDF</button><button class="btn g" id="pvBack">Back to edit</button></div></div>
 <div class="modal" id="mEx"><div class="sheet"><h3>Export PDF</h3>
 <label class="fnl" for="exName">File name</label><div class="fnrow"><input id="exName" maxlength="80" autocomplete="off" spellcheck="false"><span>.pdf</span></div>
 <button class="btn" id="exD">Exact PDF<br><small style="font-weight:400;opacity:.85">A sharp copy of what you see in the editor. Text stays searchable and links stay clickable</small></button>
@@ -1945,9 +1953,49 @@ async function exportExact(){
  const blob=new Blob([window._exactBytes],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn+'.pdf';document.body.appendChild(a);a.click();
  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();window._exactBytes=null},5000);toast('PDF saved')}
 
-$('#exD').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportExact,130)};
-$('#exV').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportDesigned,130)};
-$('#exA').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(exportPDF,130)};
+/* ===== Preview before a PDF downloads: the same pages the PDF is made from, shown in a frame ===== */
+let pvKind='';
+function pvDoc(kind){
+ const L=LANG==='th';
+ const fonts=`<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">`;
+ if(kind==='ats'){
+  const css=ATS_CSS+'html,body{margin:0;background:#e9eaee;width:794px}#ats{display:block!important;background:#fff;width:794px;min-height:1122px;box-sizing:border-box;padding:53px;box-shadow:0 2px 10px #0002}';
+  return {doc:`<!doctype html><html><head><meta charset="utf-8">${fonts}<style>${css}</style></head><body><div id="ats">${atsHTML()}</div></body></html>`,pages:0}}
+ const wasEdit=edit;let html='',n=1;
+ try{edit=false;render();prepPrint();document.body.classList.add('pdf-measure');_pgm();const root=buildPdfPages();n=root.children.length;html=root.outerHTML}
+ finally{document.body.classList.remove('pdf-measure');edit=wasEdit;render();_pgm()}
+ const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n').replace(/@media\s+print/g,'@media all');
+ const bc=[...document.body.classList].filter(c=>!/^(edit|focus|wl|pdf-.*)$/.test(c)).join(' ');
+ return {doc:`<!doctype html><html style="${escA(document.documentElement.getAttribute('style')||'')}"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=${FONTS[fi][2]}&display=swap" rel="stylesheet">${fonts}<style>${css}html,body{margin:0!important;padding:0!important;background:#e9eaee!important;width:794px!important;min-width:794px!important;min-height:0!important}#pdfroot .pdfpage{margin:0 0 16px;box-shadow:0 2px 10px #0002}#pdfroot .pdfpage:last-child{margin:0}</style></head><body class="${escA(bc)} pdf-design pdf-measure">${html}</body></html>`,pages:n}}
+async function openPv(kind){
+ pvKind=kind;const L=LANG==='th',box=$('#pvBox'),sub=$('#pvSub');
+ box.innerHTML='';sub.textContent=L?'กำลังเตรียมตัวอย่าง…':'Getting the preview ready…';
+ $('#mPv').classList.add('show');applyLang($('#mPv'));
+ try{await document.fonts.ready}catch(e){}
+ await new Promise(r=>setTimeout(r,60));
+ const wrap=document.createElement('div');wrap.className='pvin';let inner,H=1122,pg=1;
+ try{
+  if(kind==='ats'){
+   if(!document.getElementById('pvAtsCss')){const st=document.createElement('style');st.id='pvAtsCss';st.textContent=ATS_CSS.replace(/#ats\b/g,'#pvAts')+'#pvAts{display:block;background:#fff;width:794px;min-height:1122px;box-sizing:border-box;padding:53px;position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 2px 10px #0002}';document.head.appendChild(st)}
+   inner=document.createElement('div');inner.id='pvAts';inner.innerHTML=atsHTML();wrap.appendChild(inner);box.appendChild(wrap);H=Math.max(1122,inner.offsetHeight);pg=Math.max(1,Math.ceil((H-2)/1122));
+  }else{
+   const d=pvDoc(kind);pg=d.pages;H=pg*1122+(pg-1)*16;
+   inner=document.createElement('iframe');inner.title=L?'ตัวอย่าง PDF':'PDF preview';inner.setAttribute('tabindex','-1');inner.style.height=H+'px';wrap.appendChild(inner);box.appendChild(wrap);
+   try{const w=inner.contentDocument;w.open();w.write(d.doc);w.close()}catch(e){inner.srcdoc=d.doc}
+  }
+ }catch(e){console.error(e);box.innerHTML='';sub.textContent=L?'แสดงตัวอย่างไม่ได้ แต่ยังดาวน์โหลดได้ตามปกติค่ะ':'The preview could not be shown, but you can still download.';return}
+ const fit=()=>{const s=Math.min(1,(box.clientWidth-20)/794);inner.style.transform='scale('+s+')';wrap.style.width=Math.round(794*s)+'px';wrap.style.height=Math.round(H*s)+'px'};
+ fit();setTimeout(fit,300);addEventListener('resize',fit);$('#mPv')._fit=fit;
+ const what=kind==='ats'?(L?'PDF แบบ ATS':'ATS-friendly PDF'):kind==='vector'?'Text PDF':'Exact PDF';
+ sub.textContent=L?'นี่คือหน้าตาของ '+what+(kind==='ats'?'':' ทั้งหมด '+pg+' หน้า')+' เช็กให้เรียบร้อยก่อนดาวน์โหลดนะคะ':'This is how your '+what+' will look'+(kind==='ats'?'':': '+pg+' page'+(pg>1?'s':''))+'. Check it before you download.'}
+const pvClose=()=>{const m=$('#mPv');if(m._fit){removeEventListener('resize',m._fit);m._fit=null}setTimeout(()=>{if(!m.classList.contains('show'))$('#pvBox').innerHTML=''},300)};
+$('#exD').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(()=>openPv('exact'),130)};
+$('#exV').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(()=>openPv('vector'),130)};
+$('#exA').onclick=()=>{$('#mEx').classList.remove('show');setTimeout(()=>openPv('ats'),130)};
+$('#pvGo').onclick=()=>{const k=pvKind;$('#mPv').classList.remove('show');pvClose();setTimeout(()=>(k==='ats'?exportPDF:k==='vector'?exportDesigned:exportExact)(),180)};
+$('#pvBack').onclick=()=>{$('#mPv').classList.remove('show');pvClose()};
+$('#mPv').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===e.currentTarget)pvClose()});
+
 const ini=()=>(S.name||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'CV';
 const X10=()=>{const P={r:'e.g. Senior Designer',c:'Company',b:'Led a redesign; cite the result',d:'e.g. B.A. Design',s:'e.g. Research',pn:'Project name',pd:'Role and outcome'};
  return `<div class="lx n1"><div class="band"><div>${nm()}${tl()}<div class="ct" style="margin-top:8px">${ct(' · ')}</div></div>${pf('lg2')}</div><div class="cols2"><div>${su('A short summary of what you do and for whom')}${secs(['exp','projects'],P)}</div><div>${secs(['skills','langs','edu','links','refs'],P)}</div></div></div>`};
@@ -2394,7 +2442,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
- Object.assign(TH,{'Import your CV':'นำเข้า CV เก่า','Upload your old CV and CVBuilder fills in your details for you.':'อัปโหลด CV เก่า แล้ว CVBuilder จะใส่ข้อมูลให้คุณเอง','Upload a file':'อัปโหลดไฟล์','PDF, Word (.docx), text or a photo of your CV':'PDF, Word (.docx), ไฟล์ข้อความ หรือรูปถ่าย CV','or paste your old CV or notes below':'หรือวางข้อความจาก CV เก่าหรือโน้ตด้านล่าง','Paste your details here...':'วางข้อมูลของคุณตรงนี้...','Fill my CV':'ใส่ข้อมูลลง CV'});
+ Object.assign(TH,{'Preview':'ตัวอย่างก่อนดาวน์โหลด','Download PDF':'ดาวน์โหลด PDF','Back to edit':'กลับไปแก้ไข','Import your CV':'นำเข้า CV เก่า','Upload your old CV and CVBuilder fills in your details for you.':'อัปโหลด CV เก่า แล้ว CVBuilder จะใส่ข้อมูลให้คุณเอง','Upload a file':'อัปโหลดไฟล์','PDF, Word (.docx), text or a photo of your CV':'PDF, Word (.docx), ไฟล์ข้อความ หรือรูปถ่าย CV','or paste your old CV or notes below':'หรือวางข้อความจาก CV เก่าหรือโน้ตด้านล่าง','Paste your details here...':'วางข้อมูลของคุณตรงนี้...','Fill my CV':'ใส่ข้อมูลลง CV'});
  Object.assign(TH,{'1 day free, everything unlocked':'ฟรี 1 วัน ใช้ได้ทุกอย่าง','No card needed to start':'เริ่มใช้ได้โดยไม่ต้องใส่บัตร','Thai and English':'ภาษาไทยและอังกฤษ','Built by indie maker Piploy':'พัฒนาโดย Indie Maker, Piploy','Home':'หน้าแรก','Everything you need for a good CV':'ครบทุกอย่างสำหรับ CV ที่ดี','Type right on your CV':'พิมพ์บน CV ได้เลย','Tap any line and type. What you see is exactly what you download.':'แตะบรรทัดไหนก็พิมพ์ได้ เห็นแบบไหนก็ได้ไฟล์แบบนั้น','Paste your old CV':'วาง CV เก่าของคุณ','Paste text from an old CV or notes, and CVBuilder fills in the sections for you.':'วางข้อความจาก CV เก่าหรือโน้ต แล้ว CVBuilder จะใส่ลงแต่ละหัวข้อให้','13 layouts':'13 แบบ','From minimal to bold. Switch layouts any time and your content stays.':'มีทั้งแบบเรียบและแบบเด่น เปลี่ยนแบบได้ตลอด เนื้อหาไม่หาย','Colours, fonts and photo':'สี ฟอนต์ และรูป','Pick a theme, a font and a paper colour, and add a photo you can crop.':'เลือกธีม ฟอนต์ และสีกระดาษ ใส่รูปและครอปได้','3 kinds of PDF':'PDF 3 แบบ','An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.':'แบบเหมือนดีไซน์ แบบข้อความ และแบบ ATS สำหรับเว็บสมัครงาน','A CV for every job':'CV สำหรับทุกงาน','Save different versions in your Library and keep them in folders.':'เก็บหลายเวอร์ชันไว้ในคลัง และจัดเป็นโฟลเดอร์ได้','Use CVBuilder in Thai or English with one tap.':'ใช้ CVBuilder เป็นภาษาไทยหรืออังกฤษได้ในแตะเดียว','Saved in your account':'เก็บไว้ในบัญชีของคุณ','Your CVs are kept in your account, so you can open them on any device.':'CV ของคุณเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง','How it works':'ใช้งานอย่างไร','Sign up':'สมัคร','Make your free account with your email.':'สร้างบัญชีฟรีด้วยอีเมลของคุณ','Fill in your CV':'ใส่ข้อมูล CV','Type on the page or paste your old CV.':'พิมพ์บนหน้า CV หรือวาง CV เก่า','Download':'ดาวน์โหลด','Pick a layout and download your PDF.':'เลือกแบบ แล้วดาวน์โหลดเป็น PDF','Simple pricing':'ราคาเข้าใจง่าย','Free day':'ฟรี 1 วัน','for 1 day':'สำหรับ 1 วัน','Everything unlocked, so you can see if CVBuilder is right for you.':'ใช้ได้ทุกอย่าง ลองดูก่อนว่า CVBuilder เหมาะกับคุณไหม','a week':'ต่อสัปดาห์','Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.':'จ่ายด้วยบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก หรือจ่ายพร้อมเพย์ได้ 7 วัน','Questions':'คำถามที่พบบ่อย','Is it free to try?':'ลองใช้ฟรีได้ไหม','Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.':'ได้ ใช้ฟรี 1 วันแบบครบทุกฟีเจอร์ หลังจากนั้น Pro ราคา 129 ฿ ต่อสัปดาห์','Do I need a card to start?':'ต้องใส่บัตรก่อนไหม','No. You only need an email and a password to sign up.':'ไม่ต้อง ใช้แค่อีเมลและรหัสผ่านในการสมัคร','How do I cancel?':'ยกเลิกอย่างไร','Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.':'เปิดหน้า Pro แล้วแตะยกเลิกการต่ออายุ Pro จะใช้ได้จนหมดสัปดาห์ที่จ่ายไว้','Can I pay with PromptPay?':'จ่ายด้วยพร้อมเพย์ได้ไหม','Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.':'ได้ จ่ายพร้อมเพย์ 1 ครั้งได้ Pro 7 วัน และไม่ต่ออายุเอง','Is my payment safe?':'จ่ายเงินปลอดภัยไหม','Payments go through Stripe. CVBuilder never sees your card number.':'การชำระเงินผ่าน Stripe โดย CVBuilder ไม่เห็นเลขบัตรของคุณ','Will my CV work on job portals?':'CV ใช้กับเว็บสมัครงานได้ไหม','Yes. The ATS-friendly PDF is a plain version made for job portals.':'ได้ PDF แบบ ATS เป็นแบบเรียบที่ทำมาเพื่อเว็บสมัครงานโดยเฉพาะ','Questions or problems? Email':'มีคำถามหรือปัญหา? อีเมลมาที่','Made in Thailand by an indie maker.':'ทำในประเทศไทยโดยนักพัฒนาอิสระ'});   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
  const W=$('#welcome'),out=()=>!AUTH.get(),er=t=>{$('#wErr').textContent=t?tr(t):''};
  let mode='signup',need=false,preview=false;
