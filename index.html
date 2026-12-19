@@ -1072,6 +1072,13 @@ body.wl{overflow:hidden}
 /* text a little smaller on the home page, sheets and toolbar (the CV itself keeps its own sizes); typing boxes stay 16px so phones don't zoom in */
 #welcome>*,.sheet>*,.deck>*{zoom:.92}
 :is(#welcome,.sheet) :is(input,select,textarea):not(.paper *){font-size:17.4px}
+/* import a CV file */
+.imp{display:flex;align-items:center;gap:12px;width:100%;border:1.5px dashed #e7a3bd;background:#fff6f9;border-radius:16px;padding:14px;margin:12px 0 4px;font:inherit;color:var(--ink,#1f2430);text-align:left;cursor:pointer}
+.imp.drag{background:#ffe3ed;border-color:#d6457a}
+.imp .ii{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#ffe3ed;color:#d6457a}
+.imp b{display:block;font-size:15px}.imp small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
+.imp[disabled]{opacity:.6;cursor:progress}
+.impor{text-align:center;font-size:12.5px;color:#8a90a2;margin:10px 0 6px}
 </style></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
@@ -1084,6 +1091,7 @@ body.wl{overflow:hidden}
 <button class="mrow" id="mProOpen"><i>★</i>CVBuilder Pro<small id="proLbl"></small></button>
 <button class="mrow" id="mEdOpen" hidden><i>☰</i>Sections, order &amp; photo<small>›</small></button>
 <button class="mrow" id="mBackOpen" hidden><i>↺</i>Bring back<small id="backN"></small></button>
+<button class="mrow" id="mImpOpen"><i>⇪</i>Import your CV<small>›</small></button>
 <button class="mrow" id="mLibOpen"><i>▤</i>Library<small>›</small></button>
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
 <button class="mrow" id="bZ"><i>⌕</i>Zoom<small id="zl">100%</small></button>
@@ -1142,8 +1150,11 @@ body.wl{overflow:hidden}
 </div>
 <div class="modal" id="mLay"><div class="sheet"><h3>Templates</h3><div class="lgrid" id="lgrid"></div><button class="btn g" data-close>Close</button></div></div>
 
-<div class="modal" id="mAi"><div class="sheet"><h3>Fill from text</h3>
-<div class="muted sm">Paste your old CV or notes. Use headings like Experience, Education and Skills for the best result.</div>
+<div class="modal" id="mAi"><div class="sheet"><h3>Import your CV</h3>
+<div class="muted sm">Upload your old CV and CVBuilder fills in your details for you.</div>
+<button type="button" class="imp" id="impB"><span class="ii"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 18v-6m-3 3l3-3 3 3"/></svg></span><span><b>Upload a file</b><small>PDF, Word (.docx), text or a photo of your CV</small></span></button>
+<input type="file" id="impF" accept=".pdf,.docx,.txt,.md,.rtf,.doc,.pages,image/*" hidden>
+<div class="impor">or paste your old CV or notes below</div>
 <textarea id="raw" placeholder="Paste your details here..."></textarea>
 <button class="btn" id="go">Fill my CV</button><div class="st" id="st"></div>
 <button class="btn g" data-close>Close</button></div></div>
@@ -1511,6 +1522,77 @@ $('#go').onclick=()=>{
  const bits=[];if(r.exp.length)bits.push(r.exp.length+' job'+(r.exp.length>1?'s':''));if(r.edu.length)bits.push(r.edu.length+' education');if(r.skills.length)bits.push(r.skills.length+' skills');if(r.langs&&r.langs.length)bits.push(r.langs.length+' languages');if(r.projects.length)bits.push(r.projects.length+' projects');if(r.links.length)bits.push(r.links.length+' links');save();render();st.textContent='Filled: '+(bits.join(', ')||'basic details')+'. Review it in Edit mode.';
  setTimeout(()=>$('#mAi').classList.remove('show'),2200);
 };
+
+/* ===== Import a CV file: PDF, Word (.docx), text or a photo. Read in the browser, then filled by parseCV ===== */
+const IMPL={pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',docx:'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',ocr:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'};
+const impLib=(()=>{const c={};return u=>c[u]||(c[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete c[u];s.remove();no(new Error('load'))};document.head.appendChild(s)}))})();
+const iT=(en,th)=>LANG==='th'?th:en;
+/* PDF text pieces -> lines, in the order the PDF stores them (keeps two-column CVs in reading order) */
+function pdfLinesOf(items){
+ const out=[];let line='',py=null,pe=null,ph=10;
+ const push=()=>{if(line.trim())out.push(line.replace(/\s+/g,' ').trim());line=''};
+ for(const it of items){
+  if(!it||typeof it.str!=='string')continue;
+  const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||it.height||ph,w=it.width||0;
+  if(!it.str.trim()){if(it.hasEOL){push();py=null}continue}
+  if(py===null){if(out.length&&pe!==null&&ph&&Math.abs(y-pe)>ph*1.9&&out[out.length-1]!=='')out.push('');line=it.str}
+  else{const dy=Math.abs(y-py);
+   if(dy>Math.max(h,ph)*0.55||x<px-2){push();if(dy>Math.max(h,ph)*1.9&&out[out.length-1]!=='')out.push('');line=it.str}
+   else line+=(x-pxe>Math.max(h,ph)*0.18&&!/\s$/.test(line)?' ':'')+it.str}
+  py=y;pe=y;ph=h;var px=x,pxe=x+w;
+  if(it.hasEOL){push();py=null}
+ }
+ push();while(out.length&&out[out.length-1]==='')out.pop();return out}
+/* Word HTML (from mammoth) -> lines */
+function docLinesOf(html){
+ const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html'),out=[];
+ const txt=n=>n.textContent.replace(/\s+/g,' ').trim();
+ const walk=el=>{for(const n of el.children){const t=n.tagName;
+  if(/^H[1-6]$/.test(t)){if(out.length&&out[out.length-1]!=='')out.push('');out.push(txt(n))}
+  else if(t==='UL'||t==='OL'){for(const li of n.children)if(li.tagName==='LI'){const s=[...li.childNodes].filter(c=>!(c.tagName==='UL'||c.tagName==='OL')).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(s)out.push('• '+s);li.querySelectorAll(':scope>ul>li,:scope>ol>li').forEach(x=>{const y=txt(x);if(y)out.push('• '+y)})}}
+  else if(t==='TABLE'){n.querySelectorAll('td,th').forEach(c=>{if(c.querySelector('p,ul,ol,h1,h2,h3,h4'))walk(c);else{const s=txt(c);if(s)out.push(s)}})}
+  else if(t==='P'){const s=txt(n);if(s)out.push(s)}
+  else walk(n)}};
+ walk(d.body.firstChild);while(out.length&&out[out.length-1]==='')out.pop();return out}
+async function impOCR(srcs,st){
+ await impLib(IMPL.ocr);
+ const w=await Tesseract.createWorker(['eng','tha'],1,{logger:m=>{if(m.status==='recognizing text')st.textContent=iT('Reading the photo… ','กำลังอ่านรูป… ')+Math.round((m.progress||0)*100)+'%'}});
+ try{let t='';for(const s of srcs)t+=(await w.recognize(s)).data.text+'\n\n';return t.replace(/[ \t]+\n/g,'\n')}finally{w.terminate()}}
+async function impRead(f,st){
+ const n=(f.name||'').toLowerCase(),ty=f.type||'';
+ if(/\.(doc|pages|odt)$/.test(n))throw new Error(iT('I can\'t read old Word (.doc) or Pages files. Open it and save it as .docx or PDF, then try again.','ยังอ่านไฟล์ Word แบบเก่า (.doc) หรือไฟล์ Pages ไม่ได้ ลองเปิดไฟล์แล้วบันทึกเป็น .docx หรือ PDF แล้วลองใหม่นะคะ'));
+ if(/\.(txt|md|rtf)$/.test(n)||ty.startsWith('text/')){let t=await f.text();if(/\.rtf$/.test(n))t=t.replace(/\\par[d]?/g,'\n').replace(/\{\\[^{}]*\}|\\[a-z]+-?\d* ?|[{}]/g,'');return t}
+ if(/\.docx$/.test(n)||ty.includes('wordprocessingml')){
+  st.textContent=iT('Reading your Word file…','กำลังอ่านไฟล์ Word…');await impLib(IMPL.docx);
+  const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});return docLinesOf(r.value).join('\n')}
+ if(/\.pdf$/.test(n)||ty==='application/pdf'){
+  st.textContent=iT('Reading your PDF…','กำลังอ่าน PDF…');await impLib(IMPL.pdf);
+  pdfjsLib.GlobalWorkerOptions.workerSrc=IMPL.pdfw;
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+  const pages=Math.min(pdf.numPages,6);let lines=[];
+  for(let i=1;i<=pages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();const L=pdfLinesOf(tc.items);if(lines.length&&L.length)lines.push('');lines=lines.concat(L)}
+  const t=lines.join('\n');
+  if(t.replace(/\s/g,'').length>=40)return t;
+  /* no text inside: it's a scan, so read the pages like a photo */
+  const imgs=[];for(let i=1;i<=Math.min(pdf.numPages,3);i++){const pg=await pdf.getPage(i);const v=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;imgs.push(c)}
+  return impOCR(imgs,st)}
+ if(ty.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|heic)$/.test(n)){
+  if(/heic/.test(ty)||/\.heic$/.test(n))throw new Error(iT('I can\'t read HEIC photos. Send it as a JPG or PNG, or take a screenshot of it.','ยังอ่านรูปแบบ HEIC ไม่ได้ ลองส่งเป็น JPG หรือ PNG หรือแคปหน้าจอรูปนั้นแทนนะคะ'));
+  st.textContent=iT('Getting ready to read the photo…','กำลังเตรียมอ่านรูป…');return impOCR([f],st)}
+ throw new Error(iT('I can read PDF, Word (.docx), text files and photos. Try one of those.','อ่านได้เฉพาะ PDF, Word (.docx), ไฟล์ข้อความ และรูปถ่าย ลองใช้ไฟล์แบบนี้นะคะ'))}
+async function impFile(f){
+ const st=$('#st'),b=$('#impB');if(!f)return;
+ if(f.size>15*1024*1024){st.textContent=iT('That file is too big. Try one under 15 MB.','ไฟล์ใหญ่เกินไป ลองไฟล์ที่เล็กกว่า 15 MB นะคะ');return}
+ b.disabled=true;
+ try{const t=String(await impRead(f,st)||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  if(t.replace(/\s/g,'').length<10){st.textContent=iT('I couldn\'t find any text in that file. Try another file, or paste the text below.','ไม่เจอข้อความในไฟล์นี้ ลองไฟล์อื่น หรือวางข้อความด้านล่างแทนนะคะ');return}
+  $('#raw').value=t;$('#go').click();
+ }catch(e){st.textContent=e&&e.message&&e.message!=='load'&&!/^[A-Z][a-zA-Z]+Error\b|worker|fetch|network/i.test(e.message)&&e.message.length>30?e.message:iT('I couldn\'t read that file. Check your internet and try again, or paste the text below.','อ่านไฟล์นี้ไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วลองใหม่ หรือวางข้อความด้านล่างแทนนะคะ')}
+ finally{b.disabled=false;$('#impF').value=''}}
+$('#impB').onclick=()=>$('#impF').click();
+$('#impF').onchange=e=>impFile(e.target.files[0]);
+{const z=$('#impB');['dragenter','dragover'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.add('drag')}));['dragleave','drop'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.remove('drag')}));z.addEventListener('drop',e=>impFile(e.dataTransfer.files[0]))}
+$('#mImpOpen').onclick=()=>{$('#mMore').classList.remove('show');$('#st').textContent='';setTimeout(()=>{$('#mAi').classList.add('show');applyLang($('#mAi'))},200)};
 
 const ATS_CSS=`#ats{font-family:Arial,Helvetica,'Noto Sans Thai',sans-serif;color:#000;font-size:11pt;line-height:1.4}#ats h1{font-size:20pt;margin:0 0 2px;line-height:1.25}#ats h2{font-size:11pt;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid #000;margin:14px 0 6px;padding-bottom:2px}#ats p{margin:2px 0}#ats ul{margin:3px 0 0;padding-left:18px;font-size:11pt;color:#000}#ats li{margin:1px 0}#ats .r{margin-top:8px}#ats .ph{float:right;width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 0 6px 14px}#ats .pj{display:block;max-width:150px;max-height:96px;object-fit:cover;border-radius:4px;margin-top:4px}`;
 {const st=document.createElement('style');st.media='print';st.textContent=ATS_CSS+'body.pdf-ats #ats{display:block!important}body.pdf-ats>*:not(#ats){display:none!important}body.pdf-ats{background:#fff!important;padding:0!important}body.pdf-ats:before{display:none!important}@page{size:A4;margin:14mm}';document.head.appendChild(st)}
@@ -2235,6 +2317,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
+ Object.assign(TH,{'Import your CV':'นำเข้า CV เก่า','Upload your old CV and CVBuilder fills in your details for you.':'อัปโหลด CV เก่า แล้ว CVBuilder จะใส่ข้อมูลให้คุณเอง','Upload a file':'อัปโหลดไฟล์','PDF, Word (.docx), text or a photo of your CV':'PDF, Word (.docx), ไฟล์ข้อความ หรือรูปถ่าย CV','or paste your old CV or notes below':'หรือวางข้อความจาก CV เก่าหรือโน้ตด้านล่าง','Paste your details here...':'วางข้อมูลของคุณตรงนี้...','Fill my CV':'ใส่ข้อมูลลง CV'});
  Object.assign(TH,{'1 day free, everything unlocked':'ฟรี 1 วัน ใช้ได้ทุกอย่าง','No card needed to start':'เริ่มใช้ได้โดยไม่ต้องใส่บัตร','Thai and English':'ภาษาไทยและอังกฤษ','Built by indie maker Piploy':'พัฒนาโดย Indie Maker, Piploy','Home':'หน้าแรก','Everything you need for a good CV':'ครบทุกอย่างสำหรับ CV ที่ดี','Type right on your CV':'พิมพ์บน CV ได้เลย','Tap any line and type. What you see is exactly what you download.':'แตะบรรทัดไหนก็พิมพ์ได้ เห็นแบบไหนก็ได้ไฟล์แบบนั้น','Paste your old CV':'วาง CV เก่าของคุณ','Paste text from an old CV or notes, and CVBuilder fills in the sections for you.':'วางข้อความจาก CV เก่าหรือโน้ต แล้ว CVBuilder จะใส่ลงแต่ละหัวข้อให้','13 layouts':'13 แบบ','From minimal to bold. Switch layouts any time and your content stays.':'มีทั้งแบบเรียบและแบบเด่น เปลี่ยนแบบได้ตลอด เนื้อหาไม่หาย','Colours, fonts and photo':'สี ฟอนต์ และรูป','Pick a theme, a font and a paper colour, and add a photo you can crop.':'เลือกธีม ฟอนต์ และสีกระดาษ ใส่รูปและครอปได้','3 kinds of PDF':'PDF 3 แบบ','An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.':'แบบเหมือนดีไซน์ แบบข้อความ และแบบ ATS สำหรับเว็บสมัครงาน','A CV for every job':'CV สำหรับทุกงาน','Save different versions in your Library and keep them in folders.':'เก็บหลายเวอร์ชันไว้ในคลัง และจัดเป็นโฟลเดอร์ได้','Use CVBuilder in Thai or English with one tap.':'ใช้ CVBuilder เป็นภาษาไทยหรืออังกฤษได้ในแตะเดียว','Saved in your account':'เก็บไว้ในบัญชีของคุณ','Your CVs are kept in your account, so you can open them on any device.':'CV ของคุณเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง','How it works':'ใช้งานอย่างไร','Sign up':'สมัคร','Make your free account with your email.':'สร้างบัญชีฟรีด้วยอีเมลของคุณ','Fill in your CV':'ใส่ข้อมูล CV','Type on the page or paste your old CV.':'พิมพ์บนหน้า CV หรือวาง CV เก่า','Download':'ดาวน์โหลด','Pick a layout and download your PDF.':'เลือกแบบ แล้วดาวน์โหลดเป็น PDF','Simple pricing':'ราคาเข้าใจง่าย','Free day':'ฟรี 1 วัน','for 1 day':'สำหรับ 1 วัน','Everything unlocked, so you can see if CVBuilder is right for you.':'ใช้ได้ทุกอย่าง ลองดูก่อนว่า CVBuilder เหมาะกับคุณไหม','a week':'ต่อสัปดาห์','Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.':'จ่ายด้วยบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก หรือจ่ายพร้อมเพย์ได้ 7 วัน','Questions':'คำถามที่พบบ่อย','Is it free to try?':'ลองใช้ฟรีได้ไหม','Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.':'ได้ ใช้ฟรี 1 วันแบบครบทุกฟีเจอร์ หลังจากนั้น Pro ราคา 129 ฿ ต่อสัปดาห์','Do I need a card to start?':'ต้องใส่บัตรก่อนไหม','No. You only need an email and a password to sign up.':'ไม่ต้อง ใช้แค่อีเมลและรหัสผ่านในการสมัคร','How do I cancel?':'ยกเลิกอย่างไร','Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.':'เปิดหน้า Pro แล้วแตะยกเลิกการต่ออายุ Pro จะใช้ได้จนหมดสัปดาห์ที่จ่ายไว้','Can I pay with PromptPay?':'จ่ายด้วยพร้อมเพย์ได้ไหม','Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.':'ได้ จ่ายพร้อมเพย์ 1 ครั้งได้ Pro 7 วัน และไม่ต่ออายุเอง','Is my payment safe?':'จ่ายเงินปลอดภัยไหม','Payments go through Stripe. CVBuilder never sees your card number.':'การชำระเงินผ่าน Stripe โดย CVBuilder ไม่เห็นเลขบัตรของคุณ','Will my CV work on job portals?':'CV ใช้กับเว็บสมัครงานได้ไหม','Yes. The ATS-friendly PDF is a plain version made for job portals.':'ได้ PDF แบบ ATS เป็นแบบเรียบที่ทำมาเพื่อเว็บสมัครงานโดยเฉพาะ','Questions or problems? Email':'มีคำถามหรือปัญหา? อีเมลมาที่','Made in Thailand by an indie maker.':'ทำในประเทศไทยโดยนักพัฒนาอิสระ'});   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
  const W=$('#welcome'),out=()=>!AUTH.get(),er=t=>{$('#wErr').textContent=t?tr(t):''};
  let mode='signup',need=false,preview=false;
