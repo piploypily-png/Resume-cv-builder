@@ -11,7 +11,8 @@ const ownerStatus = u => ({ key: null, email: u.email, method: 'owner', pro: tru
 const h = v => createHash('sha256').update(String(v)).digest();
 // Accounts whose email is listed here get Pro free forever (set OWNER_EMAILS in Vercel, comma-separated).
 const ownerEmails = () => (process.env.OWNER_EMAILS || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
-const isOwner = u => !!u.owner || ownerEmails().includes(String(u.email || '').toLowerCase());
+// only an email that Google has proven counts, so nobody can claim it by typing it in
+const isOwner = u => !!u.owner || (!!u.verified && ownerEmails().includes(String(u.email || '').toLowerCase()));
 const adminOk = v => { const k = process.env.ADMIN_KEY || ''; return k.length >= 8 && typeof v === 'string' && timingSafeEqual(h(v), h(k)); };
 
 async function pro(u) { if (isOwner(u)) return ownerStatus(u); if (!u.proKey) return null; const s = await getSub(u.proKey); return s ? publicStatus(s) : null; }

@@ -30,6 +30,8 @@ Developers → Webhooks → Add endpoint
 - `ADMIN_KEY` = รหัสลับยาว ๆ ที่ตั้งเอง (ไว้อ่านข้อความจากปุ่ม Support)
 - Redis: Storage → Marketplace → **Upstash Redis** แล้วผูกกับโปรเจกต์ (ตัวแปรตั้งให้อัตโนมัติ)
 - ลบ `OMISE_SECRET_KEY` เดิมออกได้เลย
+- `GOOGLE_CLIENT_ID` = รหัสจาก Google (ดูข้อ 6) เพื่อให้ปุ่ม Continue with Google ใช้ได้
+- `OWNER_EMAILS` = อีเมล Google ของคุณเอง ใช้ Pro ฟรีตลอด (ใส่หลายอีเมลได้ คั่นด้วยจุลภาค)
 แล้ว **Redeploy** ให้ตัวแปรมีผล
 
 ## 4. ทดสอบ (โหมด Test)
@@ -43,3 +45,14 @@ Developers → Webhooks → Add endpoint
 - ยกเลิกต่ออายุ: ลูกค้ากด Cancel auto-renew ในแอป → Pro อยู่ถึงสิ้นสัปดาห์ที่จ่ายแล้ว
 - ทดลองฟรี 1 วัน
 - โฟลเดอร์ต้องชื่อ `api` (ตัวเล็ก) — ถ้าเป็น `API` Vercel จะหาไม่เจอ และแอปจะขึ้นว่า "This works on the live website only"
+
+## 6. ปุ่มเข้าสู่ระบบด้วย Google (ทุกคนต้องเข้าสู่ระบบก่อนใช้แอป)
+ทำครั้งเดียว ฟรี
+1. เปิด https://console.cloud.google.com แล้วสร้างโปรเจกต์ใหม่ เช่น CVBuilder
+2. ไปที่ **APIs & Services → OAuth consent screen** เลือก External ใส่ชื่อแอป CVBuilder และอีเมลของคุณ แล้วกดเผยแพร่ (Publish app)
+3. ไปที่ **APIs & Services → Credentials → Create credentials → OAuth client ID**
+   - Application type: **Web application**
+   - Authorized JavaScript origins: ใส่ที่อยู่เว็บ เช่น `https://cv-builder-vercel-ashen.vercel.app` (ถ้าจะลองบนลิงก์พรีวิว ให้เพิ่มลิงก์พรีวิวด้วย)
+4. คัดลอก **Client ID** (ลงท้ายด้วย `.apps.googleusercontent.com`) ไปใส่ใน Vercel ชื่อ `GOOGLE_CLIENT_ID` แล้ว Redeploy
+
+Client ID ไม่ใช่ความลับ ไม่ต้องมี Client secret

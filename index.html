@@ -735,6 +735,7 @@ body.focus .appbar,body.pdf-design .appbar{display:none!important}
 .authf input:focus{outline:2px solid var(--t);border-color:var(--a)}
 .authn{font-size:11.5px;color:#8a90a2;text-align:center;margin:8px 0 0;line-height:1.5}
 .aerr{color:#d6336c;font-size:12.5px;min-height:16px;margin:0}
+#gBtn{display:flex;justify-content:center;min-height:44px;margin:16px 0 8px}#gErr{text-align:center}#auNote[data-off],#auTabs[hidden]{display:none!important}
 /* tap-to-type hint */
 .taphint{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:5;background:#1f2430;color:#fff;border-radius:18px;padding:8px 8px 8px 14px;font-size:13px;line-height:1.35;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;max-width:calc(100vw - 130px);box-shadow:0 8px 24px rgba(31,36,48,.18)}
 .taphint.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -1078,10 +1079,11 @@ html body.focus .dock{transform:none}
 <div id="libList"></div></div></div>
 <div class="modal" id="mAuth"><div class="sheet authsheet"><div class="edh"><h3 id="authT">Sign in</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <p class="authsub" id="authSub">Keep your CVs in your account and open them on any device.</p>
-<div class="authtabs" id="auTabs"><button type="button" data-m="login" class="on">Sign in</button><button type="button" data-m="signup">Create account</button></div>
-<form class="authf" id="auForm" onsubmit="return false"><input id="auN" placeholder="Full name" autocomplete="name" maxlength="50" hidden><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="auP" type="password" placeholder="Password" autocomplete="current-password" maxlength="200"><p class="aerr" id="auErr"></p>
+<div id="gBox"><div id="gBtn"></div><p class="aerr" id="gErr"></p><p class="authn">We only use your Google account to sign you in and to know which CVs are yours.</p></div>
+<div class="authtabs" id="auTabs" hidden><button type="button" data-m="login" class="on">Sign in</button><button type="button" data-m="signup">Create account</button></div>
+<form class="authf" id="auForm" onsubmit="return false" hidden><input id="auN" placeholder="Full name" autocomplete="name" maxlength="50" hidden><input id="auE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="auP" type="password" placeholder="Password" autocomplete="current-password" maxlength="200"><p class="aerr" id="auErr"></p>
 <button class="btn" id="auGo" style="width:100%">Sign in</button></form>
-<p class="authn" id="auNote">Forgot your password? Tap Request (♡) in the toolbar and tell us your email. We will help you get back in.</p></div></div>
+<p class="authn" id="auNote" hidden data-off="1">Forgot your password? Tap Request (♡) in the toolbar and tell us your email. We will help you get back in.</p></div></div>
 <div class="modal" id="mAcct"><div class="sheet"><div class="edh"><h3>Your account</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <div class="mrow" style="margin-top:4px;cursor:default"><i id="acAv">?</i><span><b id="acN"></b><br><small id="acE" style="margin:0"></small></span></div>
 <p class="acsync" id="acSync"></p>
@@ -1844,7 +1846,7 @@ function cloudApply(d){S=d.cur.S;lay=VIS.includes(d.cur.lay)?d.cur.lay:VIS[0];th
 function cloudShow(){if(typeof applyPc==='function')applyPc();applyBg();applyFont();render();libHead();libRender()}
 async function cloudPull(merge){const dirty=!!LS.get('cv-dirty');let d;try{d=await proApi('/me')}catch(e){if(e.status===401)cloudSignedOut();return}
  const u=AUTH.get();if(!u)return;if(d.user&&d.user.name&&d.user.name!==u.name){u.name=d.user.name;AUTH.set(u);authUI()}
- if(d.user&&d.user.trialStart&&d.user.trialStart<_t0){_t0=d.user.trialStart;LS.set(PRO.tk,String(_t0))}
+ if(d.user&&d.user.trialStart&&d.user.trialStart!==_t0){_t0=d.user.trialStart;LS.set(PRO.tk,String(_t0));afterPro()}
  const loc=proGet();
  if(d.pro)proSet({...(loc||{}),...d.pro,checked:Date.now()});
  else if(loc&&loc.key){try{const c=await proApi('/me',{action:'claim',key:loc.key});if(c.pro)proSet({...loc,...c.pro,checked:Date.now()})}catch(e){}}
@@ -2143,4 +2145,43 @@ Object.assign(TH,{'Bring back':'นำกลับมา','Sections you removed 
 
 $('#bEdit').onclick=()=>openEd();
 Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit content':'แก้ไขเนื้อหา'});applyLang($('.dock'));
+</script><script>
+/* ===== Sign in with Google: every user, free or Pro, signs in before using CVBuilder ===== */
+(()=>{
+ Object.assign(TH,{'Welcome to CVBuilder':'ยินดีต้อนรับสู่ CVBuilder',
+  'Sign in with Google to start your 1-day free trial. Your CVs are saved in your account, so you can open them on any device.':'เข้าสู่ระบบด้วย Google เพื่อเริ่มทดลองใช้ฟรี 1 วัน CV ของคุณจะเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง',
+  'We only use your Google account to sign you in and to know which CVs are yours.':'เราใช้บัญชี Google เพื่อให้คุณเข้าสู่ระบบและรู้ว่า CV ไหนเป็นของคุณเท่านั้น',
+  'Sign-in is being set up. Please try again soon.':'กำลังตั้งค่าการเข้าสู่ระบบ ลองใหม่อีกครั้งเร็วๆ นี้',
+  'Could not load Google sign-in. Check your connection and try again.':'โหลดการเข้าสู่ระบบด้วย Google ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'});
+ const GSUB='Sign in with Google to start your 1-day free trial. Your CVs are saved in your account, so you can open them on any device.';
+ const out=()=>!AUTH.get();
+ const er=t=>{$('#gErr').textContent=t?tr(t):''};
+ let cid=null,drawn='';
+ if(out())_t0=Date.now();   /* nothing is locked before sign-in; the real trial clock comes from the account */
+ async function onG(resp){er('');
+  try{const r=await proApi('/auth',{action:'google',credential:resp&&resp.credential});
+   AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);
+   if(r.user.trialStart){_t0=r.user.trialStart;LS.set(PRO.tk,String(_t0))}
+   authUI();$('#mAuth').classList.remove('show');toast((LANG==='th'?'ยินดีต้อนรับ ':'Welcome, ')+r.user.name.split(' ')[0]+'!');
+   await cloudPull(true);afterPro();if(isLocked())setTimeout(lockApp,300);
+   const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)}
+  catch(x){er(x.message)}}
+ async function drawG(){const box=$('#gBtn');
+  try{if(cid===null){cid='';const c=await proApi('/config');cid=c.googleClientId||''}}catch(x){cid=null;er(x.message);return}
+  if(!cid){er('Sign-in is being set up. Please try again soon.');return}
+  try{if(!(window.google&&google.accounts&&google.accounts.id))await loadJS('https://accounts.google.com/gsi/client')}catch(x){er('Could not load Google sign-in. Check your connection and try again.');return}
+  const key=cid+LANG;if(drawn===key&&box.childElementCount)return;
+  google.accounts.id.initialize({client_id:cid,callback:onG,ux_mode:'popup',auto_select:false});
+  box.innerHTML='';google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:Math.min(320,(box.clientWidth||320)),locale:LANG==='th'?'th':'en'});drawn=key}
+ const _oa=openAuth;
+ openAuth=function(why,after){_oa(why,after);$('#authT').textContent='Welcome to CVBuilder';
+  if(!why)$('#authSub').textContent=GSUB;$('#mAuth .xb').hidden=out();applyLang($('#mAuth'));er('');setTimeout(drawG,60)};
+ const gate=()=>{if(out()&&!$('#mAuth').classList.contains('show'))openAuth()};
+ /* until signed in, the only things that work are the sign-in sheet and the language button */
+ document.addEventListener('click',e=>{if(!out()||e.target.closest('#mAuth .sheet,#bLang'))return;e.preventDefault();e.stopImmediatePropagation();gate()},true);
+ document.addEventListener('beforeinput',e=>{if(out()&&!(e.target.closest&&e.target.closest('#mAuth')))e.preventDefault()},true);
+ $('#bLang').addEventListener('click',()=>{if($('#mAuth').classList.contains('show'))setTimeout(()=>{$('#authT').textContent='Welcome to CVBuilder';applyLang($('#mAuth'));drawn='';drawG()},40)});
+ setInterval(gate,1000);   /* also brings the sheet back after signing out */
+ if(out())setTimeout(gate,300);
+})();
 </script></body></html>

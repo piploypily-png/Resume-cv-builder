@@ -145,3 +145,38 @@ export async function limit(name, max, seconds) {
   return n <= max;
 }
 export const ip = req => (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+
+/* ---------- Sign in with Google ---------- */
+// Checks the sign-in ticket Google gives the page, with Google's own public keys, so nobody can fake an email.
+// Needs GOOGLE_CLIENT_ID (Google Cloud > APIs & Services > Credentials > OAuth client ID, Web application).
+import { createPublicKey, verify as rsaVerify } from 'node:crypto';
+export const googleClientId = () => env('GOOGLE_CLIENT_ID');
+let _gk = null, _gkAt = 0;
+async function googleKeys(fresh) {
+  if (fresh || !_gk || Date.now() - _gkAt > 36e5) {
+    const r = await fetch('https://www.googleapis.com/oauth2/v3/certs');
+    const d = await r.json(); if (!d || !Array.isArray(d.keys)) throw new Error('Could not reach Google');
+    _gk = d.keys; _gkAt = Date.now();
+  }
+  return _gk;
+}
+const b64u = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+// returns { email, name, sub } for a real, unexpired Google sign-in with a verified email, otherwise null
+export async function verifyGoogle(token) {
+  const cid = googleClientId(); if (!cid) throw new Error('Google sign-in is not set up yet.');
+  const p = typeof token === 'string' ? token.split('.') : []; if (p.length !== 3) return null;
+  let h, c; try { h = JSON.parse(b64u(p[0])); c = JSON.parse(b64u(p[1])); } catch { return null; }
+  if (h.alg !== 'RS256' || !h.kid) return null;
+  let k = (await googleKeys()).find(x => x.kid === h.kid);
+  if (!k) k = (await googleKeys(true)).find(x => x.kid === h.kid);
+  if (!k) return null;
+  let ok = false;
+  try { ok = rsaVerify('RSA-SHA256', Buffer.from(p[0] + '.' + p[1]), createPublicKey({ key: k, format: 'jwk' }), b64u(p[2])); } catch { ok = false; }
+  if (!ok) return null;
+  if (c.aud !== cid) return null;
+  if (c.iss !== 'accounts.google.com' && c.iss !== 'https://accounts.google.com') return null;
+  if (!(Number(c.exp) * 1000 > Date.now())) return null;
+  if (!(c.email_verified === true || c.email_verified === 'true') || typeof c.email !== 'string') return null;
+  const email = c.email.trim().toLowerCase();
+  return { email, name: String(c.name || email.split('@')[0]).slice(0, 50), sub: String(c.sub || '') };
+}
