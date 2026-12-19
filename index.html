@@ -1938,7 +1938,7 @@ async function proApi(path,data,method){let r;const h={},u=AUTH.get();if(u)h.aut
 function proSheet(){const p=proGet()||{},pro=isPro();$('#proSignIn').hidden=!!AUTH.get();$('#proBuy').hidden=pro;$('#proHave').hidden=!pro;$('#proClose').textContent=pro?'Close':'Maybe later';
  const em=$('#proEmail');if(!em.value)em.value=p.email||((typeof AUTH!=='undefined'&&AUTH.get())||{}).email||'';
  if(pro){$('#proUntil').textContent='Pro until '+new Date(p.paidUntil).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
-  $('#proRenew').textContent=p.autoRenew?'Renews by card every week':'Does not renew by itself';$('#proCancel').hidden=!p.autoRenew;$('#proKeyOut').value=p.key||''}}
+  $('#proRenew').textContent=p.method==='owner'?'Owner account · always free':p.autoRenew?'Renews by card every week':'Does not renew by itself';$('#proCancel').hidden=!p.autoRenew;$('#proKeyOut').value=p.key||''}}
 let _wasLocked=isLocked();
 function afterPro(){proUI();const l=isLocked();if(_wasLocked&&!l&&!edit&&!document.body.classList.contains('focus')){edit=true;render()}_wasLocked=l}
 async function refreshPro(){const p=proGet();if(!p||!p.key)return null;try{const s=await proApi('/status?key='+encodeURIComponent(p.key));proSet({...p,...s,checked:Date.now()});afterPro();return s}catch(e){return null}}
@@ -1953,7 +1953,9 @@ function pollPP(){clearInterval(_pp);const t0=Date.now(),before=(proGet()||{}).p
  _pp=setInterval(async()=>{if(Date.now()-t0>20*6e4){clearInterval(_pp);return}const s=await refreshPro();const p=proGet()||{};
   if((p.paidUntil||0)>before){clearInterval(_pp);proSheet();toast('Payment received. You are Pro! 🎉')}else if(s&&!s.pending)clearInterval(_pp)},3000)}
 $('#proPP').onclick=payPP;$('#proExtend').onclick=payPP;
-$('#proKeyGo').onclick=async()=>{const k=$('#proKeyIn').value.trim();if(!/^cvb_[a-z0-9]{20,40}$/.test(k)){proErr('That member key does not look right.');return}proBusy(true);
+$('#proKeyGo').onclick=async()=>{const k=$('#proKeyIn').value.trim();
+ if(k&&!/^cvb_/.test(k)&&AUTH.get()){proBusy(true);try{const c=await proApi('/me',{action:'owner',admin:k});proSet({...c.pro,checked:Date.now()});$('#proKeyIn').value='';afterPro();proErr('');proSheet();toast('Owner access on. Pro is free on this account 🎉')}catch(e){proErr(e.message)}proBusy(false);return}
+ if(!/^cvb_[a-z0-9]{20,40}$/.test(k)){proErr('That member key does not look right.');return}proBusy(true);
  try{const s=await proApi('/status?key='+encodeURIComponent(k));proSet({...s,key:k,checked:Date.now()});afterPro();proErr('');toast(s.pro?'Pro restored on this device':'Key found, but the subscription has ended')}catch(e){proErr(e.message)}proBusy(false)};
 $('#proKeyCopy').onclick=()=>{const v=$('#proKeyOut').value;if(!v)return;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Member key copied'),()=>{$('#proKeyOut').select();document.execCommand('copy');toast('Member key copied')})};
 $('#proCancel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to stop weekly charges';return}delete b.dataset.sure;b.textContent='Cancel auto-renew';proBusy(true);
@@ -2058,7 +2060,7 @@ const TH={
  'Secure payment by Stripe. The card plan renews every week until you cancel. PromptPay gives you 7 days and does not renew by itself.':'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง',
  'Scan with any Thai banking app. This page unlocks by itself as soon as the payment arrives.':'สแกนด้วยแอปธนาคารใดก็ได้ หน้านี้จะปลดล็อกเองทันทีที่ได้รับเงิน',
  'Your member key. Use it to turn on Pro on another device:':'Member key ของคุณ ใช้เปิด Pro บนเครื่องอื่น:',
- 'Renews by card every week':'ต่ออายุด้วยบัตรทุกสัปดาห์','Does not renew by itself':'ไม่ต่ออายุอัตโนมัติ','Active':'ใช้งานอยู่','Trial ended':'หมดช่วงทดลอง'
+ 'Renews by card every week':'ต่ออายุด้วยบัตรทุกสัปดาห์','Does not renew by itself':'ไม่ต่ออายุอัตโนมัติ','Owner account · always free':'บัญชีเจ้าของ · ใช้ฟรีตลอด','Owner access on. Pro is free on this account 🎉':'เปิดสิทธิ์เจ้าของแล้ว บัญชีนี้ใช้ Pro ฟรี 🎉','Active':'ใช้งานอยู่','Trial ended':'หมดช่วงทดลอง'
 };
 let LANG=(()=>{try{const v=localStorage.getItem('cv-lang');if(v)return v}catch(e){}return /^th/i.test(navigator.language||'')?'th':'en'})();
 const tr=en=>LANG==='th'&&TH[en]||en;

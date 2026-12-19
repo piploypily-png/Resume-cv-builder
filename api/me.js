@@ -1,10 +1,17 @@
 // GET  /api/me                      -> { user, pro, data }
 // PUT  /api/me  { data }            -> save this account's CVs (current CV + Library)
 // POST /api/me  { action:'claim', key } -> link a member key bought before signing in
-import { json, bad, body, authed, putUser, publicUser, getSub, validKey, publicStatus, redis } from './_lib.js';
+// POST /api/me  { action:'owner', admin } -> free Pro for this account, with the ADMIN_KEY set in Vercel
+import { json, bad, body, authed, putUser, publicUser, getSub, validKey, publicStatus, redis, limit } from './_lib.js';
+import { createHash, timingSafeEqual } from 'node:crypto';
 const MAX = 900 * 1024;   // keep each save under Upstash's 1 MB request limit
 
-async function pro(u) { if (!u.proKey) return null; const s = await getSub(u.proKey); return s ? publicStatus(s) : null; }
+const YEAR = 365 * 864e5;
+const ownerStatus = u => ({ key: null, email: u.email, method: 'owner', pro: true, paidUntil: Date.now() + YEAR, autoRenew: false, pending: false });
+const h = v => createHash('sha256').update(String(v)).digest();
+const adminOk = v => { const k = process.env.ADMIN_KEY || ''; return k.length >= 8 && typeof v === 'string' && timingSafeEqual(h(v), h(k)); };
+
+async function pro(u) { if (u.owner) return ownerStatus(u); if (!u.proKey) return null; const s = await getSub(u.proKey); return s ? publicStatus(s) : null; }
 
 export async function GET(req) {
   try {
@@ -30,6 +37,12 @@ export async function POST(req) {
   try {
     const u = await authed(req); if (!u) return bad('Please sign in again.', 401);
     const b = await body(req);
+    if (b.action === 'owner') {
+      if (!(await limit('owner:' + u.email, 5, 3600))) return bad('Too many tries. Please wait an hour.', 429);
+      if (!adminOk(b.admin)) return bad('That key is not right.', 403);
+      u.owner = true; await putUser(u);
+      return json({ user: publicUser(u), pro: ownerStatus(u) });
+    }
     if (b.action !== 'claim' || !validKey(b.key)) return bad('Unknown action.');
     const s = await getSub(b.key); if (!s) return bad('Member key not found.', 404);
     const cur = u.proKey ? await getSub(u.proKey) : null;
