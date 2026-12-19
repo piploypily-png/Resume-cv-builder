@@ -1005,6 +1005,28 @@ html body #edb .accb.anim{animation:none!important}
 html body .paper.swap{animation:none!important}
 html body.focus .dock{transform:none}
 #bMore.bump{animation:none}
+
+/* calmer Pro screen + welcome page */
+.plan{border:1px solid #e7e6f3;border-radius:18px;padding:14px 16px 12px;margin:12px 0 14px;background:#fff}
+.plan .pro-price{margin:0 0 8px}
+.pchecks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.pchecks li{position:relative;padding-left:24px;font-size:13.5px;color:#3a3f55;line-height:1.4}
+.pchecks li::before{content:'✓';position:absolute;left:2px;top:0;color:var(--a);font-weight:700}
+#proEmailBox[hidden]{display:none}
+.lnk.quiet{color:#8a90a2;font-weight:500;margin-top:4px}
+.trialpill{border-color:#e6e4f2;background:#fff;color:#5b6275}
+.trialpill.end{background:#c2185b;color:#fff;border-color:#c2185b}
+#welcome{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#fff 0%,#f4f3ff 100%);overflow:auto}
+#welcome[hidden]{display:none}
+.wbox{width:100%;max-width:400px}
+.wlogo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:30px}
+.wmark{width:34px;height:34px;border-radius:11px;background:#f48fb1;display:grid;place-items:center;flex:none}
+.wh{font-size:30px;line-height:1.15;letter-spacing:-.6px;margin:0 0 10px;color:var(--ink);font-weight:700}
+.wsub{font-size:15px;line-height:1.55;color:#5b6275;margin:0 0 24px}
+.wform input[hidden]{display:none}
+.wform .btn{margin-top:4px}
+#wNote[hidden]{display:none}
+body.wl{overflow:hidden}
 </style></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
@@ -1021,26 +1043,34 @@ html body.focus .dock{transform:none}
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
 <button class="mrow" id="bZ"><i>⌕</i>Zoom<small id="zl">100%</small></button>
 <button class="btn g" data-close style="margin-top:14px">Close</button></div></div>
-<div class="modal" id="mPro"><div class="sheet"><div class="edh"><h3>CVBuilder Pro</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="modal" id="mPro"><div class="sheet prosheet"><div class="edh"><h3>CVBuilder Pro</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <div class="muted" id="proSub" style="font-size:14px;line-height:1.5"></div>
 <div id="proBuy">
-<div class="pro-price"><b>129 ฿</b><span>per week · cancel anytime</span></div>
-<div class="perks"><div class="perk"><i>✎</i><span>Type straight onto your CV, in every layout</span></div><div class="perk"><i>▦</i><span>All 13 layouts, fonts, colours and themes</span></div><div class="perk"><i>↓</i><span>Exact, text and ATS-friendly PDF downloads</span></div><div class="perk"><i>▤</i><span>Library: save a CV for every job you apply to</span></div></div>
-<div class="authf"><input id="proEmail" type="email" placeholder="Email for your receipt" autocomplete="email" maxlength="120"></div>
-<button class="btn" id="proCard">Pay by card · renews weekly</button>
-<button class="btn g" id="proPP">PromptPay QR · 7 days</button>
-<p class="authn">Secure payment by Stripe. The card plan renews every week until you cancel. PromptPay gives you 7 days and does not renew by itself.</p>
+<div class="plan"><div class="pro-price"><b>129 ฿</b><span>a week · cancel anytime</span></div>
+<ul class="pchecks"><li>Type straight onto your CV, in every layout</li><li>All 13 layouts, fonts, colours and themes</li><li>Exact, text and ATS-friendly PDF downloads</li><li>Library: save a CV for every job you apply to</li></ul></div>
+<div class="authf" id="proEmailBox"><input id="proEmail" type="email" placeholder="Email for your receipt" autocomplete="email" maxlength="120"></div>
+<button class="btn" id="proCard">Continue with card</button>
+<button class="btn g" id="proPP">Pay with PromptPay · 7 days</button>
+<p class="authn">Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.</p>
 <button class="lnk" id="proSignIn" type="button">Already have an account? Sign in</button>
 </div>
 <div id="proHave" hidden>
 <div class="mrow" style="cursor:default"><i>★</i><span><b id="proUntil"></b><br><small id="proRenew" style="margin:0"></small></span></div>
-<div class="lib-n" style="margin-top:14px">Your member key. Use it to turn on Pro on another device:</div>
-<div class="lib-h"><input id="proKeyOut" readonly><button class="btn g" id="proKeyCopy">Copy</button></div>
 <button class="btn g" id="proExtend">Add 7 days with PromptPay</button>
 <button class="btn g" id="proCancel">Cancel auto-renew</button>
 </div>
 <p class="aerr" id="proErr"></p>
-<button class="btn g" data-close id="proClose">Maybe later</button></div></div>
+<button class="lnk quiet" data-close id="proClose">Maybe later</button></div></div>
+<div id="welcome" hidden><div class="wbox">
+<div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div>
+<h1 class="wh" id="wH">Make a CV you're proud of, in minutes.</h1>
+<p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
+<form class="authf wform" id="wForm" onsubmit="return false"><input id="wN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="wE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="wP" type="password" placeholder="Password (8 or more characters)" autocomplete="new-password" maxlength="200"><p class="aerr" id="wErr"></p>
+<button class="btn" id="wGo" type="submit">Start my free day</button></form>
+<button class="lnk" id="wSwap" type="button">Already have an account? Sign in</button>
+<p class="authn" id="wNote">1 day free, then 129 ฿ a week. Cancel anytime.</p>
+<button class="lnk quiet" id="wSkip" type="button" hidden>Preview only: look around without an account</button>
+</div></div>
 <div class="dock">
  <div id="trialWrap" class="trialwrap" hidden><button id="trialPill" class="trialpill" hidden></button><button type="button" id="trialX" aria-label="Dismiss">×</button></div>
  <div class="deck">
@@ -1924,8 +1954,8 @@ function lockApp(){if(!isLocked())return;if(edit){edit=false;if(document.activeE
 $('#trialPill').onclick=openPro;
 $('#mProOpen').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(openPro,30)};
 /* after the trial, every action opens the Pro sheet instead */
-document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#mPro .sheet,#mAuth .sheet,#mAcct .sheet,#mDev .sheet,#bSet,#mSet .edh,#bLang,#bReq,#bMore,#bAcct,#mMore [data-close]'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
-document.addEventListener('beforeinput',e=>{if(isLocked()&&!(e.target.closest&&e.target.closest('#mPro,#mAuth,#mDev')))e.preventDefault()},true);
+document.addEventListener('click',e=>{if(!isLocked()||e.target.closest('#welcome,#mPro .sheet,#mAuth .sheet,#mAcct .sheet,#mDev .sheet,#bSet,#mSet .edh,#bLang,#bReq,#bMore,#bAcct,#mMore [data-close]'))return;e.preventDefault();e.stopImmediatePropagation();openPro()},true);
+document.addEventListener('beforeinput',e=>{if(isLocked()&&!(e.target.closest&&e.target.closest('#welcome,#mPro,#mAuth,#mDev')))e.preventDefault()},true);
 proUI();setInterval(()=>{proUI();if(isLocked()&&!$('#mPro').classList.contains('show'))lockApp()},30000);
 if(isLocked())setTimeout(lockApp,400);
 /* ===== real payments: Stripe Checkout, card (weekly auto-renew) + PromptPay (7 days) ===== */
@@ -1936,10 +1966,10 @@ async function proApi(path,data,method){let r;const h={},u=AUTH.get();if(u)h.aut
  let d=null;try{d=await r.json()}catch(e){}
  if(!d)throw new Error('This works on the live website only, not in this preview.');
  if(!r.ok){const er=new Error(d.error||'Something went wrong. Please try again.');er.status=r.status;throw er}return d}
-function proSheet(){const p=proGet()||{},pro=isPro();$('#proSignIn').hidden=!!AUTH.get();$('#proBuy').hidden=pro;$('#proHave').hidden=!pro;$('#proClose').textContent=pro?'Close':'Maybe later';
+function proSheet(){const p=proGet()||{},pro=isPro();$('#proEmailBox').hidden=!!AUTH.get();$('#proSignIn').hidden=!!AUTH.get();$('#proBuy').hidden=pro;$('#proHave').hidden=!pro;$('#proClose').textContent=pro?'Close':'Maybe later';
  const em=$('#proEmail');if(!em.value)em.value=p.email||((typeof AUTH!=='undefined'&&AUTH.get())||{}).email||'';
  if(pro){$('#proUntil').textContent='Pro until '+new Date(p.paidUntil).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
-  $('#proRenew').textContent=p.method==='owner'?'Owner account · always free':p.autoRenew?'Renews by card every week':'Does not renew by itself';$('#proCancel').hidden=!p.autoRenew;$('#proKeyOut').value=p.key||''}}
+  $('#proRenew').textContent=p.method==='owner'?'Owner account · always free':p.autoRenew?'Renews by card every week':'Does not renew by itself';$('#proCancel').hidden=!p.autoRenew}}
 let _wasLocked=isLocked();
 function afterPro(){proUI();const l=isLocked();if(_wasLocked&&!l&&!edit&&!document.body.classList.contains('focus')){edit=true;render()}_wasLocked=l}
 async function refreshPro(){const p=proGet();if(!p||!p.key)return null;try{const s=await proApi('/status?key='+encodeURIComponent(p.key));proSet({...p,...s,checked:Date.now()});afterPro();return s}catch(e){return null}}
@@ -1954,7 +1984,6 @@ function pollPP(){clearInterval(_pp);const t0=Date.now(),before=(proGet()||{}).p
  _pp=setInterval(async()=>{if(Date.now()-t0>20*6e4){clearInterval(_pp);return}const s=await refreshPro();const p=proGet()||{};
   if((p.paidUntil||0)>before){clearInterval(_pp);proSheet();toast('Payment received. You are Pro! 🎉')}else if(s&&!s.pending)clearInterval(_pp)},3000)}
 $('#proPP').onclick=payPP;$('#proExtend').onclick=payPP;
-$('#proKeyCopy').onclick=()=>{const v=$('#proKeyOut').value;if(!v)return;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Member key copied'),()=>{$('#proKeyOut').select();document.execCommand('copy');toast('Member key copied')})};
 $('#proCancel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to stop weekly charges';return}delete b.dataset.sure;b.textContent='Cancel auto-renew';proBusy(true);
  try{const s=await proApi('/cancel',{key:(proGet()||{}).key});proSet({...proGet(),...s});afterPro();toast('Auto-renew cancelled. Pro stays on until '+new Date(s.paidUntil).toLocaleDateString())}catch(err){proErr(err.message)}proBusy(false)};
 if(/[?&]pay=return/.test(location.search)){history.replaceState(null,'',location.pathname);refreshPro().then(s=>{if(s&&s.pro)toast('Payment received. You are Pro! 🎉');else if(s&&s.pending){toast('Waiting for your bank to confirm the payment…');pollPP()}openPro()})}
@@ -2141,46 +2170,52 @@ Object.assign(TH,{'Bring back':'นำกลับมา','Sections you removed 
 $('#bEdit').onclick=()=>openEd();
 Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit content':'แก้ไขเนื้อหา'});applyLang($('.dock'));
 </script><script>
-/* ===== Sign in with Google: every user, free or Pro, signs in before using CVBuilder ===== */
+/* ===== Welcome page: everyone signs up or signs in before using CVBuilder ===== */
 (()=>{
- Object.assign(TH,{'Welcome to CVBuilder':'ยินดีต้อนรับสู่ CVBuilder',
-  'Sign in with Google to start your 1-day free trial. Your CVs are saved in your account, so you can open them on any device.':'เข้าสู่ระบบด้วย Google เพื่อเริ่มทดลองใช้ฟรี 1 วัน CV ของคุณจะเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง',
-  'We only use your Google account to sign you in and to know which CVs are yours.':'เราใช้บัญชี Google เพื่อให้คุณเข้าสู่ระบบและรู้ว่า CV ไหนเป็นของคุณเท่านั้น',
-  'Sign-in is being set up. Please try again soon.':'กำลังตั้งค่าการเข้าสู่ระบบ ลองใหม่อีกครั้งเร็วๆ นี้',
-  'Could not load Google sign-in. Check your connection and try again.':'โหลดการเข้าสู่ระบบด้วย Google ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'});
- const GSUB='Sign in with Google to start your 1-day free trial. Your CVs are saved in your account, so you can open them on any device.';
- let need=false;   /* turns on only when the server says Google sign-in and the database are ready */
- const out=()=>need&&!AUTH.get();
- const er=t=>{$('#gErr').textContent=t?tr(t):''};
- let cid=null,drawn='';
- async function onG(resp){er('');
-  try{const r=await proApi('/auth',{action:'google',credential:resp&&resp.credential});
-   AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);
+ Object.assign(TH,{"Make a CV you're proud of, in minutes.":'สร้าง CV ที่คุณภูมิใจได้ในไม่กี่นาที','Welcome back':'ยินดีต้อนรับกลับมา',
+  'Type right on the page, pick from 13 layouts and download a clean PDF.':'พิมพ์บน CV ได้เลย เลือกได้ 13 แบบ แล้วดาวน์โหลดเป็น PDF สวยๆ',
+  'Your name':'ชื่อของคุณ','Password (8 or more characters)':'รหัสผ่าน (อย่างน้อย 8 ตัว)','Start my free day':'เริ่มใช้ฟรี 1 วัน',
+  'New here? Create an account':'ยังไม่มีบัญชี? สมัครเลย','1 day free, then 129 ฿ a week. Cancel anytime.':'ฟรี 1 วัน จากนั้น 129 ฿ ต่อสัปดาห์ ยกเลิกได้ทุกเมื่อ',
+  'Preview only: look around without an account':'ดูตัวอย่าง: ลองใช้โดยไม่ต้องมีบัญชี','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
+  'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
+  "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
+ LS.set('cv-trialnote-v1','1');   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
+ const W=$('#welcome'),out=()=>!AUTH.get(),er=t=>{$('#wErr').textContent=t?tr(t):''};
+ let mode='signup',need=false,preview=false;
+ function setMode(m){mode=m;const up=m==='signup';$('#wN').hidden=!up;
+  $('#wP').setAttribute('autocomplete',up?'new-password':'current-password');$('#wP').placeholder=up?'Password (8 or more characters)':'Password';
+  $('#wGo').textContent=up?'Start my free day':'Sign in';$('#wSwap').textContent=up?'Already have an account? Sign in':'New here? Create an account';
+  $('#wH').textContent=up?"Make a CV you're proud of, in minutes.":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
+ function show(m){if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
+  const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
+  W.hidden=false;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
+ function hide(){W.hidden=true;document.body.classList.remove('wl')}
+ $('#wSwap').onclick=()=>setMode(mode==='signup'?'login':'signup');
+ $('#wSkip').onclick=hide;
+ $('#wGo').onclick=async()=>{const up=mode==='signup',n=$('#wN').value.trim(),e=$('#wE').value.trim().toLowerCase(),pw=$('#wP').value;
+  if(up&&!n){er('Please add your name.');$('#wN').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){er('That email does not look right.');$('#wE').focus();return}
+  if(!pw){er('Please enter your password.');$('#wP').focus();return}
+  if(up&&pw.length<8){er('Use at least 8 characters for your password.');$('#wP').focus();return}
+  const g=$('#wGo');g.disabled=true;er('');
+  try{const r=await proApi('/auth',{action:up?'signup':'login',name:n,email:e,password:pw});
+   AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);$('#wP').value='';
    if(r.user.trialStart){_t0=r.user.trialStart;LS.set(PRO.tk,String(_t0))}
-   authUI();$('#mAuth').classList.remove('show');toast((LANG==='th'?'ยินดีต้อนรับ ':'Welcome, ')+r.user.name.split(' ')[0]+'!');
+   authUI();hide();toast((LANG==='th'?(up?'ยินดีต้อนรับ ':'ยินดีต้อนรับกลับมา '):(up?'Welcome, ':'Welcome back, '))+r.user.name.split(' ')[0]+'!');
    await cloudPull(true);afterPro();if(isLocked())setTimeout(lockApp,300);
    const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)}
-  catch(x){er(x.message)}}
- async function drawG(){const box=$('#gBtn');
-  try{if(cid===null){cid='';const c=await proApi('/config');cid=c.googleClientId||''}}catch(x){cid=null;er(x.message);return}
-  if(!cid){er('Sign-in is being set up. Please try again soon.');return}
-  try{if(!(window.google&&google.accounts&&google.accounts.id))await loadJS('https://accounts.google.com/gsi/client')}catch(x){er('Could not load Google sign-in. Check your connection and try again.');return}
-  const key=cid+LANG;if(drawn===key&&box.childElementCount)return;
-  google.accounts.id.initialize({client_id:cid,callback:onG,ux_mode:'popup',auto_select:false});
-  box.innerHTML='';google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:Math.min(320,(box.clientWidth||320)),locale:LANG==='th'?'th':'en'});drawn=key}
- const _oa=openAuth;
- const useG=()=>!!cid;   /* Google sign-in is set up: it becomes the only way in */
- function mode(){const g=useG();$('#gBox').hidden=!g;$('#auTabs').hidden=g;$('#auForm').hidden=g;if(g)$('#auNote').setAttribute('data-off','1');else $('#auNote').removeAttribute('data-off')}
- openAuth=function(why,after){_oa(why,after);mode();$('#mAuth .xb').hidden=out();
-  if(useG()){$('#authT').textContent='Welcome to CVBuilder';if(!why)$('#authSub').textContent=GSUB;applyLang($('#mAuth'));er('');setTimeout(drawG,60)}};
- const gate=()=>{if(out()&&!$('#mAuth').classList.contains('show'))openAuth()};
- /* until signed in, the only things that work are the sign-in sheet and the language button */
- document.addEventListener('click',e=>{if(!out()||e.target.closest('#mAuth .sheet,#bLang'))return;e.preventDefault();e.stopImmediatePropagation();gate()},true);
- document.addEventListener('beforeinput',e=>{if(out()&&!(e.target.closest&&e.target.closest('#mAuth')))e.preventDefault()},true);
- $('#bLang').addEventListener('click',()=>{if(useG()&&$('#mAuth').classList.contains('show'))setTimeout(()=>{$('#authT').textContent='Welcome to CVBuilder';applyLang($('#mAuth'));drawn='';drawG()},40)});
- setInterval(gate,1000);   /* also brings the sheet back after signing out */
- proApi('/config').then(c=>{cid=c.googleClientId||'';need=!!c.signInReady;
-  if(out()){_t0=Date.now();afterPro();setTimeout(gate,100)}   /* nothing is locked before sign-in; the real trial clock comes from the account */
- }).catch(()=>{});
+  catch(x){if(x.status===409)setMode('login');er(x.message)}
+  g.disabled=false};
+ ['#wN','#wE','#wP'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wGo').click()}}));
+ /* anything that used to open the small sign-in card now opens this page */
+ openAuth=function(why,after){_authAfter=after||null;show(LS.get('cv-last-email')?'login':'signup')};
+ $('#bLang').addEventListener('click',()=>{if(!W.hidden)setTimeout(()=>setMode(mode),40)});
+ if(out())show(LS.get('cv-last-email')?'login':'signup');   /* show at once, so the editor doesn't flash first */
+ proApi('/config').then(c=>{need=!!c.accountsReady;
+  if(need&&out()){_t0=Date.now();afterPro()}   /* nothing locks before sign-up; the real trial clock comes with the account */
+  else if(!need)hide();                         /* the server isn't ready yet: don't block anyone */
+ }).catch(()=>{preview=true;if(!W.hidden)$('#wSkip').hidden=false});
+ setInterval(()=>{if(need&&out()&&W.hidden)show('login')},1000);   /* comes back after signing out */
 })();
-</script></body></html>
+</script>
+</body></html>
