@@ -34,7 +34,7 @@ export async function POST(req) {
       cs = await stripe('POST', '/checkout/sessions', {
         ...common,
         mode: 'subscription',
-        payment_method_types: ['card'],
+        allowed_payment_method_types: ['card'],
         line_items: [{ quantity: 1, price_data: { currency: 'thb', unit_amount: PRICE, recurring: { interval: 'week' }, product_data: { name: 'CVBuilder Pro (weekly)' } } }],
         subscription_data: { metadata: { key: sub.key } }
       });
@@ -42,7 +42,7 @@ export async function POST(req) {
       cs = await stripe('POST', '/checkout/sessions', {
         ...common,
         mode: 'payment',
-        payment_method_types: ['promptpay'],
+        allowed_payment_method_types: ['promptpay'],
         line_items: [{ quantity: 1, price_data: { currency: 'thb', unit_amount: PRICE, product_data: { name: 'CVBuilder Pro (7 days, PromptPay)' } } }],
         payment_intent_data: { metadata: { key: sub.key } }
       });
