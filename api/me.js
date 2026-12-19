@@ -9,9 +9,12 @@ const MAX = 900 * 1024;   // keep each save under Upstash's 1 MB request limit
 const YEAR = 365 * 864e5;
 const ownerStatus = u => ({ key: null, email: u.email, method: 'owner', pro: true, paidUntil: Date.now() + YEAR, autoRenew: false, pending: false });
 const h = v => createHash('sha256').update(String(v)).digest();
+// Accounts whose email is listed here get Pro free forever (set OWNER_EMAILS in Vercel, comma-separated).
+const ownerEmails = () => (process.env.OWNER_EMAILS || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
+const isOwner = u => !!u.owner || ownerEmails().includes(String(u.email || '').toLowerCase());
 const adminOk = v => { const k = process.env.ADMIN_KEY || ''; return k.length >= 8 && typeof v === 'string' && timingSafeEqual(h(v), h(k)); };
 
-async function pro(u) { if (u.owner) return ownerStatus(u); if (!u.proKey) return null; const s = await getSub(u.proKey); return s ? publicStatus(s) : null; }
+async function pro(u) { if (isOwner(u)) return ownerStatus(u); if (!u.proKey) return null; const s = await getSub(u.proKey); return s ? publicStatus(s) : null; }
 
 export async function GET(req) {
   try {
