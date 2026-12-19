@@ -1016,16 +1016,48 @@ html body.focus .dock{transform:none}
 .lnk.quiet{color:#8a90a2;font-weight:500;margin-top:4px}
 .trialpill{border-color:#e6e4f2;background:#fff;color:#5b6275}
 .trialpill.end{background:#c2185b;color:#fff;border-color:#c2185b}
-#welcome{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#fff 0%,#f4f3ff 100%);overflow:auto}
+#welcome{position:fixed;inset:0;z-index:70;display:block;background:linear-gradient(180deg,#fff 0%,#f4f3ff 420px,#f4f3ff 100%);overflow:auto;-webkit-overflow-scrolling:touch;color:var(--ink)}
+.wtop{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:18px 20px}
+.wtop .wlogo{margin:0}.wtoplink{font-weight:600;font-size:14.5px;color:var(--a);text-decoration:none;padding:10px 4px}
+.whero{padding:8px 20px 40px}
+.whero .wbox{max-width:1080px;margin:0 auto;display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.whero .wbox{grid-template-columns:1.1fr .9fr;gap:56px}.whero{padding:40px 20px 72px}.wh{font-size:46px!important}}
+.wcard{background:#fff;border:1px solid #e7e6f3;border-radius:22px;padding:22px 20px 16px;box-shadow:0 10px 30px rgba(74,63,208,.07)}
+.wpts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wpts li{position:relative;padding-left:26px;font-size:15px;color:#3a3f55}
+.wpts li::before{content:'✓';position:absolute;left:0;top:0;width:18px;height:18px;border-radius:6px;background:#ecebff;color:var(--a);font-size:12px;font-weight:700;display:grid;place-items:center}
+.wsec{max-width:1080px;margin:0 auto;padding:36px 20px}
+.wsec h2{font-size:26px;letter-spacing:-.4px;margin:0 0 20px;line-height:1.2}
+.fgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.fcard{background:#fff;border:1px solid #e7e6f3;border-radius:18px;padding:18px}
+.fcard h3{font-size:16px;margin:12px 0 6px}.fcard p{font-size:14px;line-height:1.5;color:#5b6275;margin:0}
+.fic{width:40px;height:40px;border-radius:12px;background:#ecebff;color:var(--a);display:grid;place-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:st}
+.steps li{counter-increment:st;background:#fff;border:1px solid #e7e6f3;border-radius:18px;padding:18px;display:grid;gap:4px}
+.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:#ecebff;color:var(--a);font-weight:700;display:grid;place-items:center;margin-bottom:8px}
+.steps b{font-size:16px}.steps span{font-size:14px;color:#5b6275;line-height:1.5}
+.prices{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pcard{background:#fff;border:1px solid #e7e6f3;border-radius:20px;padding:20px}
+.pcard.main{border-color:var(--a);box-shadow:0 10px 30px rgba(74,63,208,.08)}
+.pcard h3{margin:0 0 6px;font-size:16px}.pp{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.pp b{font-size:32px;letter-spacing:-1px}.pp span{color:#8a90a2;font-size:14px}
+.pcard p{margin:0;font-size:14px;line-height:1.5;color:#5b6275}
+.faq{display:grid;gap:10px}
+.fq{background:#fff;border:1px solid #e7e6f3;border-radius:16px;padding:0 18px}
+.fq summary{cursor:pointer;font-weight:600;font-size:15.5px;padding:16px 0;list-style:none}
+.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:'+';float:right;color:var(--a);font-weight:700}
+.fq[open] summary::after{content:'–'}.fq p{margin:0 0 16px;font-size:14.5px;line-height:1.55;color:#5b6275}
+.wfoot{max-width:1080px;margin:0 auto;padding:28px 20px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid #e7e6f3;font-size:14px;color:#5b6275}
+.wfoot p{margin:8px 0 0}.wfoot a{color:var(--a)}.wmade{color:#8a90a2;font-size:13px}
+.wlogo.small{font-size:15px}.wlogo.small .wmark{width:28px;height:28px;border-radius:9px}
 #welcome[hidden]{display:none}
-.wbox{width:100%;max-width:400px}
+
 .wlogo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:30px}
-.wmark{width:34px;height:34px;border-radius:11px;background:#f48fb1;display:grid;place-items:center;flex:none}
+.wmark{width:34px;height:34px;border-radius:11px;background:#ecebff;color:var(--a);display:grid;place-items:center;flex:none}
 .wh{font-size:30px;line-height:1.15;letter-spacing:-.6px;margin:0 0 10px;color:var(--ink);font-weight:700}
 .wsub{font-size:15px;line-height:1.55;color:#5b6275;margin:0 0 24px}
 .wform input[hidden]{display:none}
 .wform .btn{margin-top:4px}
-#wNote[hidden]{display:none}
+#wNote[hidden]{display:none}#wSkip[hidden]{display:none}
 body.wl{overflow:hidden}
 </style></head><body class="edit">
 
@@ -1061,16 +1093,24 @@ body.wl{overflow:hidden}
 </div>
 <p class="aerr" id="proErr"></p>
 <button class="lnk quiet" data-close id="proClose">Maybe later</button></div></div>
-<div id="welcome" hidden><div class="wbox">
-<div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div>
-<h1 class="wh" id="wH">Make a CV you're proud of, in minutes.</h1>
+<div id="welcome" hidden>
+<header class="wtop"><div class="wlogo"><span class="wmark"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><a class="wtoplink" href="#wForm" id="wTopIn">Sign in</a></header>
+<section class="whero"><div class="wbox">
+<div class="wleft"><h1 class="wh" id="wH">Make a CV you're proud of, in minutes.</h1>
 <p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
-<form class="authf wform" id="wForm" onsubmit="return false"><input id="wN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="wE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="wP" type="password" placeholder="Password (8 or more characters)" autocomplete="new-password" maxlength="200"><p class="aerr" id="wErr"></p>
+<ul class="wpts"><li>1 day free, everything unlocked</li><li>No card needed to start</li><li>Thai and English</li></ul></div>
+<div class="wcard"><form class="authf wform" id="wForm" onsubmit="return false"><input id="wN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="wE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="wP" type="password" placeholder="Password (8 or more characters)" autocomplete="new-password" maxlength="200"><p class="aerr" id="wErr"></p>
 <button class="btn" id="wGo" type="submit">Start my free day</button></form>
 <button class="lnk" id="wSwap" type="button">Already have an account? Sign in</button>
 <p class="authn" id="wNote">1 day free, then 129 ฿ a week. Cancel anytime.</p>
-<button class="lnk quiet" id="wSkip" type="button" hidden>Preview only: look around without an account</button>
-</div></div>
+<button class="lnk quiet" id="wSkip" type="button" hidden>Preview only: look around without an account</button></div>
+</div></section>
+<section class="wsec"><h2>Everything you need for a good CV</h2><div class="fgrid"><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span><h3>Type right on your CV</h3><p>Tap any line and type. What you see is exactly what you download.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><h3>Paste your old CV</h3><p>Paste text from an old CV or notes, and CVBuilder fills in the sections for you.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><h3>13 layouts</h3><p>From minimal to bold. Switch layouts any time and your content stays.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16c1.5 0 2-1 2-2s-1-2 0-3 3 0 4-1 2-2 2-3"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/></svg></span><h3>Colours, fonts and photo</h3><p>Pick a theme, a font and a paper colour, and add a photo you can crop.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 11v6m-3-3l3 3 3-3"/></svg></span><h3>3 kinds of PDF</h3><p>An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l4 1-3 14-4-1z"/></svg></span><h3>A CV for every job</h3><p>Save different versions in your Library and keep them in folders.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></span><h3>Thai and English</h3><p>Use CVBuilder in Thai or English with one tap.</p></div><div class="fcard"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></span><h3>Saved in your account</h3><p>Your CVs are kept in your account, so you can open them on any device.</p></div></div></section>
+<section class="wsec"><h2>How it works</h2><ol class="steps"><li><b>Sign up</b><span>Make your free account with your email.</span></li><li><b>Fill in your CV</b><span>Type on the page or paste your old CV.</span></li><li><b>Download</b><span>Pick a layout and download your PDF.</span></li></ol></section>
+<section class="wsec"><h2>Simple pricing</h2><div class="prices"><div class="pcard"><h3>Free day</h3><div class="pp"><b>0 ฿</b><span>for 1 day</span></div><p>Everything unlocked, so you can see if CVBuilder is right for you.</p></div><div class="pcard main"><h3>Pro</h3><div class="pp"><b>129 ฿</b><span>a week</span></div><p>Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.</p></div></div></section>
+<section class="wsec"><h2>Questions</h2><div class="faq"><details class="fq"><summary>Is it free to try?</summary><p>Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.</p></details><details class="fq"><summary>Do I need a card to start?</summary><p>No. You only need an email and a password to sign up.</p></details><details class="fq"><summary>How do I cancel?</summary><p>Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.</p></details><details class="fq"><summary>Can I pay with PromptPay?</summary><p>Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.</p></details><details class="fq"><summary>Is my payment safe?</summary><p>Payments go through Stripe. CVBuilder never sees your card number.</p></details><details class="fq"><summary>Will my CV work on job portals?</summary><p>Yes. The ATS-friendly PDF is a plain version made for job portals.</p></details></div></section>
+<footer class="wfoot"><div class="wlogo small"><span class="wmark"><svg viewBox="0 0 32 32" width="16" height="16"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><p>Questions or problems? Email <a href="mailto:piploypily@gmail.com">piploypily@gmail.com</a></p><p class="wmade">Made in Thailand by an indie maker.</p></footer>
+</div>
 <div class="dock">
  <div id="trialWrap" class="trialwrap" hidden><button id="trialPill" class="trialpill" hidden></button><button type="button" id="trialX" aria-label="Dismiss">×</button></div>
  <div class="deck">
@@ -2179,7 +2219,8 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Preview only: look around without an account':'ดูตัวอย่าง: ลองใช้โดยไม่ต้องมีบัญชี','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
- LS.set('cv-trialnote-v1','1');   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
+ LS.set('cv-trialnote-v1','1');
+ Object.assign(TH,{'1 day free, everything unlocked':'ฟรี 1 วัน ใช้ได้ทุกอย่าง','No card needed to start':'เริ่มใช้ได้โดยไม่ต้องใส่บัตร','Thai and English':'ภาษาไทยและอังกฤษ','Everything you need for a good CV':'ครบทุกอย่างสำหรับ CV ที่ดี','Type right on your CV':'พิมพ์บน CV ได้เลย','Tap any line and type. What you see is exactly what you download.':'แตะบรรทัดไหนก็พิมพ์ได้ เห็นแบบไหนก็ได้ไฟล์แบบนั้น','Paste your old CV':'วาง CV เก่าของคุณ','Paste text from an old CV or notes, and CVBuilder fills in the sections for you.':'วางข้อความจาก CV เก่าหรือโน้ต แล้ว CVBuilder จะใส่ลงแต่ละหัวข้อให้','13 layouts':'13 แบบ','From minimal to bold. Switch layouts any time and your content stays.':'มีทั้งแบบเรียบและแบบเด่น เปลี่ยนแบบได้ตลอด เนื้อหาไม่หาย','Colours, fonts and photo':'สี ฟอนต์ และรูป','Pick a theme, a font and a paper colour, and add a photo you can crop.':'เลือกธีม ฟอนต์ และสีกระดาษ ใส่รูปและครอปได้','3 kinds of PDF':'PDF 3 แบบ','An exact copy of your design, a text PDF, and an ATS-friendly PDF for job portals.':'แบบเหมือนดีไซน์ แบบข้อความ และแบบ ATS สำหรับเว็บสมัครงาน','A CV for every job':'CV สำหรับทุกงาน','Save different versions in your Library and keep them in folders.':'เก็บหลายเวอร์ชันไว้ในคลัง และจัดเป็นโฟลเดอร์ได้','Use CVBuilder in Thai or English with one tap.':'ใช้ CVBuilder เป็นภาษาไทยหรืออังกฤษได้ในแตะเดียว','Saved in your account':'เก็บไว้ในบัญชีของคุณ','Your CVs are kept in your account, so you can open them on any device.':'CV ของคุณเก็บไว้ในบัญชี เปิดได้จากทุกเครื่อง','How it works':'ใช้งานอย่างไร','Sign up':'สมัคร','Make your free account with your email.':'สร้างบัญชีฟรีด้วยอีเมลของคุณ','Fill in your CV':'ใส่ข้อมูล CV','Type on the page or paste your old CV.':'พิมพ์บนหน้า CV หรือวาง CV เก่า','Download':'ดาวน์โหลด','Pick a layout and download your PDF.':'เลือกแบบ แล้วดาวน์โหลดเป็น PDF','Simple pricing':'ราคาเข้าใจง่าย','Free day':'ฟรี 1 วัน','for 1 day':'สำหรับ 1 วัน','Everything unlocked, so you can see if CVBuilder is right for you.':'ใช้ได้ทุกอย่าง ลองดูก่อนว่า CVBuilder เหมาะกับคุณไหม','a week':'ต่อสัปดาห์','Pay by card and it renews weekly until you cancel, or pay with PromptPay for 7 days.':'จ่ายด้วยบัตรจะต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก หรือจ่ายพร้อมเพย์ได้ 7 วัน','Questions':'คำถามที่พบบ่อย','Is it free to try?':'ลองใช้ฟรีได้ไหม','Yes. You get 1 day free with everything unlocked. After that, Pro is 129 ฿ a week.':'ได้ ใช้ฟรี 1 วันแบบครบทุกฟีเจอร์ หลังจากนั้น Pro ราคา 129 ฿ ต่อสัปดาห์','Do I need a card to start?':'ต้องใส่บัตรก่อนไหม','No. You only need an email and a password to sign up.':'ไม่ต้อง ใช้แค่อีเมลและรหัสผ่านในการสมัคร','How do I cancel?':'ยกเลิกอย่างไร','Open Pro and tap Cancel auto-renew. Pro stays on until the week you paid for ends.':'เปิดหน้า Pro แล้วแตะยกเลิกการต่ออายุ Pro จะใช้ได้จนหมดสัปดาห์ที่จ่ายไว้','Can I pay with PromptPay?':'จ่ายด้วยพร้อมเพย์ได้ไหม','Yes. One PromptPay payment gives you 7 days of Pro and does not renew by itself.':'ได้ จ่ายพร้อมเพย์ 1 ครั้งได้ Pro 7 วัน และไม่ต่ออายุเอง','Is my payment safe?':'จ่ายเงินปลอดภัยไหม','Payments go through Stripe. CVBuilder never sees your card number.':'การชำระเงินผ่าน Stripe โดย CVBuilder ไม่เห็นเลขบัตรของคุณ','Will my CV work on job portals?':'CV ใช้กับเว็บสมัครงานได้ไหม','Yes. The ATS-friendly PDF is a plain version made for job portals.':'ได้ PDF แบบ ATS เป็นแบบเรียบที่ทำมาเพื่อเว็บสมัครงานโดยเฉพาะ','Questions or problems? Email':'มีคำถามหรือปัญหา? อีเมลมาที่','Made in Thailand by an indie maker.':'ทำในประเทศไทยโดยนักพัฒนาอิสระ'});   /* the old "saved in this browser only" notice no longer applies: everyone has an account */
  const W=$('#welcome'),out=()=>!AUTH.get(),er=t=>{$('#wErr').textContent=t?tr(t):''};
  let mode='signup',need=false,preview=false;
  function setMode(m){mode=m;const up=m==='signup';$('#wN').hidden=!up;
@@ -2188,9 +2229,10 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   $('#wH').textContent=up?"Make a CV you're proud of, in minutes.":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
  function show(m){if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
   const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
-  W.hidden=false;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
+  W.hidden=false;W.scrollTop=0;document.body.classList.add('wl');$('#wSkip').hidden=!preview;applyLang(W)}
  function hide(){W.hidden=true;document.body.classList.remove('wl')}
  $('#wSwap').onclick=()=>setMode(mode==='signup'?'login':'signup');
+ $('#wTopIn').onclick=e=>{e.preventDefault();setMode('login');W.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#wE').focus(),250)};
  $('#wSkip').onclick=hide;
  $('#wGo').onclick=async()=>{const up=mode==='signup',n=$('#wN').value.trim(),e=$('#wE').value.trim().toLowerCase(),pw=$('#wP').value;
   if(up&&!n){er('Please add your name.');$('#wN').focus();return}
