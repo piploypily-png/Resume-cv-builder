@@ -1356,12 +1356,12 @@ $('#sw').onclick=e=>{const i=e.target.dataset.th;if(i!=null){theme=+i;save();ren
 
 /* ===== Fill from text (no AI, runs in the browser) ===== */
 function parseCV(raw){
- const out={name:'',title:'',summary:'',email:'',phone:'',city:'',site:'',langs:[],skills:[],exp:[],edu:[],projects:[],links:[]};
- const BUL=/^\s*[-•*–·▪●◦‣]+\s*/;
- const MON='(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?';
- const YR='(?:19|20)\\d{2}';
- const DATE=new RegExp('((?:'+MON+'\\s+)?'+YR+')\\s*(?:-|–|—|to|until)\\s*((?:'+MON+'\\s+)?'+YR+'|present|now|current|ongoing|ปัจจุบัน)','i');
- const yr=t=>{const m=String(t).match(/(?:19|20)\d{2}/);return m?m[0]:/present|now|current|ongoing|ปัจจุบัน/i.test(t)?'Now':''};
+ const out={name:'',title:'',summary:'',email:'',phone:'',city:'',site:'',langs:[],skills:[],exp:[],edu:[],projects:[],links:[],certs:[],awards:[],vol:[],refs:[],ints:[],left:[]};
+ const BUL=/^\s*[-•*–·▪●◦‣\uf0b7\uf0a7\uf076\uf0d8\uf0fc\uf06c\uf09f➢➤►▸■□◆◇○✓✔❖→]+\s*/;
+ const MON='(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม|ม\\.\\s?ค\\.|ก\\.\\s?พ\\.|มี\\.\\s?ค\\.|เม\\.\\s?ย\\.|พ\\.\\s?ค\\.|มิ\\.\\s?ย\\.|ก\\.\\s?ค\\.|ส\\.\\s?ค\\.|ก\\.\\s?ย\\.|ต\\.\\s?ค\\.|พ\\.\\s?ย\\.|ธ\\.\\s?ค\\.|\\d{1,2}\\s*[/.])';
+ const YR='(?:19|20|25)\\d{2}';
+ const DATE=new RegExp('((?:'+MON+'\\s*)?'+YR+')\\s*(?:-|–|—|~|to|until|ถึง)\\s*((?:'+MON+'\\s*)?'+YR+'|present|now|current|ongoing|till date|to date|today|(?:ถึง\\s*)?ปัจจุบัน)','i');
+ const yr=t=>{const m=String(t).match(/(?:19|20|25)\d{2}/);return m?m[0]:/ปัจจุบัน/.test(t)?'ปัจจุบัน':/present|now|current|ongoing|till date|to date|today/i.test(t)?'Now':''};
  const SEC=[
   ['summary',/^(professional\s+)?(summary|profile|about(\s+me)?|objective|career\s+objective|personal\s+statement|สรุป|เกี่ยวกับฉัน)$/i],
   ['exp',/^((work|professional|employment|relevant)\s+)?(experience|history)|^employment|^ประสบการณ์(ทำงาน)?$/i],
@@ -1372,15 +1372,15 @@ function parseCV(raw){
   ['langs',/^(languages?|ภาษา)$/i],
   ['skip',/^(references?|interests?|hobbies|certifications?|awards?|volunteer(ing)?)$/i]
  ];
- const GEN=new Set('my the professional work working employment relevant key core technical selected academic additional other and summary background history training tools details information qualifications skills experience education languages language projects project links profile about me contact portfolio certifications achievements awards interests hobbies references career objective competencies expertise software personal strengths volunteer volunteering'.split(' '));
- const KEY=[['exp',/^(experience|employment|career|history)$/],['edu',/^(education|academic|qualifications?|training)$/],['skills',/^(skills?|competenc(y|ies)|expertise|strengths|tools|software)$/],['langs',/^languages?$/],['projects',/^(projects?|portfolio)$/],['summary',/^(summary|profile|about|objective)$/],['links',/^(links?|contact)$/],['skip',/^(references?|interests?|hobbies|certifications?|awards?|achievements?|volunteer(ing)?)$/]];
- const TH=[['exp',/ประสบการณ์|ประวัติการทำงาน|การทำงาน/],['edu',/การศึกษา|วุฒิ/],['skills',/ทักษะ|ความสามารถ/],['projects',/ผลงาน|โครงการ|โปรเจกต์/],['summary',/สรุป|เกี่ยวกับ|โปรไฟล์/],['links',/ติดต่อ/],['langs',/^ภาษา(\s|$|\()/]];
+ const GEN=new Set('my the professional work working employment relevant key core technical selected academic additional other and summary background history training tools details information qualifications skills experience education languages language projects project links profile about me contact portfolio certifications achievements awards interests hobbies references career objective competencies expertise software personal strengths volunteer volunteering certificates certificate licenses licences license courses course trainings honors honours accomplishments activities extracurricular leadership referees publications highlights'.split(' '));
+ const KEY=[['exp',/^(experience|employment|career|history)$/],['edu',/^(education|academic|qualifications?)$/],['certs',/^(certifications?|certificates?|licen[cs]es?|courses?|trainings?)$/],['awards',/^(awards?|achievements?|honou?rs?|accomplishments?)$/],['vol',/^(volunteer(ing)?|activities|extracurricular|leadership)$/],['refs',/^(references?|referees?)$/],['ints',/^(interests?|hobbies)$/],['skills',/^(skills?|competenc(y|ies)|expertise|strengths|tools|software)$/],['langs',/^languages?$/],['projects',/^(projects?|portfolio|publications?)$/],['summary',/^(summary|profile|about|objective)$/],['links',/^(links?|contact)$/],['skip',/^(references?|interests?|hobbies|certifications?|awards?|achievements?|volunteer(ing)?)$/]];
+ const TH=[['certs',/ใบรับรอง|ประกาศนียบัตร|การอบรม|หลักสูตร|ใบอนุญาต/],['awards',/รางวัล/],['vol',/กิจกรรม|จิตอาสา/],['refs',/บุคคลอ้างอิง|ผู้รับรอง|อ้างอิง/],['ints',/งานอดิเรก|ความสนใจ/],['head',/ข้อมูลส่วนตัว|ประวัติส่วนตัว/],['exp',/ประสบการณ์|ประวัติการทำงาน|การทำงาน/],['edu',/การศึกษา|วุฒิ/],['skills',/ทักษะ|ความสามารถ/],['projects',/ผลงาน|โครงการ|โปรเจกต์/],['summary',/สรุป|เกี่ยวกับ|โปรไฟล์/],['links',/ติดต่อ/],['langs',/^ภาษา(\s|$|\()/]];
  const secOf=l=>{
   const t=String(l).replace(/[*_#`>|]+/g,' ').replace(/^[\s\d.)(\-–—•·▪●◦■□▶►★☆✦✧❖➤➔→:]+/,'').replace(/[\s:：\-–—=_.~]+$/,'').trim();
   if(!t||t.length>38)return null;
   const tk=t.toLowerCase().replace(/[&/,+]/g,' ').split(/\s+/).filter(Boolean);
   if(tk.length&&tk.length<=4&&tk.every(w=>GEN.has(w))){for(const w of tk)for(const[k,re]of KEY)if(re.test(w))return k}
-  if(/[\u0E00-\u0E7F]/.test(t)&&t.replace(/\s/g,'').length<=24){for(const[k,re]of TH)if(re.test(t))return k}
+  if(/[\u0E00-\u0E7F]/.test(t)&&!/[A-Za-z]/.test(t)&&t.replace(/\s/g,'').length<=24){for(const[k,re]of TH)if(re.test(t))return k}
   return null};
  const lines=String(raw).replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,''));
  const EMAIL=/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
@@ -1390,10 +1390,11 @@ function parseCV(raw){
  const labelOf=u=>{const h=u.replace(/^https?:\/\//i,'').replace(/^www\./i,'').split(/[/?#]/)[0].split('.')[0].toLowerCase();return SOCIAL[h]||'Portfolio'};
  const cleanU=u=>u.replace(/[.,;]+$/,'');
  const addLink=(u,label)=>{u=cleanU(u);if(!u||out.links.some(l=>l.url===u)||out.site===u)return;const lb=label||labelOf(u);if(lb==='Portfolio'&&!out.site){out.site=u;return}out.links.push({label:lb,url:u})};
- const DEG=/\b(b\.?\s?a\.?|b\.?\s?s\.?(c\.?)?|m\.?\s?a\.?|m\.?\s?s\.?(c\.?)?|mba|ph\.?d\.?|bachelor|master|diploma|degree|associate|doctor)\b|ปริญญา|ตรี|โท|เอก/i;
- const SCH=/university|college|institute|school|academy|มหาวิทยาลัย|วิทยาลัย|โรงเรียน/i;
+ const DEG=/\b(b\.?\s?a\.?|b\.?\s?s\.?(c\.?)?|m\.?\s?a\.?|m\.?\s?s\.?(c\.?)?|mba|ph\.?d\.?|bachelor|master|diploma|degree|associate|doctor)\b|ปริญญา|บัณฑิต|ดุษฎี|ป\.\s?(?:ตรี|โท|เอก)|ปวช|ปวส|มัธยมศึกษา/i;
+ const SCH=/university|college|institute|school|academy|มหาวิทยาลัย|วิทยาลัย|โรงเรียน|สถาบัน/i;
+ const THORG=/^(.+?)\s+((?:บริษัท|บจก\.|บมจ\.|ห้างหุ้นส่วน|หจก\.|ธนาคาร|โรงพยาบาล|โรงเรียน|มหาวิทยาลัย|สำนักงาน|กระทรวง|กรม|องค์การ|มูลนิธิ|สมาคม|ร้าน|สถาบัน)\S*.*)$/;
  /* split into sections */
- let cur='head';const S={head:[],summary:[],exp:[],edu:[],skills:[],langs:[],projects:[],links:[],skip:[]};
+ let cur='head';const S={head:[],summary:[],exp:[],edu:[],skills:[],langs:[],projects:[],links:[],certs:[],awards:[],vol:[],refs:[],ints:[],skip:[]};
  for(const l of lines){
   const k=secOf(l);
   if(k){cur=k;continue}
@@ -1405,18 +1406,25 @@ function parseCV(raw){
  const rest=[];
  for(const l0 of S.head){
   if(!l0.trim()){rest.push('');continue}
+  const contact=EMAIL.test(l0)||(PHONE.test(l0)&&(l0.match(PHONE)[0].replace(/\D/g,'').length>=8)&&!DATE.test(l0));let seenC=false;
   for(let piece of l0.split(/\s*[|•·]\s*|\s{3,}/)){
    piece=piece.trim();if(!piece)continue;
    let p=piece;
+   if(/^(date of birth|birth ?date|birthday|d\.?o\.?b\.?|age|nationality|religion|marital status|gender|sex|height|weight|military status)\b|^(วันเกิด|วัน\s*\/?\s*เดือน\s*\/?\s*ปี\s*เกิด|อายุ|สัญชาติ|เชื้อชาติ|ศาสนา|สถานภาพ|เพศ|ส่วนสูง|น้ำหนัก|สถานะทางทหาร)/i.test(p)){if(!out.left.includes('personal'))out.left.push('personal');continue}
+   {const m=p.match(/^(address|location|based in|ที่อยู่(?:ปัจจุบัน)?)\s*[:：]?\s*(.+)$/i);if(m&&!EMAIL.test(p)){if(!out.city)out.city=m[2].trim();continue}}
+   {const m=p.match(/^(name|full name|ชื่อ\s*-?\s*(?:นามสกุล|สกุล)?)\s*[:：]\s*(.+)$/i);if(m){if(!out.name)out.name=m[2].trim();continue}}
    const em=p.match(EMAIL);if(em){if(!out.email)out.email=em[0];p=p.replace(EMAIL,'').trim()}
    const us=p.match(URLR);if(us){us.forEach(u=>addLink(u));p=p.replace(URLR,'').trim()}
-   const ph=DATE.test(p)||/^\W*(?:19|20)\d{2}\W*$/.test(p)?null:p.match(PHONE);if(ph&&ph[0].replace(/\D/g,'').length>=8){if(!out.phone)out.phone=ph[0].trim();p=p.replace(PHONE,'').trim()}
-   p=p.replace(/^(email|e-mail|phone|tel|mobile|web|website|linkedin|github|portfolio)\s*[:：]\s*/i,'').replace(/^[-,:;\s]+|[-,:;\s]+$/g,'');
+   const ph=DATE.test(p)||/^\W*(?:19|20|25)\d{2}\W*$/.test(p)?null:p.match(PHONE);if(ph&&ph[0].replace(/\D/g,'').length>=8){if(!out.phone)out.phone=ph[0].trim();p=p.replace(PHONE,'').trim()}
+   if(em||us||ph)seenC=true;
+   if(em||us||ph)p=p.replace(/(?:^|\s)(email|e-mail|phone|tel|telephone|mobile|cell|web|website|line(?: id)?|โทร|โทรศัพท์|เบอร์โทร(?:ศัพท์)?|มือถือ|อีเมล์?|เว็บไซต์)\s*[:：.]?(?=\s|$)/gi,' ').trim();
+   p=p.replace(/^(email|e-mail|phone|tel|telephone|mobile|cell|web|website|linkedin|github|portfolio|line(?: id)?|โทร|โทรศัพท์|เบอร์โทร(?:ศัพท์)?|มือถือ|อีเมล์?|เว็บไซต์)\s*[:：.]?\s*/i,'').replace(/^(email|e-mail|phone|tel|mobile|โทร|โทรศัพท์|เบอร์โทร|มือถือ|อีเมล์?)$/i,'').replace(/^[-,:;\s]+|[-,:;\s]+$/g,'');
+   if(p&&contact&&!out.city&&(seenC||rest.filter(Boolean).length>=2)&&p.length<=40&&!/\d/.test(p)&&p.split(/\s+/).length<=4&&!DEG.test(p)){out.city=p;continue}
    if(p)rest.push(p);
   }
  }
  const R=rest.filter(Boolean);const left=[];
- const ONLYD=new RegExp('^\\W*(?:'+MON+'\\s+)?'+YR+'(?:\\s*(?:-|–|—|to)\\s*(?:(?:'+MON+'\\s+)?'+YR+'|present|now|current|ongoing))?\\W*$','i');
+ const ONLYD=new RegExp('^\\W*(?:'+MON+'\\s*)?'+YR+'(?:\\s*(?:-|–|—|~|to|until|ถึง)\\s*(?:(?:'+MON+'\\s*)?'+YR+'|present|now|current|ongoing|till date|to date|today|(?:ถึง\\s*)?ปัจจุบัน))?\\W*$','i');
  let last='';
  for(const l of R){
   if(last&&ONLYD.test(l)){S[last].push(l);continue}
@@ -1430,23 +1438,24 @@ function parseCV(raw){
  for(let i=0;i<left.length;i++){const l=left[i];if(!out.city&&/^[A-Za-z\u0E00-\u0E7F .'-]+,\s*[A-Za-z\u0E00-\u0E7F .'-]+$/.test(l)&&l.length<=40){out.city=l;left.splice(i,1);break}}
  /* summary */
  const sm=S.summary.filter(Boolean).join(' ').trim()||left.join(' ').trim();
- if(sm)out.summary=sm.length>600?sm.slice(0,600).replace(/\s+\S*$/,'')+'…':sm;
+ if(sm)out.summary=sm.length>2500?sm.slice(0,2500).replace(/\s+\S*$/,'')+'…':sm;
  /* skills */
  const seen=new Set();
- S.skills.join('\n').split(/[,;\n•·|]+|\s{2,}/).forEach(t=>{t=t.replace(BUL,'').trim();const k=t.toLowerCase();if(t&&t.length<=40&&!seen.has(k)){seen.add(k);out.skills.push(t)}});
- out.skills=out.skills.slice(0,14);
+ S.skills.map(l=>{l=l.replace(BUL,'');const m=l.match(/^([^,:：]{2,32})\s*[:：]\s*(.+)$/);return m&&/[,;|•·]/.test(m[2])?m[2]:l}).join('\n').split(/[,;\n•·|]+|\s{2,}/).forEach(t=>{t=t.replace(BUL,'').trim();if(t.length>60)t=t.split(/\s[–—-]\s|:\s/)[0].trim();const k=t.toLowerCase();if(t&&t.length<=60&&!seen.has(k)){seen.add(k);out.skills.push(t)}});
+ out.skills=out.skills.slice(0,40);
  /* languages */
- const CODE=[[/native|mother\s*tongue|เจ้าของภาษา/i,'Native'],[/bilingual|สองภาษา/i,'Bilingual'],[/\b(c2|proficien\w*|fluent|mastery)\b/i,'C2'],[/\b(c1|advanced)\b|ขั้นสูง/i,'C1'],[/\b(b2|upper[- ]?intermediate)\b/i,'B2'],[/\b(b1|intermediate|conversational)\b/i,'B1'],[/\b(a2|elementary|basic)\b/i,'A2'],[/\b(a1|beginner)\b/i,'A1']];
+ const CODE=[[/native|mother\s*tongue|เจ้าของภาษา/i,'Native'],[/bilingual|สองภาษา/i,'Bilingual'],[/\b(c2|proficien\w*|fluent|mastery)\b/i,'C2'],[/\b(c1|advanced|very good|excellent)\b|ขั้นสูง|ดีมาก/i,'C1'],[/\b(good)\b|ดี/i,'B2'],[/\b(fair)\b|พอใช้|ปานกลาง/i,'B1'],[/พื้นฐาน/i,'A2'],[/\b(b2|upper[- ]?intermediate)\b/i,'B2'],[/\b(b1|intermediate|conversational)\b/i,'B1'],[/\b(a2|elementary|basic)\b/i,'A2'],[/\b(a1|beginner)\b/i,'A1']];
  S.langs.join('\n').split(/\n|;|,(?![^()]*\))/).forEach(t=>{t=t.replace(BUL,'').trim();if(!t)return;let lv='';for(const[re,c]of CODE){if(re.test(t)){lv=c;break}}const nm=t.replace(/\(.*?\)/g,'').replace(/[-–—:|]\s*.*$/,'').replace(/\b(native|mother\s*tongue|bilingual|proficient|fluent|advanced|upper[- ]?intermediate|intermediate|conversational|elementary|basic|beginner|[abc][12])\b/ig,'').replace(/[()]/g,'').trim();if(nm&&nm.length<=30&&!out.langs.some(x=>x.name.toLowerCase()===nm.toLowerCase()))out.langs.push({name:nm,level:lv})});
- out.langs=out.langs.slice(0,8);
+ out.langs=out.langs.slice(0,12);
  /* links section */
  S.links.forEach(l=>{if(!l.trim())return;const m=l.match(/^(.{1,24}?)\s*[:：]\s*(\S+)$/);const us=l.match(URLR);if(m&&/\./.test(m[2]))addLink(m[2],m[1].trim());else if(us)us.forEach(u=>addLink(u));const em=l.match(EMAIL);if(em&&!out.email)out.email=em[0]});
+ const expOf=XL=>{
  const seqExp=()=>{
  const mk=()=>({role:'',company:'',from:'',to:'',city:'',bullets:[],_h:[]});
  let e=null;const list=[];
  const flush=()=>{if(!e)return;const h=e._h;delete e._h;if(h.length>=2){e.role=h[0];e.company=h[1]}else if(h.length===1){const p=h[0].split(/\s+(?:at|@)\s+|\s+[–—|]\s+|\s+-\s+|,\s+/i);e.role=(p[0]||'').trim();e.company=(p.slice(1).join(', ')||'').trim()}if(!e.bullets.length)e.bullets=[''];if(e.role||e.company||e.from)list.push(e);e=null};
  let blank=false;
- for(const l0 of S.exp){
+ for(const l0 of XL){
   const l=l0.trim();
   if(!l){blank=true;continue}
   const isB=BUL.test(l);const t=l.replace(BUL,'').trim();
@@ -1466,7 +1475,7 @@ function parseCV(raw){
  const hdr=hl=>{const e={role:'',company:'',from:'',to:'',city:'',bullets:[]};const h=[];
   hl.forEach(t=>{const dm=t.match(DATE);let x=t;if(dm){e.from=yr(dm[1]);e.to=yr(dm[2])||'Now';x=t.replace(DATE,'').replace(/[()|,–—-]+\s*$/,'').replace(/^\s*[()|,–—-]+/,'').trim()}if(x)h.push(x)});
   if(h.length>=2){e.role=h[0];e.company=h[1];if(h[2]&&h[2].length<=40)e.city=h[2]}
-  else if(h.length===1){const p=h[0].split(/\s+(?:at|@)\s+|\s+[–—|]\s+|\s+-\s+|,\s+/i);e.role=(p[0]||'').trim();e.company=(p.slice(1).join(', ')||'').trim()}
+  else if(h.length===1){let p=h[0].split(/\s+(?:at|@)\s+|\s+[–—|]\s+|\s+-\s+|,\s+/i);if(p.length<2){const m=h[0].match(THORG);if(m)p=[m[1],m[2]]}e.role=(p[0]||'').trim();e.company=(p.slice(1).join(', ')||'').trim()}
   return e};
  const cleanB=a=>a.map(x=>x.replace(BUL,'').trim()).filter(Boolean);
  const blockEntry=b=>{const lead=[];let i=0;while(i<b.length&&!BUL.test(b[i])){lead.push(b[i]);i++}const rest=b.slice(i);let hl,body;
@@ -1477,50 +1486,94 @@ function parseCV(raw){
   const st=D.map((d,k)=>{let s0=d;const inl=L[d].replace(DATE,'').replace(/[()|,–—\s-]+/g,'').length>0;const lim=k?D[k-1]:-1;let mx=inl?0:2;while(mx>0&&s0-1>lim&&!BUL.test(L[s0-1])&&!DATE.test(L[s0-1])&&L[s0-1].length<=80){s0--;mx--}return s0});
   return D.map((d,k)=>{const seg=L.slice(st[k],k+1<D.length?st[k+1]:L.length);let he=d-st[k]+1;const inl=L[d].replace(DATE,'').replace(/[()|,–—\s-]+/g,'').length>0;
    if(inl&&seg[he]&&!BUL.test(seg[he])&&!DATE.test(seg[he])&&seg[he].length<=60&&(seg[he+1]===undefined||BUL.test(seg[he+1])))he++;
+   if(!inl&&st[k]===d)while(he<3&&seg[he]&&!BUL.test(seg[he])&&!DATE.test(seg[he])&&seg[he].length<=80)he++;
    const e=hdr(seg.slice(0,he));e.bullets=cleanB(seg.slice(he));return e})};
- let ents=[];{const blocks=[];let cb=[];S.exp.forEach(l=>{const t=l.trim();if(!t){if(cb.length)blocks.push(cb);cb=[]}else cb.push(t)});if(cb.length)blocks.push(cb);
+ let ents=[];{const blocks=[];let cb=[];XL.forEach(l=>{const t=l.trim();if(!t){if(cb.length)blocks.push(cb);cb=[]}else cb.push(t)});if(cb.length)blocks.push(cb);
   const hasD=b=>b.some(l=>!BUL.test(l)&&DATE.test(l));const isHead=b=>!BUL.test(b[0])&&(hasD(b)||(b.length>1&&b.slice(1).some(l=>BUL.test(l))));
   const heads=blocks.filter(isHead).length;
   const byBlocks=()=>{const r=[];blocks.forEach(b=>{if(isHead(b))r.push(blockEntry(b));else if(r.length)r[r.length-1].bullets.push(...cleanB(b))});return r};
   if(blocks.length&&heads>=2&&heads>=blocks.length-1)ents=byBlocks();
   else{const an=anchored(blocks.flat());if(an&&an.length)ents=an;else if(blocks.length>1&&heads>=1)ents=byBlocks();else ents=seqExp()}}
- out.exp=ents.filter(e=>e.role||e.company||e.from).slice(0,10);
+ return ents.filter(e=>e.role||e.company||e.from)};
+ out.exp=expOf(S.exp).slice(0,20);out.vol=expOf(S.vol).slice(0,10);
  /* education */
  const eduL=S.edu.map(x=>x.trim()).filter(Boolean);
  let groups=[],g=[];S.edu.forEach(l=>{if(!l.trim()){if(g.length)groups.push(g);g=[]}else g.push(l.trim().replace(BUL,''))});if(g.length)groups.push(g);
  if(groups.length===1&&groups[0].length>1&&groups[0].every(x=>DEG.test(x)||SCH.test(x)||/\d{4}/.test(x))){const only=groups[0];const dg=only.filter(x=>DEG.test(x));if(dg.length>1)groups=only.map(x=>[x])}
  groups=groups.flatMap(g=>{const di=g.map((x,i)=>DEG.test(x)?i:-1).filter(i=>i>=0);if(di.length<2)return[g];return di.map((d0,k)=>g.slice(k?d0:0,k+1<di.length?di[k+1]:g.length))});
- groups.forEach(gr=>{const txt=gr.join(' ');const dmm=txt.match(DATE),ys=txt.match(/(?:19|20)\d{2}/g);const year=dmm?(yr(dmm[1])+' – '+(yr(dmm[2])||'Now')):(ys?ys[ys.length-1]:'');
-  const clean=gr.map(x=>x.replace(DATE,'').replace(/\b(?:19|20)\d{2}\b/g,'').replace(/[()|,–—-]+\s*$/,'').trim()).filter(Boolean).flatMap(x=>DEG.test(x)&&SCH.test(x)?x.split(/\s*[,–—|]\s*|\s+at\s+/).map(y=>y.trim()).filter(Boolean):[x]);
+ groups.forEach(gr=>{const txt=gr.join(' ');const dmm=txt.match(DATE),ys=txt.match(/(?:19|20|25)\d{2}/g);const year=dmm?(yr(dmm[1])+' – '+(yr(dmm[2])||'Now')):(ys?ys[ys.length-1]:'');
+  const clean=gr.map(x=>x.replace(DATE,'').replace(/\b(?:19|20|25)\d{2}\b/g,'').replace(/[()|,–—-]+\s*$/,'').trim()).filter(Boolean).flatMap(x=>DEG.test(x)&&SCH.test(x)?x.split(/\s*[,–—|]\s*|\s+at\s+|\s+(?=มหาวิทยาลัย|วิทยาลัย|โรงเรียน|สถาบัน)/).map(y=>y.trim()).filter(Boolean):[x]);
   let degree=clean.find(x=>DEG.test(x)&&!SCH.test(x))||clean.find(x=>!SCH.test(x))||'';
   let school=clean.find(x=>SCH.test(x))||clean.find(x=>x!==degree)||'';
   if(degree===school)school='';
   const note=clean.filter(x=>x!==degree&&x!==school).join(' · ');
   if(degree||school||year)out.edu.push({degree,school,year,note})});
- out.edu=out.edu.slice(0,4);
+ out.edu=out.edu.slice(0,12);
  /* projects */
  let pg=[],pc=[];S.projects.forEach(l=>{if(!l.trim()){if(pc.length)pg.push(pc);pc=[]}else pc.push(l.trim())});if(pc.length)pg.push(pc);
  if(pg.length===1&&pg[0].length>1&&pg[0].every(x=>x.length<=90&&(!!x.match(URLR)||/\s[–—-]\s|:\s/.test(x))))pg=pg[0].map(x=>[x]);
  pg.forEach(gr=>{const us=gr.join(' ').match(URLR);const link=us?cleanU(us[0]):'';const ls=gr.map(x=>x.replace(BUL,'').replace(URLR,'').replace(/[:–—|-]\s*$/,'').trim()).filter(Boolean);
   let name=ls[0]||'',desc=ls.slice(1).join(' ');const sp=name.match(/^(.{2,40}?)\s*[:–—-]\s+(.+)$/);if(sp&&!desc){name=sp[1];desc=sp[2]}
   if(name)out.projects.push({name,link,desc:desc.slice(0,220)})});
- out.projects=out.projects.slice(0,4);
+ out.projects=out.projects.slice(0,12);
+ /* certificates, courses, licences: one per line (or per group) -> name, issuer, year */
+ /* items of a list section: blank lines split them when the CV uses blank lines; otherwise one line each, with a year-only or lower-case line kept with the line above */
+ const itemsOf=L=>{const T=L.map(l=>l.trim());while(T.length&&!T[T.length-1])T.pop();while(T.length&&!T[0])T.shift();
+  const blocks=[];let c=[];T.forEach(t=>{if(!t){if(c.length)blocks.push(c);c=[]}else c.push(t)});if(c.length)blocks.push(c);
+  if(blocks.length>1&&blocks.every(b=>b.length<=4&&!b.slice(1).some(x=>BUL.test(x))))return blocks.map(b=>b.map(x=>x.replace(BUL,'').trim()));
+  const g=[];T.forEach(t=>{if(!t)return;const x=t.replace(BUL,'').trim();if(g.length&&!BUL.test(t)&&(/^\W*(?:(?:19|20|25)\d{2}|[a-z\u0E00-\u0E7F][^A-Z]{0,30}$)/.test(x)&&/^\W*(?:19|20|25)\d{2}|^[a-z]/.test(x)))g[g.length-1].push(x);else g.push([x])});return g};
+ itemsOf(S.certs).forEach(gr=>{const txt=gr.join(' · ');const dm=txt.match(DATE),ys=txt.match(/(?:19|20|25)\d{2}/g);const year=dm?(yr(dm[1])+' – '+(yr(dm[2])||'Now')):(ys?ys[ys.length-1]:'');
+  const parts=txt.replace(DATE,'').replace(/\(?\b(?:19|20|25)\d{2}\b\)?/g,'').split(/\s+[–—|·-]\s+|\s*·\s*|,\s+(?=[A-Z\u0E00-\u0E7F])|\s+by\s+|\s+from\s+|\s+โดย\s+|\s*\|\s*/i).map(x=>x.replace(/\(\s*\)/g,'').replace(/^[\s,:;–—-]+|[\s,:;–—-]+$/g,'').replace(/^\((.*)\)$/,'$1').replace(/^\(([^)]*)$/,'$1').replace(/^([^(]*)\)$/,'$1').trim()).filter(Boolean);
+  if(parts[0])out.certs.push({name:parts[0],issuer:parts.slice(1).join(', '),year})});
+ /* awards and honours -> name + short note */
+ itemsOf(S.awards).forEach(gr=>{let name=gr[0],desc=gr.slice(1).join(' ');const sp=name.match(/^(.{2,70}?)\s+[–—:-]\s+(.+)$/);if(sp&&!desc){name=sp[1];desc=sp[2]}if(name)out.awards.push({name,desc})});
+ /* references: a blank line starts the next person */
+ {const g=[];let c=[];S.refs.forEach(l=>{const t=l.trim().replace(BUL,'');if(!t){if(c.length)g.push(c);c=[];return}if(/available (up)?on request|ให้ได้เมื่อ|ตามคำขอ/i.test(t))return;c.push(t)});if(c.length)g.push(c);
+  g.forEach(gr=>{const r={name:'',role:'',company:'',addr:'',email:''};const rest=[];gr.forEach(x=>{const em=x.match(EMAIL);if(em&&!r.email){r.email=em[0];x=x.replace(EMAIL,'')}const ph=x.match(PHONE);if(ph&&ph[0].replace(/\D/g,'').length>=8){r.addr=(r.addr?r.addr+' · ':'')+ph[0].trim();x=x.replace(PHONE,'')}x=x.replace(/^(email|e-mail|phone|tel|mobile|โทร|อีเมล์?)\s*[:：]?\s*/i,'').replace(/^[\s,:;|·–—-]+|[\s,:;|·–—-]+$/g,'');if(x)rest.push(...x.split(/\s*[|·]\s*|,\s+(?=[A-Z\u0E00-\u0E7F])/).filter(Boolean))});
+   r.name=rest.shift()||'';r.role=rest.shift()||'';r.company=rest.shift()||'';if(rest.length)r.addr=[...rest,r.addr].filter(Boolean).join(' · ');if(r.name)out.refs.push(r)})}
+ out.refs=out.refs.slice(0,4);
+ /* interests */
+ S.ints.join('\n').split(/[,;\n•·|]+/).forEach(t=>{t=t.replace(BUL,'').trim();if(t)out.ints.push(t)});
  return out;
+
 }
+let impFresh=false,impPhotoGot='';
 $('#go').onclick=()=>{
- const raw=$('#raw').value.trim(),st=$('#st');if(!raw){st.textContent='Paste your details first.';return}
- let r;try{r=parseCV(raw)}catch(e){st.textContent='Could not read that text. Try adding headings like Experience, Education, Skills.';return}
- const s=v=>typeof v==='string'?v:'';let n=0;
- ['name','title','summary','email','phone','city','site'].forEach(k=>{if(s(r[k])){S[k]=r[k];n++}});
- if(r.skills.length){S.skills=r.skills;n++}
- if(r.exp.length){S.exp=r.exp.map(e=>({role:e.role,company:e.company,from:e.from,to:e.to,city:e.city,bullets:e.bullets.length?e.bullets:['']}));n++}
- if(r.edu.length){S.edu=r.edu;n++}
- if(r.links.length){S.links=r.links;n++}
- if(r.langs&&r.langs.length){S.langs=r.langs;n++}
- if(r.projects.length){S.projects=r.projects.map((p,i)=>({name:p.name,link:p.link,desc:p.desc,img:(S.projects[i]||{}).img}));n++}
- if(!n){st.textContent='I could not find anything to fill. Try adding headings like Experience, Education, Skills.';return}
- const bits=[];if(r.exp.length)bits.push(r.exp.length+' job'+(r.exp.length>1?'s':''));if(r.edu.length)bits.push(r.edu.length+' education');if(r.skills.length)bits.push(r.skills.length+' skills');if(r.langs&&r.langs.length)bits.push(r.langs.length+' languages');if(r.projects.length)bits.push(r.projects.length+' projects');if(r.links.length)bits.push(r.links.length+' links');save();render();st.textContent='Filled: '+(bits.join(', ')||'basic details')+'. Review it in Edit mode.';
- setTimeout(()=>$('#mAi').classList.remove('show'),2200);
+ const raw=$('#raw').value.trim(),st=$('#st'),fresh=impFresh;impFresh=false;
+ const iT=(en,th)=>LANG==='th'?th:en;
+ if(!raw){st.textContent=iT('Paste your details first.','วางข้อมูลของคุณก่อนนะคะ');return}
+ let r;try{r=parseCV(raw);r.photo=fresh?impPhotoGot:'';impPhotoGot=''}catch(e){impPhotoGot='';st.textContent=iT('Could not read that text. Try adding headings like Experience, Education, Skills.','อ่านข้อความนี้ไม่ได้ ลองใส่หัวข้ออย่าง ประสบการณ์ การศึกษา ทักษะ นะคะ');return}
+ const s=v=>typeof v==='string'?v:'';
+ const any=['name','title','summary','email','phone','city','site'].some(k=>s(r[k]))||['skills','exp','edu','langs','projects','links','certs','awards','vol','refs','ints'].some(k=>r[k].length);
+ if(!any){st.textContent=iT('I could not find anything to fill. Try adding headings like Experience, Education, Skills.','ไม่เจอข้อมูลที่ใส่ได้ ลองใส่หัวข้ออย่าง ประสบการณ์ การศึกษา ทักษะ นะคะ');return}
+ const prev=JSON.stringify(S),d=D0();
+ S.titles=S.titles||{};S.hide=S.hide||{};
+ if(fresh){['name','title','summary','email','phone','city','site'].forEach(k=>S[k]='');['skills','exp','edu','projects','links','langs','refs'].forEach(k=>S[k]=[]);['exp','edu','projects'].forEach(k=>delete S.titles[k])}
+ ['name','title','summary','email','phone','city','site'].forEach(k=>{if(s(r[k]))S[k]=r[k]});
+ if(r.ints.length){const it=iT('Interests: ','ความสนใจ: ')+r.ints.join(', ');S.summary=S.summary?S.summary+'\n'+it:it}
+ if(r.skills.length)S.skills=r.skills;
+ const ex=r.exp.concat(r.vol).map(e=>({role:e.role,company:e.company,from:e.from,to:e.to,city:e.city,bullets:e.bullets.length?e.bullets:['']}));
+ if(ex.length)S.exp=ex;
+ const ed=r.edu.concat(r.certs.map(c=>({degree:c.name,school:c.issuer,year:c.year,note:''})));
+ if(ed.length){S.edu=ed;if(r.certs.length)S.titles.edu=r.edu.length?iT('Education & certificates','การศึกษาและใบรับรอง'):iT('Certificates','ใบรับรอง')}
+ const pj=r.projects.map((p,i)=>({name:p.name,link:p.link,desc:p.desc,img:fresh?undefined:(S.projects[i]||{}).img})).concat(r.awards.map(a=>({name:a.name,link:'',desc:a.desc})));
+ if(pj.length){S.projects=pj;if(r.awards.length)S.titles.projects=r.projects.length?iT('Projects & awards','ผลงานและรางวัล'):iT('Awards','รางวัล')}
+ if(r.links.length)S.links=r.links;
+ if(r.langs&&r.langs.length)S.langs=r.langs;
+ if(r.refs.length)S.refs=r.refs;
+ /* show every section and contact line that now has something in it */
+ [['summary',S.summary],['email',S.email],['phone',S.phone],['city',S.city],['site',S.site],['skills',r.skills.length],['exp',ex.length],['edu',ed.length],['projects',pj.length],['links',r.links.length],['langs',r.langs.length],['refs',r.refs.length]].forEach(([k,v])=>{if(v)delete S.hide[k]});
+ if(fresh)['skills','exp','edu','projects','links','langs'].forEach(k=>{if(!S[k].length)S[k]=d[k]});
+ if(r.photo&&(fresh||!S.photo))S.photo=r.photo;
+ const n=(c,en,th)=>c?c+' '+iT(en+(c>1&&!/s$/.test(en)?'s':''),th):'';
+ const bits=[n(r.exp.length,'job','งาน'),n(r.vol.length,'activity','กิจกรรม').replace('activitys','activities'),n(r.edu.length,'education','การศึกษา'),n(r.certs.length,'certificate','ใบรับรอง'),n(r.awards.length,'award','รางวัล'),n(r.projects.length,'project','ผลงาน'),n(r.skills.length,'skill','ทักษะ'),n(r.langs.length,'language','ภาษา'),n(r.links.length,'link','ลิงก์'),n(r.refs.length,'reference','บุคคลอ้างอิง')].filter(Boolean);
+ if(r.photo)bits.push(iT('your photo','รูปของคุณ'));
+ save();render();
+ let msg=iT('Filled: ','ใส่แล้ว: ')+([iT('name and contact','ชื่อและข้อมูลติดต่อ')].concat(bits).join(', '))+'. '+iT('Check it over on your CV.','ลองตรวจดูบน CV นะคะ');
+ if(r.left.includes('personal'))msg+=' '+iT('Personal details like birthday or nationality are left out, since the CV has no place for them.','ข้อมูลส่วนตัว เช่น วันเกิด สัญชาติ ไม่ได้ใส่ เพราะ CV ไม่มีช่องสำหรับข้อมูลนี้');
+ st.textContent=msg;
+ if(fresh&&typeof undoToast==='function')undoToast(iT('Your CV was filled from the file','ใส่ข้อมูลจากไฟล์ลง CV แล้ว'),()=>{S=JSON.parse(prev);save();render()});
+ setTimeout(()=>$('#mAi').classList.remove('show'),fresh?4500:2200);
 };
 
 /* ===== Import a CV file: PDF, Word (.docx), text or a photo. Read in the browser, then filled by parseCV ===== */
@@ -1529,20 +1582,35 @@ const impLib=(()=>{const c={};return u=>c[u]||(c[u]=new Promise((ok,no)=>{const 
 const iT=(en,th)=>LANG==='th'?th:en;
 /* PDF text pieces -> lines, in the order the PDF stores them (keeps two-column CVs in reading order) */
 function pdfLinesOf(items){
- const out=[];let line='',py=null,pe=null,ph=10,px=0,pxe=0;
- const push=()=>{if(line.trim())out.push(line.replace(/\s+/g,' ').trim());line=''};
+ const BU=/^\s*[-•*–·▪●◦‣\uf0b7\uf0a7\uf076\uf0d8\uf0fc\uf06c\uf09f➢➤►▸■□◆◇○✓✔❖→]+\s*/;
+ const L=[];let cur=null,py=null,ph=10,px=0,pxe=0;
+ const push=()=>{if(cur&&cur.t.trim()){cur.t=cur.t.replace(/\s+/g,' ').trim();L.push(cur)}cur=null};
+ const gap=()=>{if(L.length&&L[L.length-1].t!=='')L.push({t:''})};
  for(const it of items){
   if(!it||typeof it.str!=='string')continue;
   const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||it.height||ph,w=it.width||0;
   if(!it.str.trim()){if(it.hasEOL){push();py=null}continue}
-  if(py===null){if(out.length&&pe!==null&&ph&&Math.abs(y-pe)>ph*1.9&&out[out.length-1]!=='')out.push('');line=it.str}
-  else{const dy=Math.abs(y-py);
-   if(dy>Math.max(h,ph)*0.55||x<px-2){push();if(dy>Math.max(h,ph)*1.9&&out[out.length-1]!=='')out.push('');line=it.str}
-   else line+=(x-pxe>Math.max(h,ph)*0.18&&!/\s$/.test(line)?' ':'')+it.str}
-  py=y;pe=y;ph=h;px=x;pxe=x+w;
+  const dy=py===null?0:Math.abs(y-py),big=Math.max(h,ph);
+  if(py===null||dy>big*0.55||x<px-2){
+   const brk=py!==null&&dy>big*1.9;push();if(brk)gap();
+   const bm=it.str.match(BU);cur={t:it.str,x0:x,xt:bm?(it.str.replace(BU,'').trim()?x+w*bm[0].length/it.str.length:null):x,h,y};
+  }else{
+   if(cur.xt===null)cur.xt=x;
+   const th=/[\u0E00-\u0E7F]$/.test(cur.t)&&/^[\u0E00-\u0E7F]/.test(it.str);
+   cur.t+=(x-pxe>big*(th?0.45:0.18)&&!/\s$/.test(cur.t)?' ':'')+it.str}
+  py=y;ph=h;px=x;pxe=x+w;
   if(it.hasEOL){push();py=null}
  }
- push();while(out.length&&out[out.length-1]==='')out.pop();return out}
+ push();
+ /* join lines that only wrapped: the next line starts where the text of a bullet started, not at the bullet */
+ const out=[];let prev=null;
+ for(const l of L){
+  if(l.t===''){out.push('');prev=null;continue}
+  const isB=BU.test(l.t);
+  if(prev&&!isB&&prev.bul&&Math.abs(l.x0-prev.xt)<=Math.max(3,l.h*.6)&&l.x0>prev.x0+2&&Math.abs(prev.y-l.y)<=Math.max(l.h,prev.h)*1.7){out[out.length-1]+=(/[\u0E00-\u0E7F]$/.test(out[out.length-1])&&/^[\u0E00-\u0E7F]/.test(l.t)?'':' ')+l.t;prev.y=l.y;continue}
+  out.push(l.t);prev={bul:isB,x0:l.x0,xt:l.xt==null?l.x0:l.xt,y:l.y,h:l.h};
+ }
+ while(out.length&&out[out.length-1]==='')out.pop();return out}
 /* Word HTML (from mammoth) -> lines */
 function docLinesOf(html){
  const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html'),out=[];
@@ -1558,13 +1626,22 @@ async function impOCR(srcs,st){
  await impLib(IMPL.ocr);
  const w=await Tesseract.createWorker(['eng','tha'],1,{logger:m=>{if(m.status==='recognizing text')st.textContent=iT('Reading the photo… ','กำลังอ่านรูป… ')+Math.round((m.progress||0)*100)+'%'}});
  try{let t='';for(const s of srcs)t+=(await w.recognize(s)).data.text+'\n\n';return t.replace(/[ \t]+\n/g,'\n')}finally{w.terminate()}}
+/* the first portrait-like picture in a Word file becomes the CV photo (cropped square, kept small) */
+async function impPhotoOf(html){
+ const srcs=[...html.matchAll(/<img[^>]+src="(data:image\/(?:png|jpe?g|gif|webp);base64,[^"]+)"/g)].map(m=>m[1]).slice(0,6);
+ for(const src of srcs){try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;if(w<90||h<90||ar<.55||ar>1.6)continue;
+  const sz=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=Math.min(600,sz);c.getContext('2d').drawImage(im,(w-sz)/2,Math.max(0,(h-sz)/2-(h>w?(h-sz)*.2:0)),sz,sz,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.88)}catch(e){}}
+ return ''}
+const uErr=m=>Object.assign(new Error(m),{user:1});
 async function impRead(f,st){
  const n=(f.name||'').toLowerCase(),ty=f.type||'';
- if(/\.(doc|pages|odt)$/.test(n))throw new Error(iT('I can\'t read old Word (.doc) or Pages files. Open it and save it as .docx or PDF, then try again.','ยังอ่านไฟล์ Word แบบเก่า (.doc) หรือไฟล์ Pages ไม่ได้ ลองเปิดไฟล์แล้วบันทึกเป็น .docx หรือ PDF แล้วลองใหม่นะคะ'));
+ if(/\.(doc|pages|odt)$/.test(n))throw uErr(iT('I can\'t read old Word (.doc) or Pages files. Open it and save it as .docx or PDF, then try again.','ยังอ่านไฟล์ Word แบบเก่า (.doc) หรือไฟล์ Pages ไม่ได้ ลองเปิดไฟล์แล้วบันทึกเป็น .docx หรือ PDF แล้วลองใหม่นะคะ'));
  if(/\.(txt|md|rtf)$/.test(n)||ty.startsWith('text/')){let t=await f.text();if(/\.rtf$/.test(n))t=t.replace(/\\par[d]?/g,'\n').replace(/\{\\[^{}]*\}|\\[a-z]+-?\d* ?|[{}]/g,'');return t}
  if(/\.docx$/.test(n)||ty.includes('wordprocessingml')){
   st.textContent=iT('Reading your Word file…','กำลังอ่านไฟล์ Word…');await impLib(IMPL.docx);
-  const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});return docLinesOf(r.value).join('\n')}
+  const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});impPhotoGot=await impPhotoOf(r.value);return docLinesOf(r.value).join('\n')}
  if(/\.pdf$/.test(n)||ty==='application/pdf'){
   st.textContent=iT('Reading your PDF…','กำลังอ่าน PDF…');await impLib(IMPL.pdf);
   pdfjsLib.GlobalWorkerOptions.workerSrc=IMPL.pdfw;
@@ -1577,17 +1654,17 @@ async function impRead(f,st){
   const imgs=[];for(let i=1;i<=Math.min(pdf.numPages,3);i++){const pg=await pdf.getPage(i);const v=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;imgs.push(c)}
   return impOCR(imgs,st)}
  if(ty.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|heic)$/.test(n)){
-  if(/heic/.test(ty)||/\.heic$/.test(n))throw new Error(iT('I can\'t read HEIC photos. Send it as a JPG or PNG, or take a screenshot of it.','ยังอ่านรูปแบบ HEIC ไม่ได้ ลองส่งเป็น JPG หรือ PNG หรือแคปหน้าจอรูปนั้นแทนนะคะ'));
+  if(/heic/.test(ty)||/\.heic$/.test(n))throw uErr(iT('I can\'t read HEIC photos. Send it as a JPG or PNG, or take a screenshot of it.','ยังอ่านรูปแบบ HEIC ไม่ได้ ลองส่งเป็น JPG หรือ PNG หรือแคปหน้าจอรูปนั้นแทนนะคะ'));
   st.textContent=iT('Getting ready to read the photo…','กำลังเตรียมอ่านรูป…');return impOCR([f],st)}
- throw new Error(iT('I can read PDF, Word (.docx), text files and photos. Try one of those.','อ่านได้เฉพาะ PDF, Word (.docx), ไฟล์ข้อความ และรูปถ่าย ลองใช้ไฟล์แบบนี้นะคะ'))}
+ throw uErr(iT('I can read PDF, Word (.docx), text files and photos. Try one of those.','อ่านได้เฉพาะ PDF, Word (.docx), ไฟล์ข้อความ และรูปถ่าย ลองใช้ไฟล์แบบนี้นะคะ'))}
 async function impFile(f){
  const st=$('#st'),b=$('#impB');if(!f)return;
  if(f.size>15*1024*1024){st.textContent=iT('That file is too big. Try one under 15 MB.','ไฟล์ใหญ่เกินไป ลองไฟล์ที่เล็กกว่า 15 MB นะคะ');return}
- b.disabled=true;
- try{const t=String(await impRead(f,st)||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+ b.disabled=true;impPhotoGot='';
+ try{const t=String(await impRead(f,st)||'').normalize('NFC').replace(/\u0e4d\u0e32/g,'\u0e33').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
   if(t.replace(/\s/g,'').length<10){st.textContent=iT('I couldn\'t find any text in that file. Try another file, or paste the text below.','ไม่เจอข้อความในไฟล์นี้ ลองไฟล์อื่น หรือวางข้อความด้านล่างแทนนะคะ');return}
-  $('#raw').value=t;$('#go').click();
- }catch(e){st.textContent=e&&e.message&&e.message!=='load'&&!/^[A-Z][a-zA-Z]+Error\b|worker|fetch|network/i.test(e.message)&&e.message.length>30?e.message:iT('I couldn\'t read that file. Check your internet and try again, or paste the text below.','อ่านไฟล์นี้ไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วลองใหม่ หรือวางข้อความด้านล่างแทนนะคะ')}
+  $('#raw').value=t;impFresh=true;$('#go').click();
+ }catch(e){st.textContent=e&&e.user?e.message:iT('I couldn\'t read that file. Check your internet and try again, or paste the text below.','อ่านไฟล์นี้ไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วลองใหม่ หรือวางข้อความด้านล่างแทนนะคะ')}
  finally{b.disabled=false;$('#impF').value=''}}
 $('#impB').onclick=()=>$('#impF').click();
 $('#impF').onchange=e=>impFile(e.target.files[0]);
