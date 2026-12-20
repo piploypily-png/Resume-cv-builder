@@ -1075,6 +1075,8 @@ body.wl{overflow:hidden}
 /* home page: look inside without an account */
 .wor{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:#8a90a2;font-size:12.5px}.wor:before,.wor:after{content:"";flex:1;height:1px;background:#e6e8ef}
 #wSkip{margin-top:6px}
+.wlook{display:inline-flex;align-items:center;gap:8px;margin:-8px 0 22px;padding:11px 18px;border-radius:999px;border:1.5px solid #f48fb1;background:#fff;color:#c2185b;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(214,69,122,.12)}
+.wlook:hover{background:#fff6f9}
 #wGuest{margin-top:8px}
 /* site font (the CV keeps its own font) */
 html.uif body,html.uif #welcome,html.uif .sheet,html.uif .dock,html.uif #toast,html.uif #utoast,html.uif #wBack{font-family:var(--uif),'Noto Sans Thai',system-ui,sans-serif}
@@ -1135,6 +1137,7 @@ html.uif :is(#welcome,.sheet,.dock) :is(button,input,select,textarea):not(.paper
 <section class="whero"><div class="wbox">
 <div class="wleft"><h1 class="wh" id="wH">Create your dream CV/Resume with CVBuilder 🤍</h1>
 <p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
+<button class="wlook" id="wLook" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Look inside first, no account needed</span></button>
 <ul class="wpts"><li>1 day free, everything unlocked</li><li>No card needed to start</li><li>Thai and English</li><li>Built by indie maker Piploy</li></ul></div>
 <div class="wcard"><form class="authf wform" id="wForm" onsubmit="return false"><input id="wN" placeholder="Your name" autocomplete="name" maxlength="50"><input id="wE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="wP" type="password" placeholder="Password (8 or more characters)" autocomplete="new-password" maxlength="200"><p class="aerr" id="wErr"></p>
 <button class="btn" id="wGo" type="submit">Start my free day</button></form>
@@ -2451,7 +2454,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   'Type right on the page, pick from 13 layouts and download a clean PDF.':'พิมพ์บน CV ได้เลย เลือกได้ 13 แบบ แล้วดาวน์โหลดเป็น PDF สวยๆ',
   'Your name':'ชื่อของคุณ','Password (8 or more characters)':'รหัสผ่าน (อย่างน้อย 8 ตัว)','Start my free day':'เริ่มใช้ฟรี 1 วัน',
   'New here? Create an account':'ยังไม่มีบัญชี? สมัครเลย','1 day free, then 129 ฿ a week. Cancel anytime.':'ฟรี 1 วัน จากนั้น 129 ฿ ต่อสัปดาห์ ยกเลิกได้ทุกเมื่อ',
-  'Look inside first':'ลองดูข้างในก่อน','or':'หรือ','No account needed to try the editor. To download a PDF, keep your CV in your account or get Pro, you make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF เก็บ CV ไว้ในบัญชี หรือสมัคร Pro ต้องสร้างบัญชีฟรีก่อน','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
+  'Look inside first':'ลองดูข้างในก่อน','Look inside first, no account needed':'ลองดูข้างในก่อน ไม่ต้องสมัคร','or':'หรือ','No account needed to try the editor. To download a PDF, keep your CV in your account or get Pro, you make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF เก็บ CV ไว้ในบัญชี หรือสมัคร Pro ต้องสร้างบัญชีฟรีก่อน','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
@@ -2470,6 +2473,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  function hide(){W.hidden=true;document.body.classList.remove('wl');$('#wBack').hidden=!out()}
  $('#wSwap').onclick=()=>setMode(mode==='signup'?'login':'signup');
  $('#wTopIn').onclick=e=>{e.preventDefault();setMode('login');W.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#wE').focus(),250)};
+ $('#wLook').onclick=()=>$('#wSkip').click();
  $('#wSkip').onclick=()=>{guest=true;hide();toast(LANG==='th'?'ลองดูได้เลย กด ‹ หน้าแรก เพื่อกลับไปสมัคร':'Have a look around. Tap ‹ Home to go back and sign up')};
  $('#wBack').onclick=()=>show(mode);
  const langT=()=>{$('#langT').textContent=LANG==='th'?'English':'ภาษาไทย'};langT();
