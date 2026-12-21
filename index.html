@@ -2373,18 +2373,33 @@ $('#cropOk').onclick=()=>{const sc=CR.base*CR.z,W=Math.min(800,Math.round(CR.bw/
 $('#cropNew').onclick=()=>{imgIdx=-1;$('#file').click()};
 $('#cropRm').onclick=()=>{delete S.photo;LS.del('cv-photo-src');save();render();$('#mCrop').classList.remove('show');toast('Photo removed')};
 
-/* ===== pinch with two fingers (or ctrl + scroll) to zoom the CV ===== */
-{let pz=null;const lbl=()=>{const t=Math.round(zoom*100)+'%';$('#zl').textContent=t};
+/* ===== pinch with two fingers (or ctrl + scroll) to zoom the CV =====
+   While the fingers move, the page is only scaled on the graphics card (no relayout), so it follows the fingers smoothly.
+   When the fingers lift, the new zoom is applied once and the spot under the fingers stays where it is. */
+{let pz=null,raf=0,wz=0,wx=0,wy=0;const lbl=()=>{const t=Math.round(zoom*100)+'%';$('#zl').textContent=t};
  const inUI=t=>t.closest&&t.closest('.modal,.dock,#bMore');
- function setZoom(z,mx,my){z=Math.round(Math.max(.5,Math.min(3,z))*100)/100;if(z===zoom)return;const se=document.scrollingElement,
-   rx=(se.scrollLeft+mx)/Math.max(1,se.scrollWidth),ry=(se.scrollTop+my)/Math.max(1,se.scrollHeight);
-  zoom=z;lbl();fit();se.scrollLeft=rx*se.scrollWidth-mx;se.scrollTop=ry*se.scrollHeight-my}
- document.addEventListener('touchstart',e=>{if(e.touches.length===2&&!inUI(e.target)){const [a,b]=e.touches;pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:zoom}}},{passive:true});
- document.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches;
-  setZoom(pz.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pz.d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)},{passive:false});
- document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
+ const clampZ=z=>Math.max(.5,Math.min(3,z));
+ const keep=(fn,mx,my,mx2,my2)=>{const st=$('#stage'),pp=$('#paper'),r0=st.getBoundingClientRect(),u=(mx-r0.left)/Math.max(1,r0.width),v=(my-r0.top)/Math.max(1,r0.height);
+  st.style.transition=pp.style.transition='none';   /* jump straight to the new size, so the spot under the fingers can be kept exactly */
+  fn();const r1=st.getBoundingClientRect();const dx=r1.left+u*r1.width-mx2,dy=r1.top+v*r1.height-my2,sc=document.querySelector('.scroll');   /* sideways scrolling happens in .scroll, up and down in the page */
+  if(sc&&sc.scrollWidth>sc.clientWidth){sc.scrollLeft+=dx;scrollBy(0,dy)}else scrollBy(dx,dy);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{st.style.transition=pp.style.transition=''}))};
+ function setZoom(z,mx,my){z=Math.round(clampZ(z)*100)/100;if(z===zoom)return;keep(()=>{zoom=z;lbl();fit()},mx,my,mx,my)}
+ const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2],dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ document.addEventListener('touchstart',e=>{if(e.touches.length!==2||inUI(e.target))return;const st=$('#stage'),r=st.getBoundingClientRect(),[mx,my]=mid(e.touches);
+  pz={d:dist(e.touches),z:zoom,mx,my,k:1,tx:0,ty:0,r};st.style.transformOrigin=(mx-r.left)+'px '+(my-r.top)+'px';st.style.willChange='transform'},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const [mx,my]=mid(e.touches);
+  pz.k=clampZ(pz.z*dist(e.touches)/pz.d)/pz.z;pz.tx=mx-pz.mx;pz.ty=my-pz.my;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!pz)return;$('#stage').style.transform=`translate3d(${pz.tx}px,${pz.ty}px,0) scale(${pz.k})`;$('#zl').textContent=Math.round(pz.z*pz.k*100)+'%'})},{passive:false});
+ const end=e=>{if(!pz||e.touches.length>=2)return;const g=pz;pz=null;cancelAnimationFrame(raf);raf=0;const st=$('#stage');
+  st.style.transform='';st.style.transformOrigin='';st.style.willChange='';
+  const z=Math.round(clampZ(g.z*g.k)*100)/100;if(z===zoom&&!g.tx&&!g.ty)return;
+  keep(()=>{zoom=z;lbl();fit()},g.mx,g.my,g.mx+g.tx,g.my+g.ty)};
+ document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!inUI(e.target))e.preventDefault()}));
- addEventListener('wheel',e=>{if(!e.ctrlKey||inUI(e.target))return;e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY/250),e.clientX,e.clientY)},{passive:false})}
+ /* trackpad pinch / ctrl + scroll: gather the events and zoom once per frame */
+ addEventListener('wheel',e=>{if(!e.ctrlKey||inUI(e.target))return;e.preventDefault();wz=(wz||zoom)*Math.exp(-e.deltaY/250);wx=e.clientX;wy=e.clientY;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;const z=wz;wz=0;setZoom(z,wx,wy)})},{passive:false})}
 /* ===== language: English / ไทย ===== */
 const TH={
  'Templates':'เทมเพลต','Theme':'ธีม','Hide':'ซ่อน','Request':'ส่งคำขอ','Support':'ช่วยเหลือ','Settings':'ตั้งค่า','Preferences':'การตั้งค่าทั่วไป','More':'เพิ่มเติม','Close':'ปิด','Cancel':'ยกเลิก',
