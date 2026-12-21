@@ -1289,8 +1289,13 @@ const D0=()=>({name:'',title:'Creative & Content Specialist',summary:'',email:''
 let S=D0(),lay=0,edit=true,zoom=1,theme=0,fi=0,bg='#ffffff',pc='#ffffff',imgIdx=null;
 try{const s=JSON.parse(localStorage.getItem('resume-v1')||'null');if(s){S=s.S||S;lay=s.lay||0;fi=s.fi||0;if(s.v===2){theme=s.theme||0;bg=s.bg||bg;pc=s.pc||pc}}}catch(e){}
 if(S&&S.name==='Juthamas Suksod')S.name='';
-let _t;const flush=()=>{try{const j=JSON.stringify({v:2,S,lay,theme,fi,bg,pc});if(localStorage.getItem('resume-v1')===j)return;localStorage.setItem('resume-v1',j)}catch(e){}cloudLater()};
-const save=()=>{clearTimeout(_t);_t=setTimeout(flush,500)};addEventListener('pagehide',flush);
+let _t,_mine=false;const flush=()=>{_mine=false;try{const j=JSON.stringify({v:2,S,lay,theme,fi,bg,pc});if(localStorage.getItem('resume-v1')===j)return;localStorage.setItem('resume-v1',j)}catch(e){}cloudLater()};
+/* only a tab with its own unsaved changes writes on close, so an old tab left open can't overwrite newer work from another tab */
+const save=()=>{_mine=true;clearTimeout(_t);_t=setTimeout(flush,500)};addEventListener('pagehide',()=>{if(_mine)flush()});
+/* another tab saved: show that here too, so every open tab has the latest CV */
+addEventListener('storage',e=>{if(e.key==='resume-lib-v1'&&e.newValue){try{const l=JSON.parse(e.newValue);LIB={folders:l.folders||[],cvs:l.cvs||[],cur:l.cur||null,open:LIB.open};if(typeof libHead==='function'){libHead();libRender()}}catch(x){}return}
+ if(e.key!=='resume-v1'||!e.newValue||_mine)return;try{const s=JSON.parse(e.newValue);if(!s||!s.S)return;const a=document.activeElement;if(a&&a.isContentEditable)return;
+ S=s.S;lay=s.lay||0;fi=s.fi||0;if(s.v===2){theme=s.theme||0;bg=s.bg||bg;pc=s.pc||pc}if(typeof render==='function')render()}catch(x){}});
 const THEMES=[['#6b86f5','#eaf0ff'],['#f29a79','#fff1ea'],['#52b99a','#e6f6ef'],['#9a8bf5','#f0ecff'],['#ef82a8','#ffedf3'],['#4a5266','#eef0f5'],['#e39ad0','#fbeaf6'],['#e8a58f','#fdeee8'],['#8fbf9f','#eaf5ee'],['#9aa6e8','#eef0fd'],['#d98fa6','#fbebf0'],['#f4a3b8','#fdecf0'],['#f9a8d4','#fdeaf5'],['#e8638a','#fde6ee'],['#ec4899','#fde7f3'],['#d946a8','#fbe7f4'],['#c2185b','#fbe4ee'],['#f08a8a','#fdecec'],['#c98aa8','#f6ebf1']];
 const VIS=[2,3,4,5,6,7,8,9,10,12,13,15,16];const LAYS=[['','removed'],['','removed'],['L01','Minimal Ivy'],['L02','Sage Note'],['L03','Lotus Grid'],['L04','Willow Column'],['L05','Moonlit Studio'],['L06','Ink Bloom'],['L07','Meadow Gallery'],['L08','Drift'],['L09','Soft Dawn'],['',''],['L10','Rose Monogram'],['L11','Silk Rail'],['','removed'],['L12','Orchid Muse'],['L13','Blush Ledger']];
 const BGS=[['White','#ffffff'],['Mist','#f3f6ff'],['Blush','#fdf2f5'],['Mint','#f0f9f5'],['Lilac','#f5f2ff'],['Peach','#fff4ee'],['Butter','#fffaeb'],['Cloud','#f4f5f8'],['Sky','#e9f2ff'],['Rose','#fbe3ea'],['Sage','#e6f2ea'],['Slate','#e8ebf1']];
