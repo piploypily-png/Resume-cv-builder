@@ -1129,6 +1129,10 @@ html.xmas body.wl #xgar,html.xmas body.focus #xgar{display:none}
 .imp b{display:block;font-size:15px}.imp small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
 .imp[disabled]{opacity:.6;cursor:progress}
 .impor{text-align:center;font-size:12.5px;color:#8a90a2;margin:10px 0 6px}
+
+/* job titles: medium weight, same in the editor and in every PDF */
+.paper [data-p^="exp."][data-p$=".role"]{font-weight:500!important}
+.paper :is(.l10 .ttl,.lx.n1 .tt,.lx.n3 .tt,.lx.n4 .tt) [data-p="title"]{font-weight:600!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
@@ -1295,12 +1299,12 @@ function renderBg(){$('#bgs').innerHTML=BGS.map(([n,c])=>`<i data-bg="${c}" titl
 
 const FONTS=[
 ['Outfit · Noto Sans Thai',"'Outfit','Noto Sans Thai'",'Outfit:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600'],
-['Geist · Noto Sans Thai',"'Geist','Noto Sans Thai'",'Geist:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700'],
-['Plus Jakarta Sans · Noto Sans Thai',"'Plus Jakarta Sans','Noto Sans Thai'",'Plus+Jakarta+Sans:wght@400;500;700;800&family=Noto+Sans+Thai:wght@400;500;700'],
-['Manrope · IBM Plex Sans Thai',"'Manrope','IBM Plex Sans Thai'",'Manrope:wght@400;600;800&family=IBM+Plex+Sans+Thai:wght@400;500;700'],
-['DM Sans · Prompt',"'DM Sans','Prompt'",'DM+Sans:wght@400;500;700&family=Prompt:wght@400;500;600'],
-['Inter · Sarabun',"'Inter','Sarabun'",'Inter:wght@400;500;700;800&family=Sarabun:wght@400;500;700'],
-['Playfair Display · Noto Serif Thai',"'Playfair Display','Noto Serif Thai'",'Playfair+Display:wght@500;700;800&family=Noto+Serif+Thai:wght@400;600;700'],
+['Geist · Noto Sans Thai',"'Geist','Noto Sans Thai'",'Geist:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700'],
+['Plus Jakarta Sans · Noto Sans Thai',"'Plus Jakarta Sans','Noto Sans Thai'",'Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700'],
+['Manrope · IBM Plex Sans Thai',"'Manrope','IBM Plex Sans Thai'",'Manrope:wght@400;600;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700'],
+['DM Sans · Prompt',"'DM Sans','Prompt'",'DM+Sans:wght@400;500;600;700&family=Prompt:wght@400;500;600'],
+['Inter · Sarabun',"'Inter','Sarabun'",'Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700'],
+['Playfair Display · Noto Serif Thai',"'Playfair Display','Noto Serif Thai'",'Playfair+Display:wght@500;600;700;800&family=Noto+Serif+Thai:wght@400;600;700'],
 ['Sora · Noto Sans Thai',"'Sora','Noto Sans Thai'",'Sora:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700'],
 ['Lexend · Noto Sans Thai',"'Lexend','Noto Sans Thai'",'Lexend:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700'],
 ['Poppins · Prompt',"'Poppins','Prompt'",'Poppins:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600'],
