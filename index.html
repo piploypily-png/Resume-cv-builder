@@ -2039,7 +2039,8 @@ async function exportExact(){
 document.documentElement.style.setProperty('--uif',"'Anuphan'");document.documentElement.classList.add('uif');
 
 /* ===== Christmas touches: Dec 1 to Jan 6, then they switch off by themselves ===== */
-{const d=new Date(),m=d.getMonth(),day=d.getDate();if((m===11)||(m===0&&day<=6)){document.documentElement.classList.add('xmas');
+{const XMAS=false; /* Christmas look switched off: set to true to bring back the hats, snow, lights and holiday badge (Dec 1 to Jan 6) */
+const d=new Date(),m=d.getMonth(),day=d.getDate();if(XMAS&&((m===11)||(m===0&&day<=6))){document.documentElement.classList.add('xmas');
  if(!matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){const sn=document.createElement('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
   let h='';for(let i=0;i<26;i++){const z=3+Math.random()*5;h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-duration:'+(10+Math.random()*12).toFixed(1)+'s;animation-delay:-'+(Math.random()*20).toFixed(1)+'s"></i>'}
   sn.innerHTML=h;document.body.prepend(sn)}
