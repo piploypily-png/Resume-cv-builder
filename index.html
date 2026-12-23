@@ -1155,7 +1155,62 @@ body.pdf-design .aibtn,body.focus .aibtn{display:none!important}
 .askin button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#d6457a;color:#fff;font-size:19px;cursor:pointer}
 .askin button[disabled]{opacity:.5}
 .asknote{font-size:12px;color:#8a90a2;margin-top:8px;text-align:center}
-</style><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
+
+/* ===== Clean UI: neutral black, white and gray for the app around the CV (the CV keeps its own colours) ===== */
+:root{--u-ink:#18181b;--u-ink2:#3f3f46;--u-mut:#71717a;--u-line:#e4e4e7;--u-soft:#f4f4f5;--u-bg:#fafafa}
+html body .btn{background:var(--u-ink)!important;color:#fff!important;box-shadow:none!important;font-weight:600}
+html body .btn.g,html body .btn.und{background:var(--u-soft)!important;color:var(--u-ink)!important}
+html body .btn[disabled]{opacity:.5}
+html body .lnk{color:var(--u-ink)!important}
+html body .mrow i{background:var(--u-soft)!important;color:var(--u-ink2)!important}
+html body .mrow i svg{color:var(--u-ink2)!important}
+html body[data-tone] .dock .nav .code,html body[data-tone] .dock .deck .nav .code,html body .dock .nav .code{background:var(--u-ink)!important;color:#fff!important}
+/* welcome page */
+html body #welcome{background:linear-gradient(180deg,#fff 0%,#fff 380px,var(--u-bg) 100%)!important}
+html body .wtop{background:rgba(255,255,255,.86)!important;border-bottom:1px solid #f1f1f3}
+html body .wmark{background:var(--u-ink)!important;color:#fff!important}
+html body .wlang{border-color:var(--u-line)!important;color:var(--u-ink)!important}
+html body .wtoplink,html body #wTopIn{color:var(--u-ink)!important}
+html body .wlook{border:1px solid var(--u-line)!important;color:var(--u-ink)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html body .wlook:hover{background:var(--u-bg)!important}
+html body .wlook svg{color:var(--u-ink)!important}
+html body .wpts li{background:#fff!important;border-color:var(--u-line)!important;color:var(--u-ink2)!important}
+html body .wpts li::before{background:var(--u-soft)!important;color:var(--u-ink)!important}
+html body .fic,html body .imp .ii{background:var(--u-soft)!important;color:var(--u-ink)!important}
+html body .imp{border-color:var(--u-line)!important}
+html body .wcard{box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06)!important;border-color:#ececef!important}
+html body #welcome input,html body .authsheet input{border-color:var(--u-line)!important}
+html body #welcome input:focus,html body .authsheet input:focus{border-color:var(--u-ink)!important;outline:none;box-shadow:0 0 0 3px rgba(24,24,27,.08)!important}
+html body .askin button,html body .askact .ok{background:var(--u-ink)!important}
+html body .aibtn{background:var(--u-ink)!important;box-shadow:0 10px 24px rgba(0,0,0,.18)!important}
+
+/* ===== Black and white, premium ===== */
+:root{--u-ink:#0a0a0a;--u-ink2:#27272a;--u-mut:#737373;--u-line:#e5e5e5;--u-soft:#f5f5f5;--u-bg:#ffffff;--u-serif:'Instrument Serif','Noto Serif Thai',Georgia,serif}
+html body #welcome{background:#fff!important}
+html body .wh,html body .wsec h2{font-family:var(--u-serif)!important;font-weight:400!important;color:var(--u-ink)!important;letter-spacing:-.01em!important}
+html body .wh{font-size:clamp(42px,9vw,66px)!important;line-height:1.02!important}
+html body .wsec h2{font-size:clamp(30px,5vw,42px)!important;line-height:1.1!important}
+html body .wsub,html body .fcard p,html body .steps span{color:var(--u-mut)!important}
+html body .wtop{border-bottom:1px solid #f0f0f0}
+html body .wlogo{letter-spacing:-.01em}
+html body .wmark{border-radius:9px!important}
+html body .btn{border-radius:12px!important;letter-spacing:.01em}
+html body .wlook,html body .wlang{border-radius:999px!important}
+html body .wpts li{border-color:#ebebeb!important}
+html body .wpts li::before{background:var(--u-ink)!important;color:#fff!important;border-radius:50%!important;width:16px!important;height:16px!important;font-size:10px!important}
+html body .fcard,html body .pcard,html body .wcard{border-color:#ececec!important;box-shadow:0 1px 2px rgba(0,0,0,.03)!important;background:#fff!important}
+html body .fic{background:var(--u-ink)!important;color:#fff!important}
+html body .fic svg{color:#fff!important}
+html body .imp{background:#fff!important;border:1px dashed #cfcfcf!important}
+html body .imp .ii{background:var(--u-ink)!important;color:#fff!important}
+html body .sheet{background:#fff!important;border-color:#ececec!important}
+html body .mrow{border-color:#ececec!important;background:#fff!important}
+html body .wsec .steps li::before,html body .steps li::before{background:var(--u-ink)!important;color:#fff!important}
+html body .fq{border-color:#ececec!important}
+html body .wfoot a{color:var(--u-ink)!important}
+html body .fq summary::after,html body .fq summary::before{color:var(--u-ink)!important}
+html body .fq summary::marker{color:var(--u-ink)}
+</style><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
 <div class="scroll"><div class="stage" id="stage"><div class="paper" id="paper"></div></div></div>
@@ -1195,7 +1250,7 @@ body.pdf-design .aibtn,body.focus .aibtn{display:none!important}
 <div id="welcome" hidden>
 <header class="wtop"><div class="wlogo"><span class="wmark"><svg class="xhat" viewBox="0 0 40 30" aria-hidden="true"><path d="M5 24c4-12 14-19 26-17-3 3-5 7-5 12z" fill="#e0475f"/><rect x="2" y="21" width="28" height="7" rx="3.5" fill="#fff" stroke="#f3d7de"/><circle cx="33" cy="7" r="4" fill="#fff" stroke="#f3d7de"/></svg><svg viewBox="0 0 32 32" width="20" height="20"><path d="M10 7h8l5 5v13H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>CVBuilder</div><div class="wtopr"><button class="wlang" id="wLang" type="button">English</button><a class="wtoplink" href="#wForm" id="wTopIn">Sign in</a></div></header>
 <section class="whero"><div class="wbox">
-<div class="wleft"><div class="wxmas"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l4 6h-2l4 6h-2.5l3.5 5H5l3.5-5H6l4-6H8z" fill="#3f9b72"/><rect x="11" y="19" width="2" height="3" fill="#a0785a"/><circle cx="12" cy="2.6" r="1.6" fill="#f4b740"/></svg><span>Happy holidays from CVBuilder</span></div><h1 class="wh" id="wH">Create your dream CV/Resume with CVBuilder 🤍</h1>
+<div class="wleft"><div class="wxmas"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l4 6h-2l4 6h-2.5l3.5 5H5l3.5-5H6l4-6H8z" fill="#3f9b72"/><rect x="11" y="19" width="2" height="3" fill="#a0785a"/><circle cx="12" cy="2.6" r="1.6" fill="#f4b740"/></svg><span>Happy holidays from CVBuilder</span></div><h1 class="wh" id="wH">Create your dream CV/Resume with CVBuilder</h1>
 <p class="wsub">Type right on the page, pick from 13 layouts and download a clean PDF.</p>
 <button class="wlook" id="wLook" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Look inside first, no account needed</span></button>
 <ul class="wpts"><li>Free, everything unlocked</li><li>No card needed to start</li><li>Thai and English</li><li>Built by indie maker Piploy</li></ul></div>
@@ -2547,11 +2602,11 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
 </script><script>
 /* ===== Welcome page: everyone signs up or signs in before using CVBuilder ===== */
 (()=>{
- Object.assign(TH,{"Create your dream CV/Resume with CVBuilder 🤍":'สร้าง CV/Resume ในฝันกับ CVBuilder 🤍','Welcome back':'ยินดีต้อนรับกลับมา',
+ Object.assign(TH,{"Create your dream CV/Resume with CVBuilder":'สร้าง CV/Resume ในฝันกับ CVBuilder','Welcome back':'ยินดีต้อนรับกลับมา',
   'Type right on the page, pick from 13 layouts and download a clean PDF.':'พิมพ์บน CV ได้เลย เลือกได้ 13 แบบ แล้วดาวน์โหลดเป็น PDF สวยๆ',
   'Your name':'ชื่อของคุณ','Password (8 or more characters)':'รหัสผ่าน (อย่างน้อย 8 ตัว)','Create my free account':'เริ่มใช้ฟรี 1 วัน',
   'New here? Create an account':'ยังไม่มีบัญชี? สมัครเลย','1 day free, then 129 ฿ a week. Cancel anytime.':'ฟรี 1 วัน จากนั้น 129 ฿ ต่อสัปดาห์ ยกเลิกได้ทุกเมื่อ',
-  'Look inside first':'ลองดูข้างในก่อน','Happy holidays from CVBuilder':'ส่งความสุขช่วงเทศกาลจาก CVBuilder','Look inside first, no account needed':'ลองดูข้างในก่อน ไม่ต้องสมัคร','or':'หรือ','No account needed to try the editor. To download a PDF or keep your CV in your account, make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF เก็บ CV ไว้ในบัญชี หรือสมัคร Pro ต้องสร้างบัญชีฟรีก่อน','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
+  'Look inside first':'ลองดูข้างในก่อน','Happy holidays from CVBuilder':'ส่งความสุขช่วงเทศกาลจาก CVBuilder','Look inside first, no account needed':'ลองดูข้างในก่อน ไม่ต้องสมัคร','or':'หรือ','No account needed to try the editor. To download a PDF or keep your CV in your account, make a free account.':'ลองใช้หน้าแก้ไข CV ได้เลยโดยไม่ต้องมีบัญชี ถ้าจะดาวน์โหลด PDF หรือเก็บ CV ไว้ในบัญชี สร้างบัญชีฟรีได้เลย','a week · cancel anytime':'ต่อสัปดาห์ · ยกเลิกได้ทุกเมื่อ',
   'Continue with card':'จ่ายด้วยบัตร','Pay with PromptPay · 7 days':'จ่ายด้วยพร้อมเพย์ · 7 วัน',
   "Secure checkout by Stripe. The card plan renews weekly until you cancel. PromptPay gives you 7 days and doesn't renew.":'ชำระเงินอย่างปลอดภัยผ่าน Stripe แบบบัตรต่ออายุทุกสัปดาห์จนกว่าจะยกเลิก พร้อมเพย์ได้ 7 วันและไม่ต่ออายุเอง'});
  LS.set('cv-trialnote-v1','1');
@@ -2563,7 +2618,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  function setMode(m){mode=m;const up=m==='signup';$('#wN').hidden=!up;
   $('#wP').setAttribute('autocomplete',up?'new-password':'current-password');$('#wP').placeholder=up?'Password (8 or more characters)':'Password';
   $('#wGo').textContent=up?'Create my free account':'Sign in';$('#wSwap').textContent=up?'Already have an account? Sign in':'New here? Create an account';
-  $('#wH').textContent=up?"Create your dream CV/Resume with CVBuilder 🤍":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
+  $('#wH').textContent=up?"Create your dream CV/Resume with CVBuilder":'Welcome back';$('#wNote').hidden=!up;er('');applyLang(W)}
  function show(m){guest=false;if(m)setMode(m);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
   const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
   W.hidden=false;W.scrollTop=0;$('#wBack').hidden=true;document.body.classList.add('wl');applyLang(W)}
