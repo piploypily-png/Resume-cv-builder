@@ -1133,6 +1133,27 @@ html.xmas body.wl #xgar,html.xmas body.focus #xgar{display:none}
 /* job titles: medium weight, same in the editor and in every PDF */
 .paper [data-p^="exp."][data-p$=".role"]{font-weight:500!important}
 .paper :is(.l10 .ttl,.lx.n1 .tt,.lx.n3 .tt,.lx.n4 .tt) [data-p="title"]{font-weight:600!important}
+
+/* AI writing assistant */
+.aibtn{position:fixed;right:14px;bottom:calc(206px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:7px;border:0;border-radius:99px;padding:11px 16px 11px 13px;font:inherit;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#f08bb0,#d6457a);box-shadow:0 10px 26px rgba(214,69,122,.32);cursor:pointer}
+.aibtn svg{width:18px;height:18px}
+body.pdf-design .aibtn,body.focus .aibtn{display:none!important}
+.asksheet{display:flex;flex-direction:column;max-height:88vh}
+.asklog{flex:1;min-height:180px;overflow:auto;padding:6px 2px 10px;display:flex;flex-direction:column;gap:10px}
+.askm{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.askm.u{align-self:flex-end;background:linear-gradient(135deg,#f6a3c1,#e5689a);color:#fff;border-bottom-right-radius:6px}
+.askm.a{align-self:flex-start;background:#fff;border:1px solid #eceef3;color:var(--ink);border-bottom-left-radius:6px}
+.askm.wait{color:#8a90a2}.askm.wait:after{content:'…';animation:askdot 1s steps(3) infinite}
+@keyframes askdot{0%{content:'.'}50%{content:'..'}100%{content:'...'}}
+.askact{display:flex;gap:8px;margin-top:9px}.askact button{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.askact .ok{background:#d6457a;color:#fff}.askact .no{background:#f1f2f6;color:#4a5064}
+.askchips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.askchips::-webkit-scrollbar{display:none}
+.askchips button{flex:none;border:1px solid #f1cfdc;background:#fff6f9;color:#b23a68;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.askin{display:flex;gap:8px;align-items:flex-end}
+.askin textarea{flex:1;height:46px;min-height:46px;max-height:130px;resize:none;border:1px solid #e3e5ec;border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;background:#fff}
+.askin button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#d6457a;color:#fff;font-size:19px;cursor:pointer}
+.askin button[disabled]{opacity:.5}
+.asknote{font-size:12px;color:#8a90a2;margin-top:8px;text-align:center}
 </style><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
@@ -1145,6 +1166,7 @@ html.xmas body.wl #xgar,html.xmas body.focus #xgar{display:none}
 <button class="mrow" id="mProOpen"><i>★</i>CVBuilder Pro<small id="proLbl"></small></button>
 <button class="mrow" id="mEdOpen" hidden><i>☰</i>Sections, order &amp; photo<small>›</small></button>
 <button class="mrow" id="mBackOpen" hidden><i>↺</i>Bring back<small id="backN"></small></button>
+<button class="mrow" id="mAskOpen"><i>✨</i>AI writing assistant<small>›</small></button>
 <button class="mrow" id="mImpOpen"><i>⇪</i>Import your CV<small>›</small></button>
 <button class="mrow" id="mLibOpen"><i>▤</i>Library<small>›</small></button>
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
@@ -1213,6 +1235,12 @@ html.xmas body.wl #xgar,html.xmas body.focus #xgar{display:none}
 <textarea id="raw" placeholder="Paste your details here..."></textarea>
 <button class="btn" id="go">Fill my CV</button><div class="st" id="st"></div>
 <button class="btn g" data-close>Close</button></div></div>
+<div class="modal" id="mAsk"><div class="sheet asksheet"><div class="edh"><h3>AI writing assistant</h3><button class="xb" data-close aria-label="Close">×</button></div>
+<div class="asklog" id="askLog"></div>
+<div class="askchips" id="askChips"></div>
+<div class="askin"><textarea id="askTx" rows="1" placeholder="Tell me what to change..."></textarea><button type="button" id="askGo" aria-label="Send">➤</button></div>
+<div class="asknote">You review every change before it goes on your CV.</div></div></div>
+<button type="button" class="aibtn" id="aiFab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".75"/></svg><span>Ask AI</span></button>
 <div class="modal" id="mTh"><div class="sheet"><h3>Theme</h3><div class="tabs"><button data-tab="tCv" class="on">CV theme</button><button data-tab="tApp">App background</button></div><div id="tCv"><div class="tl">Accent color</div><div class="sw" id="sw"></div><div class="tl">Paper color · <span id="pcn"></span></div><div class="sw" id="pcs"></div><label class="cust">Custom color <input type="color" id="pcc" value="#ffffff"></label><div class="tl">CV font</div><div id="fl"></div></div><div id="tApp" hidden><div class="tl">Color · <span id="bgn"></span></div><div class="sw" id="bgs"></div><label class="cust">Custom color <input type="color" id="bgc" value="#cfc6b9"></label></div><button class="btn g" data-close>Close</button></div></div>
 <div class="modal" id="mEd"><div class="sheet edsheet"><div class="edh"><h3>Design</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="etabs" id="etabs"></div><div class="edb" id="edb"></div></div></div>
 <div class="modal" id="mPv"><div class="sheet pvsheet"><div class="edh"><h3>Preview</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="muted" id="pvSub" style="font-size:14px;line-height:1.5;margin-top:2px"></div><div class="pvbox" id="pvBox"></div><button class="btn" id="pvGo">Download PDF</button><button class="btn g" id="pvBack">Back to edit</button></div></div>
@@ -2569,6 +2597,54 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   else if(!need)hide();                         /* the server isn't ready yet: don't block anyone */
  }).catch(()=>{preview=true});
  setInterval(()=>{if(need&&out()&&W.hidden&&!guest)show('login')},1000);   /* comes back after signing out */
+})();
+</script>
+<script>
+/* ===== AI writing assistant: sends the CV text (no photos, no styling) to /api/assist, shows the change, applies it only on "Apply" ===== */
+(()=>{
+const T=(en,th)=>(typeof LANG!=='undefined'&&LANG==='th')?th:en;
+const SKIP=new Set(['photo','img','hide','order','titles','pfm','pfs','pfsh','tst','thl','sumst','bst','bcl','bul','pdfName','ints']);
+// a copy of the CV with only its words
+function words(v){if(typeof v==='string')return v.startsWith('data:')?undefined:v;if(typeof v==='number'||typeof v==='boolean')return v;
+ if(Array.isArray(v))return v.map(words).filter(x=>x!==undefined);
+ if(v&&typeof v==='object'){const o={};for(const k in v){if(SKIP.has(k))continue;const w=words(v[k]);if(w!==undefined)o[k]=w}return o}return undefined}
+// put the assistant's words back into the CV, keeping photos, styling and every key the assistant did not send
+function merge(orig,ai,shape){
+ if(typeof shape==='string'||shape===undefined&&typeof orig==='string')return typeof ai==='string'?ai:orig;
+ if(Array.isArray(shape)||Array.isArray(orig)){if(!Array.isArray(ai))return orig;const o=Array.isArray(orig)?orig:[];
+  const tpl=(Array.isArray(shape)&&shape.find(x=>x!==undefined))??(o.find(x=>x!==undefined));
+  return ai.map((x,i)=>merge(o[i]!==undefined?o[i]:(typeof tpl==='string'?'':(tpl&&typeof tpl==='object'&&!Array.isArray(tpl)?{}:tpl)),x,shape&&shape[i]!==undefined?shape[i]:words(tpl)))}
+ if(orig&&typeof orig==='object'){if(!ai||typeof ai!=='object'||Array.isArray(ai))return orig;const o={...orig},sh=shape&&typeof shape==='object'?shape:words(orig);
+  for(const k in ai){if(SKIP.has(k)||!(k in sh))continue;o[k]=merge(orig[k],ai[k],sh[k])}return o}
+ return typeof ai===typeof orig?ai:orig}
+const hist=[];let busy=false;
+const log=$('#askLog'),tx=$('#askTx'),go=$('#askGo');
+function bubble(cls,text){const d=document.createElement('div');d.className='askm '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function hello(){if(log.children.length)return;bubble('a',T("Hi! I'm your CV writing assistant ✨ Tell me what you'd like, like \"make my summary sound more confident\" or paste a job post and I'll tailor your CV to it. I'll show you before anything changes.","สวัสดีค่ะ! เราคือผู้ช่วยเขียน CV ✨ บอกได้เลยว่าอยากให้แก้อะไร เช่น \"เขียนสรุปตัวเองให้ดูมั่นใจขึ้น\" หรือวางประกาศงานมา แล้วเราจะปรับ CV ให้ตรงกับงานนั้น ทุกการแก้จะให้ดูก่อนเสมอ"))}
+const CHIPS=[['Improve my summary','ปรับสรุปตัวเองให้ดีขึ้น'],['Make my bullet points stronger','เขียนหน้าที่งานให้ดูเก่งขึ้น'],['Fix grammar and spelling','แก้ไวยากรณ์และคำผิด'],['Make it shorter','ทำให้สั้นลง'],['Tailor my CV to this job: ','ปรับ CV ให้ตรงกับงานนี้: '],['Translate my CV to English','แปล CV เป็นภาษาอังกฤษ']];
+function chips(){$('#askChips').innerHTML='';CHIPS.forEach(([en,th])=>{const b=document.createElement('button');b.type='button';b.textContent=T(en,th);b.onclick=()=>{tx.value=b.textContent;if(/[:：]\s*$/.test(tx.value)){tx.focus();tx.setSelectionRange(tx.value.length,tx.value.length)}else send()};$('#askChips').appendChild(b)})}
+function open(){$('#mMore').classList.remove('show');document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
+ if(typeof isLocked==='function'&&isLocked()){openPro();return}
+ if(!AUTH.get()){openAuth&&openAuth('ai',open);return}
+ chips();hello();if(typeof applyLang==='function')applyLang($('#mAsk'));setTimeout(()=>{$('#mAsk').classList.add('show')},30)}
+$('#aiFab').onclick=open;$('#mAskOpen').onclick=()=>setTimeout(open,30);
+async function send(){const m=tx.value.trim();if(!m||busy)return;
+ if(typeof isLocked==='function'&&isLocked()){openPro();return}
+ busy=true;go.disabled=true;tx.value='';bubble('u',m);const w=bubble('a wait',T('Thinking','กำลังคิด'));
+ try{const r=await proApi('/assist',{message:m,cv:words(S),history:hist.slice(-6)});w.remove();
+  hist.push({role:'user',content:m},{role:'assistant',content:r.reply});
+  const d=bubble('a',r.reply);
+  if(r.cv){const act=document.createElement('div');act.className='askact';const ok=document.createElement('button');ok.className='ok';ok.textContent=T('Apply to my CV','ใส่ลง CV');const no=document.createElement('button');no.className='no';no.textContent=T('Not now','ไม่ใช้');
+   ok.onclick=()=>{const prev=JSON.stringify(S);S=merge(S,r.cv,words(S));save();render();act.remove();bubble('a',T('Done! It\'s on your CV now.','ใส่ลง CV แล้วค่ะ'));
+    if(typeof undoToast==='function')undoToast(T('AI changes applied','ใส่การแก้จาก AI แล้ว'),()=>{S=JSON.parse(prev);save();render()})};
+   no.onclick=()=>{act.remove()};act.append(ok,no);d.appendChild(act);log.scrollTop=log.scrollHeight}
+ }catch(e){w.remove();if(e.status===401){bubble('a',T('Please sign in again to use the assistant.','กรุณาเข้าสู่ระบบอีกครั้งเพื่อใช้ผู้ช่วย'))}else bubble('a',e.message||T('Something went wrong.','มีบางอย่างผิดพลาด'))}
+ busy=false;go.disabled=false}
+go.onclick=send;tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
+tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.min(130,tx.scrollHeight)+'px'});
+if(typeof TH==='object')Object.assign(TH,{'AI writing assistant':'ผู้ช่วยเขียน CV ด้วย AI','Ask AI':'ถาม AI','You review every change before it goes on your CV.':'ทุกการแก้จะให้คุณดูก่อนใส่ลง CV เสมอ','Tell me what to change...':'บอกได้เลยว่าอยากแก้อะไร...'});
+window._cvAssist={words,merge};
+if(typeof applyLang==='function'&&typeof LANG!=='undefined'&&LANG==='th')applyLang($('#aiFab'));
 })();
 </script>
 </body></html>
