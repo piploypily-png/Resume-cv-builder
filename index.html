@@ -2602,6 +2602,8 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
 <script>
 /* ===== AI writing assistant: sends the CV text (no photos, no styling) to /api/assist, shows the change, applies it only on "Apply" ===== */
 (()=>{
+const AI_ON=false; /* hidden until AI Gateway credit is set up: change to true to show the Ask AI button again */
+if(!AI_ON){$('#aiFab').style.display='none';$('#mAskOpen').style.display='none';return}
 const T=(en,th)=>(typeof LANG!=='undefined'&&LANG==='th')?th:en;
 const SKIP=new Set(['photo','img','hide','order','titles','pfm','pfs','pfsh','tst','thl','sumst','bst','bcl','bul','pdfName','ints']);
 // a copy of the CV with only its words
