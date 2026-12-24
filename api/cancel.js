@@ -1,4 +1,4 @@
-// POST /api/cancel { key }  -> stops weekly card charges; Pro stays until the paid week ends
+// POST /api/cancel { key }  -> stops monthly card charges; Pro stays until the paid month ends
 import { json, bad, body, stripe, getSub, putSub, validKey, publicStatus } from './_lib.js';
 
 export async function POST(req) {

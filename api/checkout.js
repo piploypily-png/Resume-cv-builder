@@ -1,7 +1,7 @@
 // POST /api/checkout  { method: 'card' | 'promptpay', email, key? }
 // Starts a Stripe Checkout page and returns { key, redirect } for the browser to open.
-//   card      -> weekly subscription, 129 THB, renews until cancelled
-//   promptpay -> one payment, 7 days of Pro, no auto-renew
+//   card      -> monthly subscription, 129 THB, renews until cancelled
+//   promptpay -> one payment, 30 days of Pro, no auto-renew
 import { PRICE, json, bad, body, stripe, getSub, putSub, link, newKey, validKey, validEmail, siteUrl, authed, putUser } from './_lib.js';
 
 export async function POST(req) {
@@ -30,12 +30,12 @@ export async function POST(req) {
 
     let cs;
     if (b.method === 'card') {
-      if (sub.subscription && sub.autoRenew) return bad('Your weekly plan is already active.', 409);
+      if (sub.subscription && sub.autoRenew) return bad('Your monthly plan is already active.', 409);
       cs = await stripe('POST', '/checkout/sessions', {
         ...common,
         mode: 'subscription',
         allowed_payment_method_types: ['card'],
-        line_items: [{ quantity: 1, price_data: { currency: 'thb', unit_amount: PRICE, recurring: { interval: 'week' }, product_data: { name: 'CVBuilder Pro (weekly)' } } }],
+        line_items: [{ quantity: 1, price_data: { currency: 'thb', unit_amount: PRICE, recurring: { interval: 'month' }, product_data: { name: 'CVBuilder Pro (monthly)' } } }],
         subscription_data: { metadata: { key: sub.key } }
       });
     } else {
@@ -43,7 +43,7 @@ export async function POST(req) {
         ...common,
         mode: 'payment',
         allowed_payment_method_types: ['promptpay'],
-        line_items: [{ quantity: 1, price_data: { currency: 'thb', unit_amount: PRICE, product_data: { name: 'CVBuilder Pro (7 days, PromptPay)' } } }],
+        line_items: [{ quantity: 1, price_data: { currency: 'thb', unit_amount: PRICE, product_data: { name: 'CVBuilder Pro (30 days, PromptPay)' } } }],
         payment_intent_data: { metadata: { key: sub.key } }
       });
     }

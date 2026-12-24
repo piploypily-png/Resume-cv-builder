@@ -2,7 +2,8 @@
 import { createHmac, timingSafeEqual as tse } from 'node:crypto';
 export const PRICE = 12900;            // 129.00 THB, in satang
 export const WEEK = 7 * 864e5;
-export const GRACE = 864e5;            // card renewals: keep Pro 1 extra day while the weekly charge settles
+export const PERIOD = 30 * 864e5;      // one paid month (PromptPay gives 30 days)
+export const GRACE = 864e5;            // card renewals: keep Pro 1 extra day while the monthly charge settles
 
 const env = k => process.env[k] || '';
 const SKEY = () => env('STRIPE_SECRET_KEY');
@@ -75,7 +76,7 @@ export const validKey = k => typeof k === 'string' && /^cvb_[a-z0-9]{20,40}$/.te
 export const validEmail = e => typeof e === 'string' && e.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 // Record a payment once. Card plan: Pro runs to the end of the paid Stripe period.
-// PromptPay: one payment adds 7 days. Each payment id counts once, however often it is reported.
+// PromptPay: one payment adds 30 days. Each payment id counts once, however often it is reported.
 export async function credit(sub, payId, until) {
   if (!payId) return false;
   const first = await redis('SET', 'paid:' + payId, '1', 'NX');
@@ -83,7 +84,7 @@ export async function credit(sub, payId, until) {
     if (until && until > (sub.paidUntil || 0)) { sub.paidUntil = until; await putSub(sub); }
     return false;
   }
-  sub.paidUntil = until ? Math.max(sub.paidUntil || 0, until) : Math.max(Date.now(), sub.paidUntil || 0) + WEEK;
+  sub.paidUntil = until ? Math.max(sub.paidUntil || 0, until) : Math.max(Date.now(), sub.paidUntil || 0) + PERIOD;
   sub.lastPayment = payId;
   delete sub.pending;
   await putSub(sub);
@@ -99,7 +100,7 @@ export async function applySession(sub, cs) {
     const s = subId ? await stripe('GET', '/subscriptions/' + subId) : null;
     sub.method = 'card'; sub.subscription = subId; sub.autoRenew = !!s && !s.cancel_at_period_end && s.status !== 'canceled';
     if (subId) await link('stsub', subId, sub.key);
-    const done = await credit(sub, cs.id, periodEnd(s) || Date.now() + WEEK);
+    const done = await credit(sub, cs.id, periodEnd(s) || Date.now() + PERIOD);
     if (!done) await putSub(sub);
     return done;
   }
