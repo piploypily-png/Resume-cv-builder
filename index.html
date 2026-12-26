@@ -1212,6 +1212,14 @@ html body .pchecks li::before,html body .pchecks li::marker{color:var(--u-ink)!i
 html body .plan{border-color:#ececec!important}
 html body .fq summary::after,html body .fq summary::before{color:var(--u-ink)!important}
 html body .fq summary::marker{color:var(--u-ink)}
+/* light gray accent: icon tiles, checks and step numbers (buttons stay dark for contrast) */
+:root{--u-acc:#ececee;--u-acc-line:#e0e0e3}
+html body .fic,html body .imp .ii{background:var(--u-acc)!important;color:var(--u-ink)!important}
+html body .fic svg,html body .imp .ii svg{color:var(--u-ink)!important;stroke:currentColor}
+html body .wpts li::before,html body .wsec .steps li::before,html body .steps li::before{background:var(--u-acc)!important;color:var(--u-ink)!important}
+html body[data-tone] .dock .nav .code,html body[data-tone] .dock .deck .nav .code,html body .dock .nav .code{background:var(--u-acc)!important;color:var(--u-ink)!important}
+html body .wmark{background:var(--u-acc)!important;color:var(--u-ink)!important}
+html body .wmark svg{color:var(--u-ink)!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head><body class="edit">
 
 <div id="tapHint" class="taphint" role="status"><span>✎ Tap any text on your CV to type in it</span><button type="button" aria-label="Got it">×</button></div>
