@@ -1223,6 +1223,13 @@ html body .wmark svg{color:var(--u-ink)!important}
 /* black logo */
 html body .wmark{background:#18181b!important;color:#fff!important}
 html body .wmark svg{color:#fff!important}
+/* feature chips: one straight column, left edges lined up */
+html body .wpts{display:grid!important;justify-content:center!important;justify-items:start!important;gap:8px!important}
+/* original crayon-style tree drawing behind the top of the home page */
+html body #welcome{background:url(crayon-trees.svg) top center/1440px auto no-repeat,linear-gradient(180deg,#fff 0%,#fff 380px,var(--u-bg) 100%)!important}
+@media(max-width:700px){html body #welcome{background-size:1100px auto,auto!important}}
+html body .wtop{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html body .whero .wh,html body .whero .wsub{text-shadow:0 0 18px #fff,0 0 8px #fff}
 /* loading screen: shows until fonts are ready, so no tall narrow fallback text flashes */
 #boot{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:opacity .4s ease,visibility .4s}
 #boot.out{opacity:0;visibility:hidden}
@@ -1255,6 +1262,7 @@ Promise.race([Promise.all(w),new Promise(function(r){setTimeout(r,3000)})]).then
 <button class="mrow" id="mLibOpen"><i>▤</i>Library<small>›</small></button>
 <button class="mrow" id="mExp"><i>↓</i>Export PDF<small>›</small></button>
 <button class="mrow" id="bZ"><i>⌕</i>Zoom<small id="zl">100%</small></button>
+<button class="mrow" id="mSetOpen"><i>⚙</i>Settings<small>›</small></button>
 <button class="btn g" data-close style="margin-top:14px">Close</button></div></div>
 <div class="modal" id="mPro"><div class="sheet prosheet"><div class="edh"><h3>CVBuilder Pro</h3><button class="xb" data-close aria-label="Close">×</button></div>
 <div class="muted" id="proSub" style="font-size:14px;line-height:1.5"></div>
@@ -1305,7 +1313,7 @@ Promise.race([Promise.all(w),new Promise(function(r){setTimeout(r,3000)})]).then
   <button id="bSaveT" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M12 11v5m-2.5-2.5L12 16l2.5-2.5"/></svg></span>Save</button>
   <button id="bHide" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Hide</button>
   <button id="bLangT" class="ib c6"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span id="langT">ภาษาไทย</span></button>
-  <button id="bSet" class="ib c7"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span>Settings</button>
+  <button id="bSet" class="ib c7" style="display:none!important" tabindex="-1" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span>Settings</button>
  </div>
  </div>
 </div>
@@ -2558,6 +2566,7 @@ function applyLang(root){document.documentElement.lang=LANG;
  }
 const langCur=()=>{const c=$('#langCur');if(c)c.textContent=LANG==='th'?'ไทย':'English'};
 $('#bSet').onclick=()=>{langCur();const h=$('#setEx');exNodes.forEach(n=>h.appendChild(n));exFill();$('#mSet').classList.add('show')};
+$('#mSetOpen').onclick=()=>{$('#mMore').classList.remove('show');setTimeout(()=>$('#bSet').click(),30)};
 $('#mSet').addEventListener('click',e=>{if(e.target.closest('#bReq,#exD,#exV,#exA'))$('#mSet').classList.remove('show')},true);
 const EXN=()=>['#mEx .fnl','#mEx .fnrow','#exD','#exV','#exA'].map(q=>document.querySelector(q)).filter(Boolean);
 const exNodes=[];setTimeout(()=>exNodes.push(...EXN()),0);
