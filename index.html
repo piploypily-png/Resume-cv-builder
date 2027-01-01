@@ -955,7 +955,7 @@ html body.edit .paper .ed:hover{background:rgba(20,22,30,.04)}
 html body.edit .paper .ed:focus{background:color-mix(in srgb,var(--a) 6%,transparent);outline-color:var(--a);outline-offset:3px;box-shadow:0 0 0 3px rgba(255,255,255,.9);caret-color:var(--a)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){html body *{transition-duration:0s!important}}
-/* Design sheet: the sections are tabs at the top */
+/* Edit sheet: the sections are tabs at the top */
 html body #etabs{position:relative;gap:7px;margin:0;padding:4px 18px 13px;border-radius:0;border-bottom:1px solid #efeff1;background:none;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #etabs::-webkit-scrollbar{display:none}
 html body #etabs button{padding:10px 15px;border-radius:999px;background:var(--u-soft,#f4f4f5);color:var(--u-ink2,#3f3f46);font-size:14px;font-weight:500;line-height:1.35;white-space:nowrap;box-shadow:none}
@@ -1016,6 +1016,8 @@ html body.focus .dock{transform:none}
 .trialpill{border-color:#e6e4f2;background:#fff;color:#5b6275}
 .trialpill.end{background:#c2185b;color:#fff;border-color:#c2185b}
 
+/* tells phone browsers that words on the CV can be tapped, so a finger on a word does not go to a small button beside it */
+.edit .paper :is(.ed,.dt,.muted):active{--tap:1}
 #bLang[hidden],#wBack[hidden]{display:none!important}
 #wBack{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:45;border:1px solid #f6c9d8;background:#fff;color:#c2185b;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(31,36,48,.08)}#wBack span{font-size:17px;line-height:0}
 body.wl{overflow:hidden}
@@ -1337,6 +1339,7 @@ html[lang=th] .hnote blockquote{line-height:1.58!important}
 @media(min-width:700px){#welcome #wH{font-size:clamp(40px,min(4.8vw,8.4vh),56px)}html[lang=th] #welcome #wH{font-size:clamp(38px,min(5.4vw,8.2vh),60px)}.hsub{max-width:46em;font-size:clamp(17px,1.5vw,19px)}.hline{margin-top:22px!important}.hcta{grid-template-columns:auto auto;justify-content:center;max-width:none;margin-top:24px}.hcta .hbtn{padding:0 30px}.hprice{grid-template-columns:1fr 1fr;padding-top:58px}.hplan{padding:34px 32px}.hplan.gl{--g:220px;margin-top:0}.hsteps{grid-template-columns:repeat(3,1fr)}.hsteps li{grid-template-columns:1fr;gap:18px;justify-items:center;text-align:center}.hnum{font-size:56px}.hend{--g:298px;--up:96px;--w:min(240px,20.6vw);--smoke:radial-gradient(48% 104% at 50% 20%,rgba(var(--k),.93) 0,rgba(var(--k),.90) 48%,rgba(var(--k),.78) 68%,rgba(var(--k),.36) 86%,rgba(var(--k),0) 100%),linear-gradient(180deg,rgba(var(--k),.26) 0,rgba(var(--k),.08) 42%,rgba(var(--k),0) 80%),radial-gradient(14% 84% at 0 26%,#8fb0f5 0,rgba(143,176,245,.92) 38%,rgba(143,176,245,0) 100%),radial-gradient(14% 84% at 100% 26%,#fab56a 0,rgba(250,181,106,.92) 38%,rgba(250,181,106,0) 100%);min-height:330px;padding:66px 24px 52px}.hend .pk :is(.e2,.e4){display:block}.e1{--x:-1.58;--y:38px;--t:-7deg}.e2{--x:-.81;--y:18px;--t:-3.5deg}.e3{--y:6px}.e4{--x:.81;--y:18px;--t:3.5deg}.e5{--x:1.58;--y:38px;--t:7deg}.hfeat{grid-template-columns:1fr 1fr}.hf .hw{grid-template-columns:auto 1fr auto;align-items:center;text-align:left}.hf .hlogo{margin:0}.hf .hw p:nth-child(2){text-align:center}}
 @media(min-width:900px){.hlinks{display:flex}.hgo{display:inline-flex!important}#wTopIn{margin-right:0}.hfeat{grid-template-columns:repeat(3,1fr)}.hlay{gap:18px}}
 @media(prefers-reduced-motion:reduce){.hbtn,.fgo{transition:none}}
+#welcome.in :is(#wLook,.hline){display:none}#welcome.in .hcta{grid-template-columns:auto;justify-content:center}#welcome.in .hcta .hbtn{min-width:200px;padding:0 30px}@media(min-width:900px){#welcome.in #wTopIn{display:none}}
 @media(max-width:345px){.hn .hlink{padding:0 8px;font-size:14px}#wTopIn,#welcome.auth #wLang{margin-right:-8px}}
 @media(min-width:700px) and (max-width:1180px){.hend .gi .pk{transform:scaleY(1.75);transform-origin:50% 0}}
 
@@ -1619,7 +1622,7 @@ html body .taphint button{display:grid;place-items:center;width:28px;height:28px
 /* Home, More and the eye: small panes of clear glass */
 html body :is(#wBack,#bMore,#bFocus){height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(var(--dk),.05),0 10px 22px -12px rgba(var(--dk),.36);color:var(--u-ink)}
 html body #wBack{display:flex;align-items:center;gap:7px;padding:0 17px 0 13px;font-size:14.5px;font-weight:500}
-html body #wBack[hidden]{display:none!important}
+html body #wBack[hidden],html body.pdf-design #wBack{display:none!important}@media print{html body #wBack{display:none!important}}html body.focus #wBack{opacity:0;pointer-events:none}
 #wBack span{width:9px;height:9px;margin:0 0 0 3px;overflow:hidden;font-size:0!important;border:solid currentColor;border-width:0 0 1.7px 1.7px;border-radius:1px;transform:rotate(45deg)}
 html body #bMore,html body #bFocus{width:44px;padding:0}
 html body #bMore{font-size:0}#bMore::before{content:'';width:19px;height:4px;background:radial-gradient(circle,currentColor 1.75px,transparent 2.15px) 50%/7.5px 4px}
@@ -1989,7 +1992,7 @@ try{var u=JSON.parse(localStorage.getItem('cvbuilder-user-v1')||'null');if(!u||!
  <div class="nav"><button id="prev" aria-label="Previous layout">‹</button><button class="lmid" id="lmid" aria-label="All layouts"><span class="code" id="code"></span><b id="lname"></b><small id="lpos"></small></button><button id="next" aria-label="Next layout">›</button></div>
  <div class="bar2"><i class="gr" aria-hidden="true"></i><button type="button" class="pno" aria-label="Play piano music" aria-pressed="false"><i></i><s></s><s></s><s></s><em>Tap for piano</em></button>
   <button id="bLay" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></svg></span>Templates</button>
-  <button id="bEdit" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>Design</button>
+  <button id="bEdit" class="ib c3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>Edit</button>
   <button id="bTheme" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="12" r="1.1"/><circle cx="9.5" cy="7.6" r="1.1"/><circle cx="14.5" cy="7.6" r="1.1"/></svg></span>Theme</button>
   <button id="bSaveT" class="ib c4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M12 11v5m-2.5-2.5L12 16l2.5-2.5"/></svg></span>Save</button>
   <button id="bHide" class="ib c5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Hide</button>
@@ -2015,7 +2018,7 @@ try{var u=JSON.parse(localStorage.getItem('cvbuilder-user-v1')||'null');if(!u||!
 <div class="asknote">You review every change before it goes on your CV.</div></div></div>
 <button type="button" class="aibtn" id="aiFab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".75"/></svg><span>Ask AI</span></button>
 <div class="modal" id="mTh"><div class="sheet"><div class="gt sub"><div class="edh"><h3>Theme</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="tabs"><button data-tab="tCv" class="on">CV theme</button><button data-tab="tApp">App background</button></div></div><div id="tCv"><div class="crd"><div class="tl">Accent color</div><div class="sw" id="sw"></div></div><div class="crd"><div class="tl">Paper color · <span id="pcn"></span></div><div class="sw" id="pcs"></div><label class="cust">Custom color <input type="color" id="pcc" value="#ffffff"></label></div><div class="crd"><div class="tl">CV font</div><div id="fl"></div></div></div><div id="tApp" hidden><div class="crd"><div class="tl">Color · <span id="bgn"></span></div><div class="sw" id="bgs"></div><label class="cust">Custom color <input type="color" id="bgc" value="#cfc6b9"></label></div></div><button class="btn g" data-close>Close</button></div></div>
-<div class="modal" id="mEd"><div class="sheet edsheet"><div class="gt sub"><div class="edh"><h3>Design</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="etabs" id="etabs" role="tablist"></div></div><div class="edb" id="edb"></div></div></div>
+<div class="modal" id="mEd"><div class="sheet edsheet"><div class="gt sub"><div class="edh"><h3>Edit</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="etabs" id="etabs" role="tablist"></div></div><div class="edb" id="edb"></div></div></div>
 <div class="modal" id="mPv"><div class="sheet pvsheet"><div class="gt sub"><div class="edh"><h3>Preview</h3><button class="xb" data-close aria-label="Close">×</button></div><div class="muted" id="pvSub" style="font-size:14px;line-height:1.5;margin-top:2px"></div></div><div class="pvbox" id="pvBox"></div><button class="btn" id="pvGo">Download PDF</button><button class="btn g" id="pvBack">Back to edit</button></div></div>
 <div class="modal" id="mEx"><div class="sheet"><div class="gt"><div class="edh"><h3>Export PDF</h3><button class="xb" data-close aria-label="Close">×</button></div></div>
 <label class="fnl" for="exName">File name</label><div class="fnrow"><input id="exName" maxlength="80" autocomplete="off" spellcheck="false"><span>.pdf</span></div>
@@ -2755,9 +2758,17 @@ const linksHTML=()=>tog('links','Links')+S.links.map((l,i)=>`<div class="ic"><di
 const pdfTog=()=>`<label class="tog"><span>Include photos in PDF</span><input type="checkbox" data-ea="tog" data-k="pdfphotos" ${H('pdfphotos')?'':'checked'}></label>`;
 const TL=k=>`<span class="ed" data-p="titles.${k}"${thl(S.titles&&S.titles[k])}>${esc((S.titles&&S.titles[k])||TT[k])}</span>`;
 const TLx=(k,d)=>`<span class="ed" data-p="titles.${k}"${thl(S.titles&&S.titles[k])}>${esc((S.titles&&S.titles[k])||d)}</span>`;
+/* On a phone the CV is small, and the browser may give a tap to the box around the words instead of the words.
+   So take what is really under the finger, or the closest line within a finger's width. */
+function lineAt(x,y){const P=$('#paper'),t=document.elementFromPoint(x,y);if(!t||!P.contains(t)||t.closest('button,a[href],.secctl'))return null;
+ const l=t.closest('.ed[data-p]');if(l)return l;
+ const v=t.closest('.ld,.dt,.muted');if(v&&(v.matches('.ld')||v.querySelector('.ld')||v.textContent.trim()==='Level'))return 'level';   /* language levels are chosen from a list */
+ let best=null,d=matchMedia('(pointer:coarse)').matches?16:.5;P.querySelectorAll('.ed[data-p]').forEach(q=>{for(const r of q.getClientRects()){if(r.width<1)continue;const h=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(h<d){d=h;best=q}}});return best}
 $('#paper').addEventListener('click',e=>{
  if(e.target.closest('[data-img],.pf'))return;
- const el=e.target.closest('.ed[data-p]');if(!el||el.isContentEditable||el.closest('a[href]'))return;
+ let el=e.target.closest('.ed[data-p]');
+ if(!el&&edit&&!e.target.closest('button,a[href],.secctl')){el=lineAt(e.clientX,e.clientY);if(el==='level'){openEd('g');return}}
+ if(!el||el.isContentEditable||el.closest('a[href]'))return;
  el.contentEditable='plaintext-only';el.focus();
  const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)});
 $('#paper').addEventListener('focusout',e=>{const el=e.target;if(!el.classList||!el.classList.contains('ed'))return;el.removeAttribute('contenteditable');if(/^titles\./.test(el.dataset.p)&&!el.textContent.trim()){set(el.dataset.p,'');render()}});
@@ -2935,7 +2946,7 @@ function libOpen(id){const c=LIB.cvs.find(x=>x.id===id);if(!c)return;const d=JSO
  if(typeof applyPc==='function')applyPc();if(typeof renderPc==='function')renderPc();applyFont();save();render();$('#mLib').classList.remove('show')}
 function libNew(){S=D0();S.name='';S.title='';LIB.cur=null;LIB.open=null;save();render();libHead();libRender();$('#mLib').classList.remove('show')}
 function libRow(c){const ini=(c.name||'CV').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
- const dt=new Date(c.updated).toLocaleDateString(LANG==='th'?'th-TH':undefined,{month:'short',day:'numeric'});
+ const dt=new Date(c.updated).toLocaleDateString(dateLang(),{month:'short',day:'numeric'});
  const m=LIB.open===c.id?`<div class="cvr-m"><button data-la="dup" data-id="${c.id}">Duplicate</button><button data-la="ren" data-id="${c.id}">Rename</button><select data-la="mv" data-id="${c.id}"><option value="">Move to…</option><option value="__none">No folder</option>${LIB.folders.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select><button class="dg" data-la="del" data-id="${c.id}">Delete</button></div>`:'';
  return `<div class="cvr ${c.id===LIB.cur?'cur':''}"><div class="th">${esc(ini)}</div><button class="tx" data-la="open" data-id="${c.id}"><b>${esc(c.name)}</b><small>Updated ${dt}</small></button><button class="mn" data-la="more" data-id="${c.id}" aria-label="Options">⋯</button></div>${m}`}
 function libRender(){
@@ -3087,6 +3098,7 @@ let _fp=false,_zi=0;const _zs=[1,1.5,2,.75];const setFocus=on=>{const b=document
 document.addEventListener('click',e=>{if(edit&&e.target.closest('.l15 a.ll'))e.preventDefault()},true);
 setTimeout(fit,300);setTimeout(()=>document.body.classList.add('ready'),700);
 /* ===== Pro subscription: 3-day free trial, then 129 THB per month (Stripe) ===== */
+function dateLang(){try{return LANG==='th'?'th-TH':undefined}catch(e){return undefined}}   /* the Pro window is filled in before the language is known, so this must not fail */
 const PRO={api:'/api' /* where the payment API runs */,tk:'cv-trial-start-v1',pk:'cv-pro-v2',day:3*864e5,grace:864e5};
 let _t0=0;try{_t0=+localStorage.getItem(PRO.tk)||0;if(!_t0){_t0=Date.now();localStorage.setItem(PRO.tk,String(_t0))}}catch(e){_t0=Date.now()}
 const proGet=()=>{try{return JSON.parse(localStorage.getItem(PRO.pk)||'null')}catch(e){return null}};
@@ -3122,7 +3134,7 @@ async function proApi(path,data,method){let r;const h={},u=AUTH.get();if(u)h.aut
  if(!r.ok){const er=new Error(d.error||'Something went wrong. Please try again.');er.status=r.status;throw er}return d}
 function proSheet(){const p=proGet()||{},pro=isPro();$('#proEmailBox').hidden=!!AUTH.get();$('#proSignIn').hidden=!!AUTH.get();$('#proBuy').hidden=pro;$('#proHave').hidden=!pro;$('#proClose').textContent=pro?'Close':'Maybe later';
  const em=$('#proEmail');if(!em.value)em.value=p.email||((typeof AUTH!=='undefined'&&AUTH.get())||{}).email||'';
- if(pro){$('#proUntil').textContent='Pro until '+new Date(p.paidUntil).toLocaleDateString(LANG==='th'?'th-TH':undefined,{day:'numeric',month:'short',year:'numeric'});
+ if(pro){$('#proUntil').textContent='Pro until '+new Date(p.paidUntil).toLocaleDateString(dateLang(),{day:'numeric',month:'short',year:'numeric'});
   $('#proRenew').textContent=p.method==='owner'?'Owner account · always free':p.autoRenew?'Renews by card every month':'Does not renew by itself';$('#proCancel').hidden=!p.autoRenew}}
 let _wasLocked=isLocked();
 function afterPro(){proUI();const l=isLocked();if(_wasLocked&&!l&&!edit&&!document.body.classList.contains('focus')){edit=true;render()}_wasLocked=l}
@@ -3139,7 +3151,7 @@ function pollPP(){clearInterval(_pp);const t0=Date.now(),before=(proGet()||{}).p
   if((p.paidUntil||0)>before){clearInterval(_pp);proSheet();toast('Payment received. You are Pro! 🎉')}else if(s&&!s.pending)clearInterval(_pp)},3000)}
 $('#proPP').onclick=payPP;$('#proExtend').onclick=payPP;
 $('#proCancel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to stop monthly charges';return}delete b.dataset.sure;b.textContent='Cancel auto-renew';proBusy(true);
- try{const s=await proApi('/cancel',{key:(proGet()||{}).key});proSet({...proGet(),...s});afterPro();toast('Auto-renew cancelled. Pro stays on until '+new Date(s.paidUntil).toLocaleDateString(LANG==='th'?'th-TH':undefined))}catch(err){proErr(err.message)}proBusy(false)};
+ try{const s=await proApi('/cancel',{key:(proGet()||{}).key});proSet({...proGet(),...s});afterPro();toast('Auto-renew cancelled. Pro stays on until '+new Date(s.paidUntil).toLocaleDateString(dateLang()))}catch(err){proErr(err.message)}proBusy(false)};
 if(/[?&]pay=return/.test(location.search)){history.replaceState(null,'',location.pathname);refreshPro().then(s=>{if(s&&s.pro)toast('Payment received. You are Pro! 🎉');else if(s&&s.pending){toast('Waiting for your bank to confirm the payment…');pollPP()}openPro()})}
 else refreshPro();
 setInterval(refreshPro,10*6e4);
@@ -3339,7 +3351,7 @@ $('#mBackOpen').onclick=()=>{$('#mMore').classList.remove('show');renderShelf();
 Object.assign(TH,{'Bring back':'นำกลับมา','Sections you removed from your CV. Tap one to put it back.':'หัวข้อที่คุณนำออกจาก CV แตะเพื่อนำกลับมา'});
 
 $('#bEdit').onclick=()=>openEd();$('#etabs').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();$('#etabs').scrollLeft+=e.deltaY}},{passive:false});
-Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit content':'แก้ไขเนื้อหา'});applyLang($('.dock'));
+Object.assign(TH,{'Edit':'แก้ไข','Edit content':'แก้ไขเนื้อหา'});applyLang($('.dock'));
 </script><script>
 /* ===== Welcome page: everyone signs up or signs in before using CVBuilder ===== */
 (()=>{
@@ -3397,21 +3409,26 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   if(matchMedia('(hover:hover)').matches)setTimeout(()=>$(m==='signup'?'#wN':'#wE').focus(),60)}
  const dropHist=()=>{if(hist){hist=false;try{history.back()}catch(e){}}};
  function leaveAuth(){_authAfter=null;if(from==='app'){guest=true;hide()}else view(false)}
- addEventListener('popstate',()=>{if(!hist)return;hist=false;if(!W.hidden&&!$('#wAuth').hidden)leaveAuth()});
- function show(m,auth,why,src){guest=false;homePics();setMode(m,why);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
+ addEventListener('popstate',()=>{if(!hist)return;hist=false;if(W.hidden)return;if(!$('#wAuth').hidden)leaveAuth();else{guest=out();hide()}});
+ /* people who are signed in can come back to the home page too: there the buttons lead to their CV */
+ function forWho(){const inn=!out();W.classList.toggle('in',inn);$('#wTopIn').textContent=inn?'My CV':'Sign in';$('#wGoPro').textContent=inn&&isPro()?'You are Pro':'Go Pro';
+  document.querySelectorAll('#welcome [data-start]').forEach(b=>b.textContent=inn?'Back to my CV':b.classList.contains('hgo')?'Start free':'Try 3 days free')}
+ Object.assign(TH,{'My CV':'CV ของฉัน','Back to my CV':'กลับไปที่ CV','You are Pro':'ใช้ Pro อยู่แล้ว'});
+ function show(m,auth,why,src){guest=false;homePics();forWho();setMode(m,why);document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'));
   const last=LS.get('cv-last-email');if(last&&!$('#wE').value)$('#wE').value=last;
   W.hidden=false;$('#wBack').hidden=true;document.body.classList.add('wl');if(auth)toAuth(m,why,src);else view(false);applyLang(W);applyLang($('#wBack'))}
- function hide(){W.hidden=true;document.body.classList.remove('wl');$('#wBack').hidden=!out()}
+ function hide(){W.hidden=true;document.body.classList.remove('wl');$('#wBack').hidden=false}
  $('#wSwap').onclick=()=>setMode(mode==='signup'?'login':'signup');
- $('#wTopIn').onclick=()=>toAuth('login');
- document.querySelectorAll('#welcome [data-start]').forEach(b=>b.onclick=()=>toAuth('signup'));
+ const goIn=()=>{dropHist();hide()};
+ $('#wTopIn').onclick=()=>out()?toAuth('login'):goIn();
+ document.querySelectorAll('#welcome [data-start]').forEach(b=>b.onclick=()=>out()?toAuth('signup'):goIn());
  $('#wAuthBack').onclick=()=>{dropHist();leaveAuth()};
  $('#wHome').onclick=()=>{if($('#wAuth').hidden)W.scrollTo({top:0,behavior:'smooth'});else{dropHist();_authAfter=null;view(false)}};
  document.querySelectorAll('#wNav [data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
- $('#wGoPro').onclick=()=>$('#proCard').click();   /* signed out: asks for an account first, then opens Pro */
+ $('#wGoPro').onclick=()=>{if(out())$('#proCard').click();else{goIn();openPro()}};   /* signed out: asks for an account first, then opens Pro */
  $('#wLook').onclick=()=>$('#wSkip').click();
- $('#wSkip').onclick=()=>{guest=true;_authAfter=null;dropHist();hide();toast(LANG==='th'?'ลองดูได้เลย กด ‹ หน้าแรก เพื่อกลับไปสมัคร':'Have a look around. Tap ‹ Home to go back and sign up')};
- $('#wBack').onclick=()=>show(mode);
+ $('#wSkip').onclick=()=>{if(!out()){goIn();return}guest=true;_authAfter=null;dropHist();hide();toast(LANG==='th'?'ลองดูได้เลย กด ‹ หน้าแรก เพื่อกลับไปสมัคร':'Have a look around. Tap ‹ Home to go back and sign up')};
+ $('#wBack').onclick=()=>{show(mode);if(!hist)try{history.pushState({cv:'home'},'');hist=true}catch(e){}};   /* the phone's Back button then returns to the CV */
  const langT=()=>{$('#langT').innerHTML=LANG==='th'?'English <s>·</s> <b>ไทย</b>':'<b>English</b> <s>·</s> ไทย'};langT();
  const wLang=()=>{$('#wLang').textContent=LANG==='th'?'English':'ภาษาไทย'};wLang();
  $('#bLangT').onclick=()=>{$('#bLang').click();setTimeout(()=>{langT();wLang()},60)};
@@ -3425,7 +3442,7 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
   try{const r=await proApi('/auth',{action:up?'signup':'login',name:n,email:e,password:pw});
    AUTH.set({name:r.user.name,email:r.user.email,token:r.token});LS.set('cv-last-email',r.user.email);$('#wP').value='';
    if(r.user.trialStart){_t0=r.user.trialStart;LS.set(PRO.tk,String(_t0))}
-   authUI();dropHist();hide();$('#wBack').hidden=true;toast((LANG==='th'?(up?'ยินดีต้อนรับ ':'ยินดีต้อนรับกลับมา '):(up?'Welcome, ':'Welcome back, '))+r.user.name.split(' ')[0]+'!');
+   authUI();dropHist();hide();toast((LANG==='th'?(up?'ยินดีต้อนรับ ':'ยินดีต้อนรับกลับมา '):(up?'Welcome, ':'Welcome back, '))+r.user.name.split(' ')[0]+'!');
    await cloudPull(true);afterPro();if(isLocked())setTimeout(lockApp,300);
    const f=_authAfter;_authAfter=null;if(f)setTimeout(f,300)}
   catch(x){if(x.status===409)setMode('login');er(x.message)}
@@ -3434,7 +3451,8 @@ Object.assign(TH,{'Edit':'แก้ไข','Design':'ออกแบบ','Edit c
  /* anything that used to open the small sign-in card now opens this page */
  openAuth=function(why,after){const app=W.hidden;show(why===false||LS.get('cv-last-email')?'login':'signup',true,typeof why==='string'&&why.length>9?why:'',app?'app':'home');_authAfter=after||null};
  $('#bLang').addEventListener('click',()=>{if(!W.hidden)setTimeout(()=>setMode(mode),40)});
- if(out()){const back=!!LS.get('cv-last-email');show(back?'login':'signup',back)}   /* show at once, so the editor doesn't flash first */
+ if(!out())$('#wBack').hidden=false;   /* signed in: straight to the CV, with a way back to the home page */
+ else{const back=!!LS.get('cv-last-email');show(back?'login':'signup',back)}   /* show at once, so the editor doesn't flash first */
  proApi('/config').then(c=>{need=!!c.accountsReady;
   if(need&&out()){_t0=Date.now();afterPro()}   /* nothing locks before sign-up; the real trial clock comes with the account */
   else if(!need)hide();                         /* the server isn't ready yet: don't block anyone */
